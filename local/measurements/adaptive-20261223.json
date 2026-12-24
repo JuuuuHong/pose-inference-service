@@ -1,0 +1,1190 @@
+{
+  "mode": "offline_simulation_only",
+  "spec": "2.1",
+  "source": "local/measurements/l4-gcp-20261222.json",
+  "reproduce": ".venv/bin/python -B local/adaptive_frontier.py local/measurements/l4-gcp-20261222.json",
+  "timing": {
+    "switch_ms": 5,
+    "mid_on": 6,
+    "low_back": 3,
+    "peak_on": 40,
+    "peak_hold": 32,
+    "reject_hold_ms": 1000,
+    "jitter_pct": 0,
+    "independent_errors": false,
+    "stress_seed": 233
+  },
+  "profile": "direct",
+  "sample_count": 64,
+  "measured_wrong": {
+    "fp16": {
+      "1": 1,
+      "2": 1,
+      "4": 0,
+      "8": 1,
+      "16": 1
+    },
+    "fp32": {
+      "1": 0,
+      "2": 0,
+      "4": 0,
+      "8": 0,
+      "16": 0
+    }
+  },
+  "case_count": 13,
+  "nominal_fault_scenarios": 65,
+  "sensitivity_scenarios": 190,
+  "all_requests_correct_cases": 0,
+  "by_strategy": {
+    "fixed4": {
+      "strategy": {
+        "peak": 4,
+        "queue": 1,
+        "use_fp32": false,
+        "fixed": true,
+        "skip_middle": false,
+        "mid_padding": "off"
+      },
+      "capacity": 8,
+      "worst": 54.89,
+      "median": 61.51,
+      "mean": 59.09,
+      "score_by_fault": [
+        61.92,
+        61.7,
+        61.51,
+        55.43,
+        54.89
+      ],
+      "stability_by_fault": [
+        12.01,
+        11.79,
+        11.62,
+        1.45,
+        0.4
+      ],
+      "recovery_s": [
+        290,
+        540,
+        300,
+        300,
+        300
+      ],
+      "incomplete_recovery": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "p95_ms_at_first_fault": 271.672,
+      "peak_correct_fraction_at_first_fault": 0.039253333333333335,
+      "peak_correct_fraction_at_peak_fault": 0.03365777777777778,
+      "gpu_mib_separate_sum": 1070.3
+    },
+    "fixed8": {
+      "strategy": {
+        "peak": 8,
+        "queue": 0,
+        "use_fp32": false,
+        "fixed": true,
+        "skip_middle": false,
+        "mid_padding": "off"
+      },
+      "capacity": 8,
+      "worst": 55.0,
+      "median": 61.63,
+      "mean": 59.216,
+      "score_by_fault": [
+        62.01,
+        61.79,
+        61.63,
+        55.65,
+        55.0
+      ],
+      "stability_by_fault": [
+        12.01,
+        11.79,
+        11.65,
+        1.46,
+        0.44
+      ],
+      "recovery_s": [
+        290,
+        540,
+        300,
+        300,
+        300
+      ],
+      "incomplete_recovery": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "p95_ms_at_first_fault": 265.391,
+      "peak_correct_fraction_at_first_fault": 0.0427,
+      "peak_correct_fraction_at_peak_fault": 0.036726666666666664,
+      "gpu_mib_separate_sum": 1230.9
+    },
+    "fixed16": {
+      "strategy": {
+        "peak": 16,
+        "queue": 0,
+        "use_fp32": false,
+        "fixed": true,
+        "skip_middle": false,
+        "mid_padding": "off"
+      },
+      "capacity": 16,
+      "worst": 54.54,
+      "median": 61.24,
+      "mean": 58.76,
+      "score_by_fault": [
+        61.53,
+        61.31,
+        61.24,
+        55.18,
+        54.54
+      ],
+      "stability_by_fault": [
+        12.01,
+        11.79,
+        11.65,
+        1.71,
+        0.48
+      ],
+      "recovery_s": [
+        290,
+        540,
+        300,
+        300,
+        300
+      ],
+      "incomplete_recovery": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "p95_ms_at_first_fault": 452.997,
+      "peak_correct_fraction_at_first_fault": 0.046445,
+      "peak_correct_fraction_at_peak_fault": 0.03993833333333333,
+      "gpu_mib_separate_sum": 1679.7
+    },
+    "fp16-rate8": {
+      "strategy": {
+        "peak": 8,
+        "queue": 0,
+        "use_fp32": false,
+        "fixed": false,
+        "skip_middle": false,
+        "mid_padding": "off"
+      },
+      "capacity": 8,
+      "worst": 55.0,
+      "median": 61.59,
+      "mean": 59.208,
+      "score_by_fault": [
+        62.01,
+        61.79,
+        61.59,
+        55.65,
+        55.0
+      ],
+      "stability_by_fault": [
+        12.01,
+        11.79,
+        11.62,
+        1.46,
+        0.44
+      ],
+      "recovery_s": [
+        290,
+        540,
+        300,
+        300,
+        300
+      ],
+      "incomplete_recovery": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "p95_ms_at_first_fault": 265.391,
+      "peak_correct_fraction_at_first_fault": 0.0427,
+      "peak_correct_fraction_at_peak_fault": 0.036726666666666664,
+      "gpu_mib_separate_sum": 1230.9
+    },
+    "fp16-rate16": {
+      "strategy": {
+        "peak": 16,
+        "queue": 0,
+        "use_fp32": false,
+        "fixed": false,
+        "skip_middle": false,
+        "mid_padding": "off"
+      },
+      "capacity": 16,
+      "worst": 54.53,
+      "median": 61.2,
+      "mean": 58.75,
+      "score_by_fault": [
+        61.53,
+        61.31,
+        61.2,
+        55.18,
+        54.53
+      ],
+      "stability_by_fault": [
+        12.01,
+        11.79,
+        11.62,
+        1.71,
+        0.48
+      ],
+      "recovery_s": [
+        290,
+        540,
+        300,
+        300,
+        300
+      ],
+      "incomplete_recovery": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "p95_ms_at_first_fault": 453.197,
+      "peak_correct_fraction_at_first_fault": 0.046373333333333336,
+      "peak_correct_fraction_at_peak_fault": 0.03987444444444444,
+      "gpu_mib_separate_sum": 1679.7
+    },
+    "adaptive4": {
+      "strategy": {
+        "peak": 4,
+        "queue": 1,
+        "use_fp32": true,
+        "fixed": false,
+        "skip_middle": false,
+        "mid_padding": "off"
+      },
+      "capacity": 8,
+      "worst": 55.04,
+      "median": 61.67,
+      "mean": 62.326,
+      "score_by_fault": [
+        69.65,
+        69.69,
+        61.67,
+        55.58,
+        55.04
+      ],
+      "stability_by_fault": [
+        19.66,
+        19.7,
+        11.62,
+        1.45,
+        0.4
+      ],
+      "recovery_s": [
+        10,
+        10,
+        300,
+        300,
+        300
+      ],
+      "incomplete_recovery": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "p95_ms_at_first_fault": 271.681,
+      "peak_correct_fraction_at_first_fault": 0.039253333333333335,
+      "peak_correct_fraction_at_peak_fault": 0.03364888888888889,
+      "gpu_mib_separate_sum": 2041.5
+    },
+    "adaptive8": {
+      "strategy": {
+        "peak": 8,
+        "queue": 0,
+        "use_fp32": true,
+        "fixed": false,
+        "skip_middle": false,
+        "mid_padding": "off"
+      },
+      "capacity": 8,
+      "worst": 55.17,
+      "median": 61.98,
+      "mean": 62.508,
+      "score_by_fault": [
+        69.76,
+        69.8,
+        61.98,
+        55.83,
+        55.17
+      ],
+      "stability_by_fault": [
+        19.66,
+        19.7,
+        11.62,
+        1.46,
+        0.44
+      ],
+      "recovery_s": [
+        10,
+        10,
+        300,
+        300,
+        300
+      ],
+      "incomplete_recovery": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "p95_ms_at_first_fault": 265.391,
+      "peak_correct_fraction_at_first_fault": 0.042665,
+      "peak_correct_fraction_at_peak_fault": 0.03672333333333333,
+      "gpu_mib_separate_sum": 2202.1
+    },
+    "adaptive16": {
+      "strategy": {
+        "peak": 16,
+        "queue": 0,
+        "use_fp32": true,
+        "fixed": false,
+        "skip_middle": false,
+        "mid_padding": "off"
+      },
+      "capacity": 16,
+      "worst": 54.74,
+      "median": 61.37,
+      "mean": 62.038,
+      "score_by_fault": [
+        69.35,
+        69.39,
+        61.37,
+        55.34,
+        54.74
+      ],
+      "stability_by_fault": [
+        19.66,
+        19.7,
+        11.62,
+        1.7,
+        0.48
+      ],
+      "recovery_s": [
+        10,
+        10,
+        300,
+        300,
+        300
+      ],
+      "incomplete_recovery": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "p95_ms_at_first_fault": 448.797,
+      "peak_correct_fraction_at_first_fault": 0.047932777777777776,
+      "peak_correct_fraction_at_peak_fault": 0.03996277777777778,
+      "gpu_mib_separate_sum": 2650.9
+    },
+    "adaptive8-queue": {
+      "strategy": {
+        "peak": 8,
+        "queue": 1,
+        "use_fp32": true,
+        "fixed": false,
+        "skip_middle": false,
+        "mid_padding": "off"
+      },
+      "capacity": 16,
+      "worst": 54.5,
+      "median": 61.09,
+      "mean": 61.778,
+      "score_by_fault": [
+        69.08,
+        69.12,
+        61.09,
+        55.1,
+        54.5
+      ],
+      "stability_by_fault": [
+        19.66,
+        19.7,
+        11.62,
+        1.64,
+        0.46
+      ],
+      "recovery_s": [
+        10,
+        10,
+        300,
+        300,
+        300
+      ],
+      "incomplete_recovery": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "p95_ms_at_first_fault": 473.043,
+      "peak_correct_fraction_at_first_fault": 0.04438,
+      "peak_correct_fraction_at_peak_fault": 0.03800611111111111,
+      "gpu_mib_separate_sum": 2202.1
+    },
+    "adaptive16-queue": {
+      "strategy": {
+        "peak": 16,
+        "queue": 1,
+        "use_fp32": true,
+        "fixed": false,
+        "skip_middle": false,
+        "mid_padding": "off"
+      },
+      "capacity": 32,
+      "worst": 53.82,
+      "median": 60.4,
+      "mean": 61.092,
+      "score_by_fault": [
+        68.37,
+        68.41,
+        60.4,
+        54.46,
+        53.82
+      ],
+      "stability_by_fault": [
+        19.66,
+        19.7,
+        11.62,
+        1.79,
+        0.5
+      ],
+      "recovery_s": [
+        10,
+        10,
+        300,
+        300,
+        300
+      ],
+      "incomplete_recovery": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "p95_ms_at_first_fault": 866.124,
+      "peak_correct_fraction_at_first_fault": 0.04845888888888889,
+      "peak_correct_fraction_at_peak_fault": 0.04151777777777778,
+      "gpu_mib_separate_sum": 2650.9
+    },
+    "dual8": {
+      "strategy": {
+        "peak": 8,
+        "queue": 0,
+        "use_fp32": true,
+        "fixed": false,
+        "skip_middle": true,
+        "mid_padding": "off"
+      },
+      "capacity": 8,
+      "worst": 55.17,
+      "median": 61.79,
+      "mean": 62.47,
+      "score_by_fault": [
+        69.76,
+        69.8,
+        61.79,
+        55.83,
+        55.17
+      ],
+      "stability_by_fault": [
+        19.66,
+        19.7,
+        11.64,
+        1.46,
+        0.44
+      ],
+      "recovery_s": [
+        10,
+        10,
+        300,
+        300,
+        300
+      ],
+      "incomplete_recovery": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "p95_ms_at_first_fault": 265.391,
+      "peak_correct_fraction_at_first_fault": 0.042665,
+      "peak_correct_fraction_at_peak_fault": 0.03672333333333333,
+      "gpu_mib_separate_sum": 2202.1
+    },
+    "adaptive8-pad-time": {
+      "strategy": {
+        "peak": 8,
+        "queue": 0,
+        "use_fp32": true,
+        "fixed": false,
+        "skip_middle": false,
+        "mid_padding": "timing"
+      },
+      "capacity": 8,
+      "worst": 55.15,
+      "median": 69.26,
+      "mean": 63.948,
+      "score_by_fault": [
+        69.76,
+        69.8,
+        69.26,
+        55.77,
+        55.15
+      ],
+      "stability_by_fault": [
+        19.66,
+        19.7,
+        19.11,
+        1.45,
+        0.44
+      ],
+      "recovery_s": [
+        10,
+        10,
+        20,
+        300,
+        300
+      ],
+      "incomplete_recovery": [
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "p95_ms_at_first_fault": 265.391,
+      "peak_correct_fraction_at_first_fault": 0.042665,
+      "peak_correct_fraction_at_peak_fault": 0.036604444444444446,
+      "gpu_mib_separate_sum": 2202.1
+    },
+    "adaptive8-pad-full": {
+      "strategy": {
+        "peak": 8,
+        "queue": 0,
+        "use_fp32": true,
+        "fixed": false,
+        "skip_middle": false,
+        "mid_padding": "full"
+      },
+      "capacity": 8,
+      "worst": 55.26,
+      "median": 69.62,
+      "mean": 64.098,
+      "score_by_fault": [
+        69.85,
+        69.89,
+        69.62,
+        55.87,
+        55.26
+      ],
+      "stability_by_fault": [
+        19.66,
+        19.7,
+        19.46,
+        1.45,
+        0.44
+      ],
+      "recovery_s": [
+        10,
+        10,
+        10,
+        300,
+        300
+      ],
+      "incomplete_recovery": [
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "p95_ms_at_first_fault": 265.391,
+      "peak_correct_fraction_at_first_fault": 0.042665,
+      "peak_correct_fraction_at_peak_fault": 0.03660888888888889,
+      "gpu_mib_separate_sum": 2202.1
+    }
+  },
+  "adaptive8_transition_example_first_stage_fault": {
+    "images_started_by_mode": {
+      "low": 10319,
+      "middle": 49969,
+      "high": 149081
+    },
+    "transitions": {
+      "low_to_middle": 8,
+      "middle_to_high": 8,
+      "high_to_low": 8
+    },
+    "padding_slots": 0,
+    "transition_ms_across_gpus": 120.0,
+    "model_decode_seconds_across_gpus": 7913.65,
+    "first_target_dispatch_by_stage": {
+      "3": {
+        "target": "middle",
+        "hosts": 8,
+        "first_ms": 273.422,
+        "last_ms": 320.774
+      },
+      "4": {
+        "target": "high",
+        "hosts": 8,
+        "first_ms": 33.0,
+        "last_ms": 153.0
+      },
+      "idle": {
+        "target": "low",
+        "hosts": 8,
+        "first_ms": 1200.0,
+        "last_ms": 5400.0
+      }
+    }
+  },
+  "sensitivity_variants": {
+    "all-clean": {
+      "latency": "mean",
+      "errors": "all-clean",
+      "onset": 0,
+      "extra_ms": 0,
+      "switch_ms": 5,
+      "jitter_pct": 0,
+      "independent_errors": false,
+      "stress_seed": 233,
+      "scores_by_fault": {
+        "fixed4": [
+          69.75,
+          69.79,
+          69.6,
+          55.69,
+          55.15
+        ],
+        "adaptive8": [
+          69.96,
+          70.0,
+          70.01,
+          56.04,
+          55.37
+        ]
+      }
+    },
+    "all-one": {
+      "latency": "mean",
+      "errors": "all-one",
+      "onset": 0,
+      "extra_ms": 0,
+      "switch_ms": 5,
+      "jitter_pct": 0,
+      "independent_errors": false,
+      "stress_seed": 233,
+      "scores_by_fault": {
+        "fixed4": [
+          61.8,
+          61.58,
+          61.38,
+          55.31,
+          54.78
+        ],
+        "adaptive8": [
+          62.01,
+          61.78,
+          61.79,
+          55.65,
+          54.99
+        ]
+      }
+    },
+    "low-one": {
+      "latency": "mean",
+      "errors": "low-one",
+      "onset": 0,
+      "extra_ms": 0,
+      "switch_ms": 5,
+      "jitter_pct": 0,
+      "independent_errors": false,
+      "stress_seed": 233,
+      "scores_by_fault": {
+        "fixed4": [
+          61.92,
+          61.7,
+          61.51,
+          55.43,
+          54.89
+        ],
+        "adaptive8": [
+          62.02,
+          61.79,
+          61.81,
+          55.65,
+          55.0
+        ]
+      }
+    },
+    "threshold": {
+      "latency": "mean",
+      "errors": "threshold",
+      "onset": 0,
+      "extra_ms": 0,
+      "switch_ms": 5,
+      "jitter_pct": 0,
+      "independent_errors": false,
+      "stress_seed": 233,
+      "scores_by_fault": {
+        "fixed4": [
+          62.24,
+          61.75,
+          62.09,
+          55.44,
+          54.91
+        ],
+        "adaptive8": [
+          62.45,
+          61.96,
+          62.24,
+          55.79,
+          55.13
+        ]
+      }
+    },
+    "slow": {
+      "latency": "mean",
+      "errors": "observed",
+      "onset": 0,
+      "extra_ms": 0,
+      "switch_ms": 25.0,
+      "jitter_pct": 0,
+      "independent_errors": false,
+      "stress_seed": 233,
+      "scores_by_fault": {
+        "fixed4": [
+          61.92,
+          61.7,
+          61.51,
+          55.43,
+          54.89
+        ],
+        "adaptive8": [
+          69.97,
+          70.01,
+          61.76,
+          55.83,
+          55.36
+        ]
+      }
+    },
+    "tail": {
+      "latency": "p95",
+      "errors": "observed",
+      "onset": 0,
+      "extra_ms": 4.0,
+      "switch_ms": 25.0,
+      "jitter_pct": 0,
+      "independent_errors": false,
+      "stress_seed": 233,
+      "scores_by_fault": {
+        "fixed4": [
+          61.64,
+          61.42,
+          61.22,
+          55.11,
+          54.61
+        ],
+        "adaptive8": [
+          69.61,
+          69.65,
+          61.59,
+          55.65,
+          55.01
+        ]
+      }
+    },
+    "late": {
+      "latency": "mean",
+      "errors": "observed",
+      "onset": -30,
+      "extra_ms": 0,
+      "switch_ms": 5,
+      "jitter_pct": 0,
+      "independent_errors": false,
+      "stress_seed": 233,
+      "scores_by_fault": {
+        "fixed4": [
+          69.14,
+          61.7,
+          61.32,
+          55.59,
+          55.07
+        ],
+        "adaptive8": [
+          69.78,
+          69.8,
+          61.61,
+          55.96,
+          55.35
+        ]
+      }
+    },
+    "stress-233": {
+      "latency": "mean",
+      "errors": "observed",
+      "onset": 0,
+      "extra_ms": 0,
+      "switch_ms": 5,
+      "jitter_pct": 5.0,
+      "independent_errors": true,
+      "stress_seed": 233,
+      "scores_by_fault": {
+        "fixed4": [
+          62.25,
+          61.7,
+          61.55,
+          55.45,
+          54.92
+        ],
+        "adaptive8": [
+          70.09,
+          70.13,
+          62.12,
+          56.12,
+          55.51
+        ],
+        "dual8": [
+          70.09,
+          70.13,
+          62.12,
+          56.12,
+          55.51
+        ],
+        "adaptive8-pad-time": [
+          70.06,
+          70.09,
+          63.44,
+          56.04,
+          55.45
+        ],
+        "adaptive8-pad-full": [
+          70.12,
+          70.15,
+          69.96,
+          56.11,
+          55.51
+        ]
+      }
+    },
+    "stress-541": {
+      "latency": "mean",
+      "errors": "observed",
+      "onset": 0,
+      "extra_ms": 0,
+      "switch_ms": 5,
+      "jitter_pct": 5.0,
+      "independent_errors": true,
+      "stress_seed": 541,
+      "scores_by_fault": {
+        "fixed4": [
+          63.26,
+          61.67,
+          61.52,
+          55.41,
+          54.88
+        ],
+        "adaptive8": [
+          70.09,
+          70.14,
+          62.13,
+          56.12,
+          55.51
+        ],
+        "dual8": [
+          70.09,
+          70.13,
+          62.1,
+          56.13,
+          55.51
+        ],
+        "adaptive8-pad-time": [
+          70.05,
+          70.09,
+          62.63,
+          56.04,
+          55.45
+        ],
+        "adaptive8-pad-full": [
+          70.11,
+          70.14,
+          69.95,
+          56.12,
+          55.52
+        ]
+      }
+    },
+    "stress-907": {
+      "latency": "mean",
+      "errors": "observed",
+      "onset": 0,
+      "extra_ms": 0,
+      "switch_ms": 5,
+      "jitter_pct": 5.0,
+      "independent_errors": true,
+      "stress_seed": 907,
+      "scores_by_fault": {
+        "fixed4": [
+          62.06,
+          61.62,
+          61.75,
+          55.37,
+          54.84
+        ],
+        "adaptive8": [
+          70.09,
+          70.13,
+          62.12,
+          56.12,
+          55.51
+        ],
+        "dual8": [
+          70.09,
+          70.13,
+          62.4,
+          56.12,
+          55.5
+        ],
+        "adaptive8-pad-time": [
+          70.06,
+          70.09,
+          62.36,
+          56.04,
+          55.45
+        ],
+        "adaptive8-pad-full": [
+          70.12,
+          70.15,
+          69.95,
+          56.12,
+          55.52
+        ]
+      }
+    },
+    "latency-jitter": {
+      "latency": "mean",
+      "errors": "observed",
+      "onset": 0,
+      "extra_ms": 0,
+      "switch_ms": 5,
+      "jitter_pct": 5.0,
+      "independent_errors": false,
+      "stress_seed": 233,
+      "scores_by_fault": {
+        "adaptive8": [
+          70.09,
+          70.13,
+          62.12,
+          56.12,
+          55.51
+        ],
+        "adaptive8-pad-time": [
+          70.06,
+          70.09,
+          65.58,
+          56.04,
+          55.45
+        ],
+        "adaptive8-pad-full": [
+          70.12,
+          70.15,
+          69.96,
+          56.11,
+          55.51
+        ]
+      }
+    },
+    "error-jitter": {
+      "latency": "mean",
+      "errors": "observed",
+      "onset": 0,
+      "extra_ms": 0,
+      "switch_ms": 5,
+      "jitter_pct": 0,
+      "independent_errors": true,
+      "stress_seed": 233,
+      "scores_by_fault": {
+        "adaptive8": [
+          69.75,
+          69.8,
+          61.98,
+          55.83,
+          55.17
+        ],
+        "adaptive8-pad-time": [
+          69.74,
+          69.78,
+          62.59,
+          55.77,
+          55.15
+        ],
+        "adaptive8-pad-full": [
+          69.85,
+          69.88,
+          69.62,
+          55.86,
+          55.25
+        ]
+      }
+    },
+    "low-one-stress": {
+      "latency": "mean",
+      "errors": "low-one",
+      "onset": 0,
+      "extra_ms": 0,
+      "switch_ms": 5,
+      "jitter_pct": 5.0,
+      "independent_errors": true,
+      "stress_seed": 233,
+      "scores_by_fault": {
+        "fixed4": [
+          62.25,
+          61.7,
+          61.55,
+          55.45,
+          54.92
+        ],
+        "adaptive8": [
+          62.7,
+          62.17,
+          62.01,
+          56.0,
+          55.39
+        ],
+        "dual8": [
+          62.7,
+          62.17,
+          62.01,
+          56.0,
+          55.38
+        ]
+      }
+    }
+  },
+  "sensitivity": {
+    "1": {
+      "window_count": 30,
+      "sent_counts": [
+        16,
+        17
+      ],
+      "allowed_wrong": [
+        0
+      ],
+      "by_error_rate": {
+        "0": {
+          "mean_bad_window_probability": 0.0,
+          "at_least_one_bad": 0.0
+        },
+        "0.01": {
+          "mean_bad_window_probability": 0.15421861404575699,
+          "at_least_one_bad": 0.9934295169575854
+        },
+        "0.015625": {
+          "mean_bad_window_probability": 0.23083134125391438,
+          "at_least_one_bad": 0.9996195586318286
+        }
+      }
+    },
+    "2": {
+      "window_count": 54,
+      "sent_counts": [
+        166,
+        167
+      ],
+      "allowed_wrong": [
+        1
+      ],
+      "by_error_rate": {
+        "0": {
+          "mean_bad_window_probability": 0.0,
+          "at_least_one_bad": 0.0
+        },
+        "0.01": {
+          "mean_bad_window_probability": 0.4973849051107437,
+          "at_least_one_bad": 0.9999999999999999
+        },
+        "0.015625": {
+          "mean_bad_window_probability": 0.7358450928506889,
+          "at_least_one_bad": 1.0
+        }
+      }
+    },
+    "3": {
+      "window_count": 30,
+      "sent_counts": [
+        1666,
+        1667
+      ],
+      "allowed_wrong": [
+        16
+      ],
+      "by_error_rate": {
+        "0": {
+          "mean_bad_window_probability": 0.0,
+          "at_least_one_bad": 0.0
+        },
+        "0.01": {
+          "mean_bad_window_probability": 0.5002116960226071,
+          "at_least_one_bad": 0.9999999990804463
+        },
+        "0.015625": {
+          "mean_bad_window_probability": 0.9764403934106098,
+          "at_least_one_bad": 1.0
+        }
+      }
+    }
+  },
+  "notes": [
+    "동일 L4 한 대의 배치 실측을 8대에 적용했다. 두 경로 상주와 빠른 전환은 가정이며 HTTP·AWS 실측은 없다.",
+    "서버별 직전 1초 접수 수는 과부하 때 실제 도착 수보다 작다. 직전 추론 중 거절이 있었다면 종료 시각부터 별도 신호를 유지한다.",
+    "저부하 FP32 최대 2장, 중간 FP16 최대 4장, 고부하 FP16 최대 8·16장이다. low 복귀는 대기 2장 이하일 때만 허용한다.",
+    "dual8은 중간 모드 없이 두 경로만 전환한다. pad-time은 중간 모드에서 4장 추론 시간만, pad-full은 오답률도 4장과 같다고 가정한다.",
+    "패딩은 실제 사진만 해독하며 여분 칸을 채우는 비용은 제외했다. 패딩 후의 속도·정확도 실측은 없다.",
+    "상태가 바뀌는 첫 묶음에 전환 비용을 추가한다. 각 서버가 기동 전에 두 정밀도와 배치 크기를 예열했다고 가정한다.",
+    "수용량은 최댓값 × (1 + queue)로 일정하다. queue 0은 고부하에서만 직전 추론 중 거절 후 35ms까지 더 모은다.",
+    "연산과 JPEG 해독은 직렬이다. 지연 표본은 평균 또는 모델 p95를 반복하며 미측정 중간 배치 시간은 선형 보간한다.",
+    "기본은 배치별 오답 균등 분산이다. 미측정 크기에는 같은 정밀도에서 관측한 최대 오답률을 적용한다.",
+    "jitter_pct로 지정한 ±% 범위에서 배치별 시간을 균등하게 흔들고, independent_errors는 응답별로 오답을 독립 추출한다. 둘 다 민감도 가정이다.",
+    "measured_wrong은 동일한 표본 n장의 오답 수다. wrong을 denominator로 나눈 비율을 실험에 사용한다.",
+    "균일한 도착과 고정 배치 시간이 맞물려 나타나는 변화가 있어 전환 지연과 점수 변화가 단조롭지 않을 수 있다.",
+    "sensitivity는 전부 응답한 경우의 독립적인 오답 가정이다. 해당 값은 균등 분산으로 구한 모의 점수에 다시 반영하지 않는다.",
+    "메모리는 서로 다른 실행의 할당량 최댓값을 더한 참고치다. 작업 공간, 예약 메모리, 프로세스 상주량은 미확인이다.",
+    "명세 2.1 10장 산식을 사용했다. 5장과 달리 정확도 5점을 포함하며 장애 단계가 끝날 때 복구를 확인하지 못하면 복구 0점이다.",
+    "장애 5경우의 중앙값·최저점은 가설 비교용이다. 공식 측정 결과와 실제 순위를 예측하지 않는다."
+  ]
+}

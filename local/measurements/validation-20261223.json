@@ -1,0 +1,400 @@
+{
+  "confidence-cross": {
+    "kind": "audit",
+    "rates": {
+      "off": {
+        "first_wrong": 12,
+        "retries": 0,
+        "corrected": 0,
+        "regressed": 0,
+        "wrong": 12
+      },
+      "weak": {
+        "first_wrong": 12,
+        "retries": 141,
+        "corrected": 12,
+        "regressed": 0,
+        "wrong": 0
+      },
+      "cautious": {
+        "first_wrong": 12,
+        "retries": 251,
+        "corrected": 12,
+        "regressed": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "first_wrong": 12,
+        "retries": 368,
+        "corrected": 12,
+        "regressed": 0,
+        "wrong": 0
+      }
+    },
+    "disagreements": {
+      "both_fast": 12,
+      "both_fp32": 0,
+      "det_fast_pose_fp32": 10,
+      "det_fp32_pose_fast": 2
+    },
+    "batches": {
+      "4": 250
+    },
+    "n": 1000,
+    "batch": 4,
+    "seed": 541,
+    "variants": false,
+    "pose_only": false,
+    "target": "practice_answers",
+    "device": "mps",
+    "torch": "2.10.0",
+    "fast": {
+      "detections": 1000,
+      "fallback": 7,
+      "ties_above_threshold": 0,
+      "close_above_threshold": 1,
+      "crowded": 6,
+      "det_bytes": 19788800,
+      "pose_bytes": 2128000
+    },
+    "precise": {
+      "detections": 1000,
+      "fallback": 7,
+      "ties_above_threshold": 0,
+      "close_above_threshold": 1,
+      "crowded": 6,
+      "det_bytes": 19788800,
+      "pose_bytes": 4256000
+    },
+    "elapsed_s": 230.4585079170065
+  },
+  "confidence-variants": {
+    "kind": "audit",
+    "rates": {
+      "off": {
+        "first_wrong": 11,
+        "retries": 0,
+        "corrected": 0,
+        "regressed": 0,
+        "wrong": 11
+      },
+      "weak": {
+        "first_wrong": 11,
+        "retries": 167,
+        "corrected": 9,
+        "regressed": 0,
+        "wrong": 2
+      },
+      "cautious": {
+        "first_wrong": 11,
+        "retries": 271,
+        "corrected": 10,
+        "regressed": 0,
+        "wrong": 1
+      },
+      "strict": {
+        "first_wrong": 11,
+        "retries": 403,
+        "corrected": 10,
+        "regressed": 0,
+        "wrong": 1
+      }
+    },
+    "disagreements": {
+      "both_fast": 11,
+      "both_fp32": 0,
+      "det_fast_pose_fp32": 10,
+      "det_fp32_pose_fast": 1
+    },
+    "batches": {
+      "4": 250
+    },
+    "n": 1000,
+    "batch": 4,
+    "seed": 8417,
+    "variants": true,
+    "pose_only": false,
+    "target": "mps_fp32_b1",
+    "device": "mps",
+    "torch": "2.10.0",
+    "fast": {
+      "detections": 1000,
+      "fallback": 7,
+      "ties_above_threshold": 0,
+      "close_above_threshold": 3,
+      "crowded": 4,
+      "det_bytes": 19788800,
+      "pose_bytes": 2128000
+    },
+    "precise": {
+      "detections": 1000,
+      "fallback": 8,
+      "ties_above_threshold": 0,
+      "close_above_threshold": 4,
+      "crowded": 4,
+      "det_bytes": 22611200,
+      "pose_bytes": 4256000
+    },
+    "elapsed_s": 268.040778625058
+  },
+  "metal-heads-rank": {
+    "runtime": {
+      "model": "mps",
+      "heads": "cpu",
+      "torch": "2.10.0",
+      "ort": "1.32.0"
+    },
+    "seed": 541,
+    "half": false,
+    "compact": {
+      "detections": 1000,
+      "fallback": 7,
+      "det_bytes": 19788800,
+      "pose_bytes": 2128000
+    },
+    "same_input": {
+      "dynamic": {
+        "bytes": 19398848,
+        "exact_boxes": 1000,
+        "max_abs_difference": 0.0
+      },
+      "pairs": {
+        "bytes": 152908800,
+        "per_image_bytes": 42835200,
+        "exact_boxes": 1000,
+        "max_abs_difference": 0.0,
+        "fallback_batches": 13,
+        "fallback_images": 13
+      },
+      "best": {
+        "bytes": 67773600,
+        "per_image_bytes": 16970400,
+        "exact_boxes": 1000,
+        "max_abs_difference": 0.0,
+        "fallback_batches": 6,
+        "fallback_images": 6
+      },
+      "ranked": {
+        "bytes": 36000,
+        "per_image_bytes": 36000,
+        "exact_boxes": 1000,
+        "max_abs_difference": 0.0
+      },
+      "direct": {
+        "exact_boxes": 1000,
+        "max_abs_difference": 0.0
+      }
+    },
+    "bin_changes": 0,
+    "batch": 4,
+    "n": 1000,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "seconds": 116.244,
+    "images_per_second": 8.603,
+    "full_batch_model": {
+      "samples": 250,
+      "images_per_second": 8.921,
+      "p50_ms": 451.331,
+      "p95_ms": 484.813,
+      "p99_ms": 502.972
+    },
+    "partial_images": 0,
+    "images_over_model_deadline": 0,
+    "peak_allocated_mib": null,
+    "ms_per_image": {},
+    "max_mean_px": 2.18647,
+    "max_mean_mm": 11.05894,
+    "first_errors": []
+  },
+  "ranked-cpu-smoke": {
+    "batch": 1,
+    "n": 2,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "seconds": 7.27,
+    "images_per_second": 0.275,
+    "full_batch_model": {
+      "samples": 2,
+      "images_per_second": 0.275,
+      "p50_ms": 3797.153,
+      "p95_ms": 3797.153,
+      "p99_ms": 3797.153
+    },
+    "partial_images": 0,
+    "images_over_model_deadline": 0,
+    "peak_allocated_mib": null,
+    "ms_per_image": {},
+    "max_mean_px": 0.0212,
+    "max_mean_mm": 0.09105,
+    "first_errors": [],
+    "detector_bytes": 72,
+    "dense_images": 0,
+    "device": "cpu",
+    "seed": 233,
+    "threads": 2,
+    "folded": 308,
+    "profile": "onnx-compact-cpu-ranked",
+    "runtime": {
+      "onnxruntime": "1.32.0",
+      "architecture": "arm64",
+      "placement": {
+        "det": {
+          "nodes": {
+            "CPUExecutionProvider": 446
+          },
+          "convolutions": {
+            "CPUExecutionProvider": 182
+          },
+          "trt_kernels": 0,
+          "warmup_batches": [
+            1
+          ],
+          "io_binding": false,
+          "ranked_sha256": "305f789a6438a6ed79765f0e179f4467b778f6bb1fedf5e3eafb11f629f533ec",
+          "summary_bytes": 36,
+          "per_image": true
+        },
+        "pose": {
+          "nodes": {
+            "CPUExecutionProvider": 378
+          },
+          "convolutions": {
+            "CPUExecutionProvider": 140
+          },
+          "trt_kernels": 0,
+          "warmup_batches": [
+            1
+          ],
+          "io_binding": false
+        }
+      }
+    },
+    "startup_seconds": 9.381,
+    "output_bytes": {
+      "det": 688,
+      "pose": 3192
+    },
+    "precision": "fp32"
+  },
+  "ranked-http-smoke": {
+    "backend": "cpu-ranked",
+    "seed": 233,
+    "threads": 3,
+    "startup_seconds": 33.407,
+    "sent": 4,
+    "correct": 4,
+    "ok": true,
+    "responses": [
+      {
+        "ms": 3324.01,
+        "outcome": "ok",
+        "http": 200,
+        "error": "0.02px 0.1mm"
+      },
+      {
+        "ms": 3206.22,
+        "outcome": "ok",
+        "http": 200,
+        "error": "0.02px 0.1mm"
+      },
+      {
+        "ms": 3557.52,
+        "outcome": "ok",
+        "http": 200,
+        "error": "0.01px 0.1mm"
+      },
+      {
+        "ms": 3241.44,
+        "outcome": "ok",
+        "http": 200,
+        "error": "0.00px 0.0mm"
+      }
+    ],
+    "separate_stages": false
+  },
+  "metal-warp-audit": {
+    "device": "mps",
+    "torch": "2.10.0",
+    "opencv": "4.13.0",
+    "seed": 541,
+    "kernel": "shader",
+    "audit": true,
+    "fused": [
+      true,
+      true
+    ],
+    "output_dtypes": {
+      "det": [
+        "torch.float32",
+        "torch.float32",
+        "torch.float32",
+        "torch.float32",
+        "torch.float32",
+        "torch.float32"
+      ],
+      "pose": [
+        "torch.float32",
+        "torch.float32",
+        "torch.float32"
+      ]
+    },
+    "autocast": [],
+    "preconverted": false,
+    "fp16_convs": {},
+    "startup_s": 41.293,
+    "batch": 4,
+    "n": 1000,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "seconds": 122.433,
+    "images_per_second": 8.168,
+    "full_batch_model": {
+      "samples": 250,
+      "images_per_second": 8.5,
+      "p50_ms": 470.42,
+      "p95_ms": 497.575,
+      "p99_ms": 511.633
+    },
+    "partial_images": 0,
+    "images_over_model_deadline": 0,
+    "peak_allocated_mib": null,
+    "ms_per_image": {
+      "read_decode": 4.03,
+      "det_prepare": 0.781,
+      "det_forward": 44.927,
+      "pick_boxes": 24.517,
+      "pose_prepare": 0.745,
+      "pose_forward": 22.267,
+      "coordinates": 0.094,
+      "audit": 24.296,
+      "verify": 0.77
+    },
+    "max_mean_px": 2.18647,
+    "max_mean_mm": 11.05894,
+    "first_errors": [],
+    "warp": {
+      "images": 1000,
+      "reused": 860,
+      "upload_bytes": 48795584,
+      "reference_upload_bytes": 331776000,
+      "rgb_exact": 1000,
+      "center_exact": 1000,
+      "scale_exact": 1000,
+      "bins_exact": 1000,
+      "pose_exact": 1000,
+      "max_rgb_delta": 0
+    },
+    "compact": {
+      "detections": 1000,
+      "fallback": 7,
+      "ties_above_threshold": 0,
+      "close_above_threshold": 1,
+      "crowded": 6,
+      "det_bytes": 19788800,
+      "pose_bytes": 4256000
+    },
+    "same_as_opencv": true,
+    "audit_passed": true
+  }
+}

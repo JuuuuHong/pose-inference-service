@@ -1,0 +1,247 @@
+{
+  "date": "2026-12-22",
+  "mode": "local",
+  "gpu_run": false,
+  "official_submission": false,
+  "official_score": null,
+  "tests_passed": 240,
+  "experimental_server": {
+    "backend": "cpu",
+    "seed": 233,
+    "threads": 6,
+    "startup_seconds": 24.237,
+    "sent": 4,
+    "correct": 4,
+    "ok": true,
+    "responses": [
+      {
+        "ms": 1671.63,
+        "outcome": "ok",
+        "http": 200,
+        "error": "0.02px 0.1mm"
+      },
+      {
+        "ms": 1623.75,
+        "outcome": "ok",
+        "http": 200,
+        "error": "0.02px 0.1mm"
+      },
+      {
+        "ms": 1738.56,
+        "outcome": "ok",
+        "http": 200,
+        "error": "0.01px 0.0mm"
+      },
+      {
+        "ms": 1691.71,
+        "outcome": "ok",
+        "http": 200,
+        "error": "0.00px 0.0mm"
+      }
+    ]
+  },
+  "rehearsal": {
+    "mode": "rehearsal",
+    "files": 1028,
+    "checked": 220,
+    "resumed": [
+      "http-cuda-b4-p0-q1-peak.json.gz",
+      "screen-direct-b3.json.gz",
+      "transition-trt-fp16-q0.json.gz"
+    ],
+    "policies": 148,
+    "winner": null
+  },
+  "method": "CPU FP32, one image per request, seed 233, 6 threads, direct convolution multiply-add counts as two operations. Timings include file reads, may overlap other jobs. No GPU speed inferred.",
+  "convolution_counts": {
+    "det": {
+      "320": {
+        "convolutions": 182,
+        "operations": 70598144000,
+        "after_pool": 4352000
+      },
+      "384": {
+        "convolutions": 182,
+        "operations": 101659412480,
+        "after_pool": 4352000
+      },
+      "640": {
+        "convolutions": 182,
+        "operations": 282379520000,
+        "after_pool": 4352000
+      }
+    },
+    "pose": {
+      "convolutions": 140,
+      "operations": 58230763520,
+      "after_pool": 4352000
+    }
+  },
+  "resolution_trials": [
+    {
+      "side": 320,
+      "margin": null,
+      "offset": 0,
+      "n": 24,
+      "passed": 16,
+      "over_10s": 0,
+      "seconds": 18.6422,
+      "max_mean_px": 15.050835,
+      "max_mean_mm": 91.825578,
+      "mean_detector_ops": 70598144000,
+      "direct_conv_tflops_at_750": 96.62168
+    },
+    {
+      "side": 384,
+      "margin": null,
+      "offset": 0,
+      "n": 24,
+      "passed": 16,
+      "over_10s": 0,
+      "seconds": 22.7437,
+      "max_mean_px": 15.474782,
+      "max_mean_mm": 89.349978,
+      "mean_detector_ops": 101659412480,
+      "direct_conv_tflops_at_750": 119.91763
+    },
+    {
+      "side": 640,
+      "margin": null,
+      "offset": 0,
+      "n": 24,
+      "passed": 24,
+      "over_10s": 0,
+      "seconds": 38.7184,
+      "max_mean_px": 0.937744,
+      "max_mean_mm": 6.463806,
+      "mean_detector_ops": 282379520000,
+      "direct_conv_tflops_at_750": 255.45771
+    },
+    {
+      "side": 640,
+      "margin": 0,
+      "offset": 0,
+      "n": 24,
+      "passed": 21,
+      "over_10s": 0,
+      "seconds": 41.468,
+      "max_mean_px": 6.779249,
+      "max_mean_mm": 57.437633,
+      "mean_detector_ops": 216491980800,
+      "direct_conv_tflops_at_750": 206.04206
+    },
+    {
+      "side": 640,
+      "margin": 64,
+      "offset": 0,
+      "n": 24,
+      "passed": 24,
+      "over_10s": 0,
+      "seconds": 44.8576,
+      "max_mean_px": 2.985217,
+      "max_mean_mm": 21.016261,
+      "mean_detector_ops": 242376371200,
+      "direct_conv_tflops_at_750": 225.45535
+    },
+    {
+      "side": 640,
+      "margin": 128,
+      "offset": 0,
+      "n": 24,
+      "passed": 24,
+      "over_10s": 0,
+      "seconds": 48.7063,
+      "max_mean_px": 1.765389,
+      "max_mean_mm": 19.396945,
+      "mean_detector_ops": 265319353600,
+      "direct_conv_tflops_at_750": 242.66259
+    },
+    {
+      "side": 640,
+      "margin": 64,
+      "offset": 24,
+      "n": 40,
+      "passed": 38,
+      "over_10s": 0,
+      "seconds": 75.7558,
+      "max_mean_px": 4.761955,
+      "max_mean_mm": 33.176994,
+      "mean_detector_ops": 239317306880,
+      "direct_conv_tflops_at_750": 223.16105
+    },
+    {
+      "side": 640,
+      "margin": 128,
+      "offset": 24,
+      "n": 40,
+      "passed": 39,
+      "over_10s": 0,
+      "seconds": 87.8214,
+      "max_mean_px": 4.114085,
+      "max_mean_mm": 25.459578,
+      "mean_detector_ops": 263319196160,
+      "direct_conv_tflops_at_750": 241.16247
+    },
+    {
+      "side": 640,
+      "margin": null,
+      "offset": 24,
+      "n": 40,
+      "passed": 40,
+      "over_10s": 0,
+      "seconds": 90.5887,
+      "max_mean_px": 0.026541,
+      "max_mean_mm": 0.716378,
+      "mean_detector_ops": 282379520000,
+      "direct_conv_tflops_at_750": 255.45771
+    }
+  ],
+  "local_docker": {
+    "id": "sha256:aea10e9876561b00e67e96ae83b955f3add7cdd8ca70b7d02abf155735b0cbf8",
+    "os": "linux",
+    "architecture": "amd64",
+    "user": "10001:10001",
+    "bytes": 16915046300,
+    "torch": "2.5.1",
+    "onnxruntime_gpu": "1.20.2",
+    "tensorrt": "10.4.0",
+    "backend": "cpu",
+    "first_launch": {
+      "image": "motiphysio-ort:local",
+      "seed": 233,
+      "ok": false,
+      "error": "docker run 시간 초과",
+      "elapsed_s": 45.704
+    },
+    "probe": {
+      "image": "motiphysio-ort:local",
+      "seed": 233,
+      "ok": true,
+      "health_status": 200,
+      "health_seconds": 87.051,
+      "status": 200,
+      "latency_ms": 8304.615129000013,
+      "request_id_ok": true,
+      "within_deadline": true,
+      "answer": "ok",
+      "detail": "0.01px 0.0mm",
+      "cleaned": true,
+      "elapsed_s": 97.127
+    }
+  },
+  "cleanup_probe": {
+    "image": "motiphysio-service:local",
+    "seed": 233,
+    "ok": true,
+    "health_status": 200,
+    "health_seconds": 16.899,
+    "status": 200,
+    "latency_ms": 8207.37875299983,
+    "request_id_ok": true,
+    "within_deadline": true,
+    "answer": "ok",
+    "detail": "0.01px 0.0mm",
+    "cleaned": true,
+    "elapsed_s": 26.88
+  }
+}

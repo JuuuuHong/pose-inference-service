@@ -1,0 +1,56 @@
+{
+  "opencv": "4.13.0",
+  "torch": "2.10.0",
+  "device": "cpu",
+  "threads": 1,
+  "batch": 4,
+  "seed": 602,
+  "fused_translation": true,
+  "fused_row": true,
+  "compact_bytes": 2704,
+  "general_bytes": 5392,
+  "full_grid_i32_bytes": 884736,
+  "gather_i32_bytes": 442368,
+  "two_rgb_i32_planes": 2654208,
+  "measurements": {
+    "whole": {
+      "opencv_s": 0.5274742093170062,
+      "table_s": 0.06332578987348825,
+      "torch_s": 3.36083404335659,
+      "cases": 1000,
+      "general_batch_images": 0,
+      "table_bytes": 2704000,
+      "crop_bytes": 331776000,
+      "raw_bytes": 852390273,
+      "metadata_exact": 1000,
+      "rgb_exact": 1000
+    },
+    "fractional": {
+      "opencv_s": 0.5133262362796813,
+      "table_s": 0.06980104942340404,
+      "torch_s": 3.3253398360684514,
+      "cases": 1000,
+      "general_batch_images": 12,
+      "table_bytes": 2736256,
+      "crop_bytes": 331776000,
+      "raw_bytes": 852390273,
+      "metadata_exact": 1000,
+      "rgb_exact": 1000
+    },
+    "hybrid_fractional": {
+      "cpu_s": 3.168560328311287,
+      "cases": 1000,
+      "upload_bytes": 48786016,
+      "reused": 860,
+      "mixed_batches": 121,
+      "rgb_exact": 1000,
+      "metadata_exact": 1000
+    }
+  },
+  "stress": {
+    "samples": 256,
+    "exact": 256,
+    "max_delta": 0,
+    "seed": 2921
+  }
+}

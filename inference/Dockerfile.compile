@@ -1,0 +1,8 @@
+# 로컬 torch.compile 비교 전용 이미지다. 서비스 기본 이미지의 레이어와 가중치를 그대로 쓴다.
+FROM motiphysio-service:local
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends gcc g++ libc6-dev \
+    && rm -rf /var/lib/apt/lists/*
+ENV CC=gcc CXX=g++ TORCHINDUCTOR_CACHE_DIR=/tmp/torchinductor TRITON_CACHE_DIR=/tmp/triton
+COPY inference/*.py /app/
+USER 10001:10001

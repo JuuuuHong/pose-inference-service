@@ -1,0 +1,255 @@
+{
+  "date": "2026-12-22",
+  "scope": "local_cpu",
+  "gpu_run": false,
+  "official_submission": false,
+  "tests": {
+    "passed": 183,
+    "core": 98,
+    "retried_in_dedicated_env": 52,
+    "native_additional": 15,
+    "docker": 18
+  },
+  "pipeline": {
+    "device": "cpu",
+    "precision": "fp32",
+    "profile": "direct",
+    "batch_pixels": true,
+    "batch": 3,
+    "n": 3,
+    "seed": 233,
+    "threads": 8,
+    "identical": 3,
+    "prefetch": true,
+    "passed": 3,
+    "max_px": 0.00707,
+    "max_mm": 0.0309,
+    "http_smoke": {
+      "planned": 1,
+      "sent": 1,
+      "counts": {
+        "ok": 1,
+        "wrong": 0,
+        "timeout": 0,
+        "conn_error": 0,
+        "http_error": 0,
+        "bad_format": 0,
+        "id_mismatch": 0
+      },
+      "loss_rate": 0.0,
+      "p50_ms": 8575.6,
+      "p95_ms": 8575.6,
+      "p99_ms": 8575.6,
+      "max_ms": 8575.6,
+      "status_codes": {
+        "200": 1
+      }
+    }
+  },
+  "compact_onnx": {
+    "onnxruntime": "1.32.0",
+    "architecture": "arm64",
+    "placement": {
+      "det": {
+        "nodes": {
+          "CPUExecutionProvider": 1284
+        },
+        "convolutions": {
+          "CPUExecutionProvider": 546
+        },
+        "trt_kernels": 0,
+        "warmup_batches": [
+          1,
+          2,
+          3
+        ]
+      },
+      "pose": {
+        "nodes": {
+          "CPUExecutionProvider": 1134
+        },
+        "convolutions": {
+          "CPUExecutionProvider": 420
+        },
+        "trt_kernels": 0,
+        "warmup_batches": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "seed": 233,
+    "threads": 4,
+    "trials": [
+      {
+        "batch": 1,
+        "n": 4,
+        "accuracy": 1.0,
+        "wrong": 0,
+        "partial_images": 0,
+        "images_over_model_deadline": 0
+      },
+      {
+        "batch": 3,
+        "n": 4,
+        "accuracy": 1.0,
+        "wrong": 0,
+        "partial_images": 1,
+        "images_over_model_deadline": 0
+      }
+    ],
+    "requests": [
+      {
+        "max_batch": 1,
+        "sent": 1,
+        "counts": {
+          "ok": 1,
+          "wrong": 0,
+          "timeout": 0,
+          "conn_error": 0,
+          "http_error": 0,
+          "bad_format": 0,
+          "id_mismatch": 0
+        },
+        "accuracy": 1.0,
+        "schedule_ok": true
+      },
+      {
+        "max_batch": 3,
+        "sent": 1,
+        "counts": {
+          "ok": 1,
+          "wrong": 0,
+          "timeout": 0,
+          "conn_error": 0,
+          "http_error": 0,
+          "bad_format": 0,
+          "id_mismatch": 0
+        },
+        "accuracy": 1.0,
+        "schedule_ok": true
+      }
+    ]
+  },
+  "synthetic_inductor": {
+    "torch": "2.1.2",
+    "device": "cpu",
+    "compiled": {
+      "det": {
+        "compiles": 1,
+        "executions": 2,
+        "calls": 2
+      },
+      "pose": {
+        "compiles": 1,
+        "executions": 2,
+        "calls": 2
+      }
+    }
+  },
+  "overload": {
+    "architecture": "arm64",
+    "python": "3.13.18",
+    "aiohttp": "3.14.5",
+    "body_bytes": 137920,
+    "construction_count": 3000,
+    "requests": 512,
+    "concurrency": 16,
+    "samples": {
+      "exception": {
+        "build_us": [
+          4.321,
+          4.336,
+          4.332,
+          4.256,
+          4.259,
+          4.136,
+          4.239,
+          4.244
+        ],
+        "loopback_us": [
+          123.245,
+          115.895,
+          121.278,
+          126.186,
+          117.148,
+          127.53,
+          123.713,
+          126.646
+        ]
+      },
+      "response": {
+        "build_us": [
+          0.604,
+          0.571,
+          0.607,
+          0.573,
+          0.625,
+          0.588,
+          0.618,
+          0.592
+        ],
+        "loopback_us": [
+          109.525,
+          108.098,
+          102.198,
+          108.021,
+          108.727,
+          119.669,
+          104.755,
+          115.056
+        ]
+      }
+    },
+    "median": {
+      "exception": {
+        "build_us": 4.258,
+        "loopback_us": 123.479
+      },
+      "response": {
+        "build_us": 0.598,
+        "loopback_us": 108.412
+      }
+    }
+  },
+  "zero_image_fx": {
+    "torch": "2.1.2",
+    "device": "cpu",
+    "backend": "fx",
+    "trial": "direct",
+    "identical": 1,
+    "compiled": {
+      "det": {
+        "compiles": 1,
+        "executions": 1,
+        "calls": 1
+      },
+      "pose": {
+        "compiles": 1,
+        "executions": 1,
+        "calls": 1
+      }
+    }
+  },
+  "practice_photo_fx": {
+    "torch": "2.1.2",
+    "device": "cpu",
+    "backend": "fx",
+    "trial": "direct",
+    "identical": 1,
+    "passed": 1,
+    "compiled": {
+      "det": {
+        "compiles": 1,
+        "executions": 1,
+        "calls": 1
+      },
+      "pose": {
+        "compiles": 1,
+        "executions": 1,
+        "calls": 1
+      }
+    }
+  }
+}

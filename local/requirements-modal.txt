@@ -1,0 +1,3 @@
+# 기준 PyTorch 컨테이너의 Python 3.10을 지원하는 버전이다.
+modal==1.6.4
+Pillow==13.0.0

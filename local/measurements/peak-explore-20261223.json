@@ -1,0 +1,836 @@
+{
+  "split_seed": 4191,
+  "mps_seed": 541,
+  "l4_seed": 233,
+  "note": "신호는 MPS 배치 1에서, L4 오답은 배치 4에서 얻었다. 탐지는 FP32 복구를 보장하지 않는다.",
+  "development": {
+    "n": 600,
+    "wrong": {
+      "l4": 6,
+      "mps": 7,
+      "strict": 0
+    },
+    "both_wrong": 5,
+    "l4_wrong_also_strict_wrong": 0,
+    "rules": {
+      "target_05": {
+        "retry": 32,
+        "retry_rate": 0.05333333333333334,
+        "l4": {
+          "detected": 6,
+          "missed": 0,
+          "unnecessary": 26,
+          "unnecessary_rate": 0.04377104377104377
+        },
+        "mps": {
+          "detected": 7,
+          "missed": 0,
+          "unnecessary": 25,
+          "unnecessary_rate": 0.04215851602023609
+        },
+        "strict": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 32,
+          "unnecessary_rate": 0.05333333333333334
+        }
+      },
+      "target_10": {
+        "retry": 64,
+        "retry_rate": 0.10666666666666667,
+        "l4": {
+          "detected": 6,
+          "missed": 0,
+          "unnecessary": 58,
+          "unnecessary_rate": 0.09764309764309764
+        },
+        "mps": {
+          "detected": 7,
+          "missed": 0,
+          "unnecessary": 57,
+          "unnecessary_rate": 0.09612141652613827
+        },
+        "strict": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 64,
+          "unnecessary_rate": 0.10666666666666667
+        }
+      },
+      "target_15": {
+        "retry": 89,
+        "retry_rate": 0.14833333333333334,
+        "l4": {
+          "detected": 6,
+          "missed": 0,
+          "unnecessary": 83,
+          "unnecessary_rate": 0.13973063973063973
+        },
+        "mps": {
+          "detected": 7,
+          "missed": 0,
+          "unnecessary": 82,
+          "unnecessary_rate": 0.13827993254637436
+        },
+        "strict": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 89,
+          "unnecessary_rate": 0.14833333333333334
+        }
+      },
+      "low_only": {
+        "retry": 86,
+        "retry_rate": 0.14333333333333334,
+        "l4": {
+          "detected": 5,
+          "missed": 1,
+          "unnecessary": 81,
+          "unnecessary_rate": 0.13636363636363635
+        },
+        "mps": {
+          "detected": 7,
+          "missed": 0,
+          "unnecessary": 79,
+          "unnecessary_rate": 0.13322091062394603
+        },
+        "strict": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 86,
+          "unnecessary_rate": 0.14333333333333334
+        }
+      },
+      "low_near_05": {
+        "retry": 35,
+        "retry_rate": 0.058333333333333334,
+        "l4": {
+          "detected": 6,
+          "missed": 0,
+          "unnecessary": 29,
+          "unnecessary_rate": 0.04882154882154882
+        },
+        "mps": {
+          "detected": 6,
+          "missed": 1,
+          "unnecessary": 29,
+          "unnecessary_rate": 0.048903878583473864
+        },
+        "strict": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 35,
+          "unnecessary_rate": 0.058333333333333334
+        }
+      },
+      "low_near_10": {
+        "retry": 63,
+        "retry_rate": 0.105,
+        "l4": {
+          "detected": 6,
+          "missed": 0,
+          "unnecessary": 57,
+          "unnecessary_rate": 0.09595959595959595
+        },
+        "mps": {
+          "detected": 7,
+          "missed": 0,
+          "unnecessary": 56,
+          "unnecessary_rate": 0.09443507588532883
+        },
+        "strict": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 63,
+          "unnecessary_rate": 0.105
+        }
+      },
+      "low_near_z": {
+        "retry": 93,
+        "retry_rate": 0.155,
+        "l4": {
+          "detected": 6,
+          "missed": 0,
+          "unnecessary": 87,
+          "unnecessary_rate": 0.14646464646464646
+        },
+        "mps": {
+          "detected": 7,
+          "missed": 0,
+          "unnecessary": 86,
+          "unnecessary_rate": 0.14502529510961215
+        },
+        "strict": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 93,
+          "unnecessary_rate": 0.155
+        }
+      }
+    }
+  },
+  "validation": {
+    "n": 200,
+    "wrong": {
+      "l4": 2,
+      "mps": 0,
+      "strict": 1
+    },
+    "both_wrong": 0,
+    "l4_wrong_also_strict_wrong": 1,
+    "rules": {
+      "target_05": {
+        "retry": 8,
+        "retry_rate": 0.04,
+        "l4": {
+          "detected": 1,
+          "missed": 1,
+          "unnecessary": 7,
+          "unnecessary_rate": 0.03535353535353535
+        },
+        "mps": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 8,
+          "unnecessary_rate": 0.04
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 7,
+          "unnecessary_rate": 0.035175879396984924
+        }
+      },
+      "target_10": {
+        "retry": 16,
+        "retry_rate": 0.08,
+        "l4": {
+          "detected": 2,
+          "missed": 0,
+          "unnecessary": 14,
+          "unnecessary_rate": 0.0707070707070707
+        },
+        "mps": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 16,
+          "unnecessary_rate": 0.08
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 15,
+          "unnecessary_rate": 0.07537688442211055
+        }
+      },
+      "target_15": {
+        "retry": 25,
+        "retry_rate": 0.125,
+        "l4": {
+          "detected": 2,
+          "missed": 0,
+          "unnecessary": 23,
+          "unnecessary_rate": 0.11616161616161616
+        },
+        "mps": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 25,
+          "unnecessary_rate": 0.125
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 24,
+          "unnecessary_rate": 0.12060301507537688
+        }
+      },
+      "low_only": {
+        "retry": 24,
+        "retry_rate": 0.12,
+        "l4": {
+          "detected": 1,
+          "missed": 1,
+          "unnecessary": 23,
+          "unnecessary_rate": 0.11616161616161616
+        },
+        "mps": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 24,
+          "unnecessary_rate": 0.12
+        },
+        "strict": {
+          "detected": 0,
+          "missed": 1,
+          "unnecessary": 24,
+          "unnecessary_rate": 0.12060301507537688
+        }
+      },
+      "low_near_05": {
+        "retry": 6,
+        "retry_rate": 0.03,
+        "l4": {
+          "detected": 1,
+          "missed": 1,
+          "unnecessary": 5,
+          "unnecessary_rate": 0.025252525252525252
+        },
+        "mps": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 6,
+          "unnecessary_rate": 0.03
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 5,
+          "unnecessary_rate": 0.02512562814070352
+        }
+      },
+      "low_near_10": {
+        "retry": 17,
+        "retry_rate": 0.085,
+        "l4": {
+          "detected": 1,
+          "missed": 1,
+          "unnecessary": 16,
+          "unnecessary_rate": 0.08080808080808081
+        },
+        "mps": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 17,
+          "unnecessary_rate": 0.085
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 16,
+          "unnecessary_rate": 0.08040201005025126
+        }
+      },
+      "low_near_z": {
+        "retry": 26,
+        "retry_rate": 0.13,
+        "l4": {
+          "detected": 2,
+          "missed": 0,
+          "unnecessary": 24,
+          "unnecessary_rate": 0.12121212121212122
+        },
+        "mps": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 26,
+          "unnecessary_rate": 0.13
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 25,
+          "unnecessary_rate": 0.12562814070351758
+        }
+      }
+    }
+  },
+  "calibration": {
+    "n": 800,
+    "wrong": {
+      "l4": 8,
+      "mps": 7,
+      "strict": 1
+    },
+    "both_wrong": 5,
+    "l4_wrong_also_strict_wrong": 1,
+    "rules": {
+      "target_05": {
+        "retry": 40,
+        "retry_rate": 0.05,
+        "l4": {
+          "detected": 7,
+          "missed": 1,
+          "unnecessary": 33,
+          "unnecessary_rate": 0.041666666666666664
+        },
+        "mps": {
+          "detected": 7,
+          "missed": 0,
+          "unnecessary": 33,
+          "unnecessary_rate": 0.0416141235813367
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 39,
+          "unnecessary_rate": 0.04881101376720901
+        }
+      },
+      "target_10": {
+        "retry": 80,
+        "retry_rate": 0.1,
+        "l4": {
+          "detected": 8,
+          "missed": 0,
+          "unnecessary": 72,
+          "unnecessary_rate": 0.09090909090909091
+        },
+        "mps": {
+          "detected": 7,
+          "missed": 0,
+          "unnecessary": 73,
+          "unnecessary_rate": 0.09205548549810845
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 79,
+          "unnecessary_rate": 0.09887359198998748
+        }
+      },
+      "target_15": {
+        "retry": 114,
+        "retry_rate": 0.1425,
+        "l4": {
+          "detected": 8,
+          "missed": 0,
+          "unnecessary": 106,
+          "unnecessary_rate": 0.13383838383838384
+        },
+        "mps": {
+          "detected": 7,
+          "missed": 0,
+          "unnecessary": 107,
+          "unnecessary_rate": 0.13493064312736444
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 113,
+          "unnecessary_rate": 0.1414267834793492
+        }
+      },
+      "low_only": {
+        "retry": 110,
+        "retry_rate": 0.1375,
+        "l4": {
+          "detected": 6,
+          "missed": 2,
+          "unnecessary": 104,
+          "unnecessary_rate": 0.13131313131313133
+        },
+        "mps": {
+          "detected": 7,
+          "missed": 0,
+          "unnecessary": 103,
+          "unnecessary_rate": 0.12988650693568726
+        },
+        "strict": {
+          "detected": 0,
+          "missed": 1,
+          "unnecessary": 110,
+          "unnecessary_rate": 0.1376720901126408
+        }
+      },
+      "low_near_05": {
+        "retry": 41,
+        "retry_rate": 0.05125,
+        "l4": {
+          "detected": 7,
+          "missed": 1,
+          "unnecessary": 34,
+          "unnecessary_rate": 0.04292929292929293
+        },
+        "mps": {
+          "detected": 6,
+          "missed": 1,
+          "unnecessary": 35,
+          "unnecessary_rate": 0.044136191677175286
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 40,
+          "unnecessary_rate": 0.05006257822277847
+        }
+      },
+      "low_near_10": {
+        "retry": 80,
+        "retry_rate": 0.1,
+        "l4": {
+          "detected": 7,
+          "missed": 1,
+          "unnecessary": 73,
+          "unnecessary_rate": 0.09217171717171717
+        },
+        "mps": {
+          "detected": 7,
+          "missed": 0,
+          "unnecessary": 73,
+          "unnecessary_rate": 0.09205548549810845
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 79,
+          "unnecessary_rate": 0.09887359198998748
+        }
+      },
+      "low_near_z": {
+        "retry": 119,
+        "retry_rate": 0.14875,
+        "l4": {
+          "detected": 8,
+          "missed": 0,
+          "unnecessary": 111,
+          "unnecessary_rate": 0.14015151515151514
+        },
+        "mps": {
+          "detected": 7,
+          "missed": 0,
+          "unnecessary": 112,
+          "unnecessary_rate": 0.14123581336696092
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 118,
+          "unnecessary_rate": 0.1476846057571965
+        }
+      }
+    }
+  },
+  "holdout": {
+    "n": 200,
+    "wrong": {
+      "l4": 3,
+      "mps": 4,
+      "strict": 0
+    },
+    "both_wrong": 3,
+    "l4_wrong_also_strict_wrong": 0,
+    "rules": {
+      "target_05": {
+        "retry": 12,
+        "retry_rate": 0.06,
+        "l4": {
+          "detected": 2,
+          "missed": 1,
+          "unnecessary": 10,
+          "unnecessary_rate": 0.050761421319796954
+        },
+        "mps": {
+          "detected": 2,
+          "missed": 2,
+          "unnecessary": 10,
+          "unnecessary_rate": 0.05102040816326531
+        },
+        "strict": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 12,
+          "unnecessary_rate": 0.06
+        }
+      },
+      "target_10": {
+        "retry": 24,
+        "retry_rate": 0.12,
+        "l4": {
+          "detected": 3,
+          "missed": 0,
+          "unnecessary": 21,
+          "unnecessary_rate": 0.1065989847715736
+        },
+        "mps": {
+          "detected": 4,
+          "missed": 0,
+          "unnecessary": 20,
+          "unnecessary_rate": 0.10204081632653061
+        },
+        "strict": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 24,
+          "unnecessary_rate": 0.12
+        }
+      },
+      "target_15": {
+        "retry": 32,
+        "retry_rate": 0.16,
+        "l4": {
+          "detected": 3,
+          "missed": 0,
+          "unnecessary": 29,
+          "unnecessary_rate": 0.14720812182741116
+        },
+        "mps": {
+          "detected": 4,
+          "missed": 0,
+          "unnecessary": 28,
+          "unnecessary_rate": 0.14285714285714285
+        },
+        "strict": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 32,
+          "unnecessary_rate": 0.16
+        }
+      },
+      "low_only": {
+        "retry": 31,
+        "retry_rate": 0.155,
+        "l4": {
+          "detected": 3,
+          "missed": 0,
+          "unnecessary": 28,
+          "unnecessary_rate": 0.14213197969543148
+        },
+        "mps": {
+          "detected": 4,
+          "missed": 0,
+          "unnecessary": 27,
+          "unnecessary_rate": 0.1377551020408163
+        },
+        "strict": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 31,
+          "unnecessary_rate": 0.155
+        }
+      },
+      "low_near_05": {
+        "retry": 13,
+        "retry_rate": 0.065,
+        "l4": {
+          "detected": 3,
+          "missed": 0,
+          "unnecessary": 10,
+          "unnecessary_rate": 0.050761421319796954
+        },
+        "mps": {
+          "detected": 3,
+          "missed": 1,
+          "unnecessary": 10,
+          "unnecessary_rate": 0.05102040816326531
+        },
+        "strict": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 13,
+          "unnecessary_rate": 0.065
+        }
+      },
+      "low_near_10": {
+        "retry": 24,
+        "retry_rate": 0.12,
+        "l4": {
+          "detected": 3,
+          "missed": 0,
+          "unnecessary": 21,
+          "unnecessary_rate": 0.1065989847715736
+        },
+        "mps": {
+          "detected": 3,
+          "missed": 1,
+          "unnecessary": 21,
+          "unnecessary_rate": 0.10714285714285714
+        },
+        "strict": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 24,
+          "unnecessary_rate": 0.12
+        }
+      },
+      "low_near_z": {
+        "retry": 34,
+        "retry_rate": 0.17,
+        "l4": {
+          "detected": 3,
+          "missed": 0,
+          "unnecessary": 31,
+          "unnecessary_rate": 0.15736040609137056
+        },
+        "mps": {
+          "detected": 4,
+          "missed": 0,
+          "unnecessary": 30,
+          "unnecessary_rate": 0.15306122448979592
+        },
+        "strict": {
+          "detected": 0,
+          "missed": 0,
+          "unnecessary": 34,
+          "unnecessary_rate": 0.17
+        }
+      }
+    }
+  },
+  "all": {
+    "n": 1000,
+    "wrong": {
+      "l4": 11,
+      "mps": 11,
+      "strict": 1
+    },
+    "both_wrong": 8,
+    "l4_wrong_also_strict_wrong": 1,
+    "rules": {
+      "target_05": {
+        "retry": 52,
+        "retry_rate": 0.052,
+        "l4": {
+          "detected": 9,
+          "missed": 2,
+          "unnecessary": 43,
+          "unnecessary_rate": 0.043478260869565216
+        },
+        "mps": {
+          "detected": 9,
+          "missed": 2,
+          "unnecessary": 43,
+          "unnecessary_rate": 0.043478260869565216
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 51,
+          "unnecessary_rate": 0.05105105105105105
+        }
+      },
+      "target_10": {
+        "retry": 104,
+        "retry_rate": 0.104,
+        "l4": {
+          "detected": 11,
+          "missed": 0,
+          "unnecessary": 93,
+          "unnecessary_rate": 0.09403437815975733
+        },
+        "mps": {
+          "detected": 11,
+          "missed": 0,
+          "unnecessary": 93,
+          "unnecessary_rate": 0.09403437815975733
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 103,
+          "unnecessary_rate": 0.1031031031031031
+        }
+      },
+      "target_15": {
+        "retry": 146,
+        "retry_rate": 0.146,
+        "l4": {
+          "detected": 11,
+          "missed": 0,
+          "unnecessary": 135,
+          "unnecessary_rate": 0.1365015166835187
+        },
+        "mps": {
+          "detected": 11,
+          "missed": 0,
+          "unnecessary": 135,
+          "unnecessary_rate": 0.1365015166835187
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 145,
+          "unnecessary_rate": 0.14514514514514515
+        }
+      },
+      "low_only": {
+        "retry": 141,
+        "retry_rate": 0.141,
+        "l4": {
+          "detected": 9,
+          "missed": 2,
+          "unnecessary": 132,
+          "unnecessary_rate": 0.13346814964610718
+        },
+        "mps": {
+          "detected": 11,
+          "missed": 0,
+          "unnecessary": 130,
+          "unnecessary_rate": 0.13144590495449948
+        },
+        "strict": {
+          "detected": 0,
+          "missed": 1,
+          "unnecessary": 141,
+          "unnecessary_rate": 0.14114114114114115
+        }
+      },
+      "low_near_05": {
+        "retry": 54,
+        "retry_rate": 0.054,
+        "l4": {
+          "detected": 10,
+          "missed": 1,
+          "unnecessary": 44,
+          "unnecessary_rate": 0.044489383215369056
+        },
+        "mps": {
+          "detected": 9,
+          "missed": 2,
+          "unnecessary": 45,
+          "unnecessary_rate": 0.0455005055611729
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 53,
+          "unnecessary_rate": 0.05305305305305305
+        }
+      },
+      "low_near_10": {
+        "retry": 104,
+        "retry_rate": 0.104,
+        "l4": {
+          "detected": 10,
+          "missed": 1,
+          "unnecessary": 94,
+          "unnecessary_rate": 0.09504550050556117
+        },
+        "mps": {
+          "detected": 10,
+          "missed": 1,
+          "unnecessary": 94,
+          "unnecessary_rate": 0.09504550050556117
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 103,
+          "unnecessary_rate": 0.1031031031031031
+        }
+      },
+      "low_near_z": {
+        "retry": 153,
+        "retry_rate": 0.153,
+        "l4": {
+          "detected": 11,
+          "missed": 0,
+          "unnecessary": 142,
+          "unnecessary_rate": 0.1435793731041456
+        },
+        "mps": {
+          "detected": 11,
+          "missed": 0,
+          "unnecessary": 142,
+          "unnecessary_rate": 0.1435793731041456
+        },
+        "strict": {
+          "detected": 1,
+          "missed": 0,
+          "unnecessary": 152,
+          "unnecessary_rate": 0.15215215215215216
+        }
+      }
+    }
+  }
+}

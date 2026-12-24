@@ -1,0 +1,707 @@
+{
+  "mode": "repeated_inference",
+  "count": 1000,
+  "records": 23,
+  "groups": [
+    {
+      "settings": {
+        "det": {
+          "graph": "87d92062fb730d6e4d8a1b2e68a727bf3cd82326103a11a44b8727b8855f7c14",
+          "options": {
+            "maximum": 4,
+            "optimum": 4,
+            "precision": "fp16",
+            "workspace_mib": 1024,
+            "optimization_level": 1
+          },
+          "precision_policy": "11202f985f8a1dd5c2b2a2719e9dd8bb3224adb598f50832beb3271135c0482f",
+          "scope": "logits",
+          "tf32": false,
+          "int8": false,
+          "capture": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "runtime": {
+            "gpu": "NVIDIA L4",
+            "architecture": "x86_64",
+            "torch": "2.5.1+cu124",
+            "cuda": "12.4",
+            "onnx": "1.17.0",
+            "tensorrt": "10.4.0",
+            "capability": [
+              8,
+              9
+            ],
+            "tf32_override": "0"
+          }
+        },
+        "pose": {
+          "graph": "dfc320ddb098b65b8a1b62e307af933b7e3104025fc22b16b0fa1fd1cc314f33",
+          "options": {
+            "maximum": 4,
+            "optimum": 4,
+            "precision": "fp16",
+            "workspace_mib": 1024,
+            "optimization_level": 1
+          },
+          "precision_policy": "11202f985f8a1dd5c2b2a2719e9dd8bb3224adb598f50832beb3271135c0482f",
+          "scope": "dense",
+          "tf32": false,
+          "int8": false,
+          "capture": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "runtime": {
+            "gpu": "NVIDIA L4",
+            "architecture": "x86_64",
+            "torch": "2.5.1+cu124",
+            "cuda": "12.4",
+            "onnx": "1.17.0",
+            "tensorrt": "10.4.0",
+            "capability": [
+              8,
+              9
+            ],
+            "tf32_override": "0"
+          }
+        }
+      },
+      "checks": {
+        "T6/final-search-one-b4": {
+          "source": "59e2dd12bbb99454f8e5f46baf3e7342244379874dd8e75dc83986dde92f8c16",
+          "record": "043e10555c5f3a861d8a7c3f767404f75f8e25a09cc89b80bbb1d43c1f45ccdf",
+          "correct": 959,
+          "fps": 65.959
+        },
+        "T8/final-flow-four-b4": {
+          "source": "f9818dad0270153fdf5a7a8813095a26dfc8c263bec12649aa3808a8966064f4",
+          "record": "10f4d682fd41313caf99f2d7e3c4ff36880ec9c0bff27ab5c2ec654eae30d90c",
+          "correct": 958,
+          "fps": 68.099
+        },
+        "T10/screen-surge-fast-b4": {
+          "source": "15b3102c099f70bc5a24073fa06ed323f8c601fa586ad603e3092f7f720eae05",
+          "record": "29062dbf27e2072bff2af2ebc72fe3b3b21375dd224887c047af8098090491da",
+          "correct": 952,
+          "fps": 67.107
+        }
+      },
+      "pairs": [
+        {
+          "a": "T6/final-search-one-b4",
+          "b": "T8/final-flow-four-b4",
+          "same_engine": false,
+          "same_build_key": false,
+          "same_adapter": false,
+          "same_coordinates": false,
+          "common_wrong": 26,
+          "a_only": 15,
+          "b_only": 16
+        },
+        {
+          "a": "T6/final-search-one-b4",
+          "b": "T10/screen-surge-fast-b4",
+          "same_engine": false,
+          "same_build_key": false,
+          "same_adapter": false,
+          "same_coordinates": false,
+          "common_wrong": 32,
+          "a_only": 9,
+          "b_only": 16
+        },
+        {
+          "a": "T8/final-flow-four-b4",
+          "b": "T10/screen-surge-fast-b4",
+          "same_engine": false,
+          "same_build_key": false,
+          "same_adapter": false,
+          "same_coordinates": false,
+          "common_wrong": 29,
+          "a_only": 13,
+          "b_only": 19
+        }
+      ],
+      "plans": 3,
+      "always_correct": 935,
+      "always_wrong": 21,
+      "unstable": 44,
+      "lowest_correct": 952,
+      "highest_correct": 959
+    },
+    {
+      "settings": {
+        "det": {
+          "graph": "87d92062fb730d6e4d8a1b2e68a727bf3cd82326103a11a44b8727b8855f7c14",
+          "options": {
+            "maximum": 4,
+            "optimum": 4,
+            "precision": "fp16",
+            "workspace_mib": 1024,
+            "optimization_level": 1
+          },
+          "precision_policy": "11202f985f8a1dd5c2b2a2719e9dd8bb3224adb598f50832beb3271135c0482f",
+          "scope": "head",
+          "tf32": false,
+          "int8": false,
+          "capture": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "runtime": {
+            "gpu": "NVIDIA L4",
+            "architecture": "x86_64",
+            "torch": "2.5.1+cu124",
+            "cuda": "12.4",
+            "onnx": "1.17.0",
+            "tensorrt": "10.4.0",
+            "capability": [
+              8,
+              9
+            ],
+            "tf32_override": "0"
+          }
+        },
+        "pose": {
+          "graph": "dfc320ddb098b65b8a1b62e307af933b7e3104025fc22b16b0fa1fd1cc314f33",
+          "options": {
+            "maximum": 4,
+            "optimum": 4,
+            "precision": "fp16",
+            "workspace_mib": 1024,
+            "optimization_level": 1
+          },
+          "precision_policy": "11202f985f8a1dd5c2b2a2719e9dd8bb3224adb598f50832beb3271135c0482f",
+          "scope": "dense",
+          "tf32": false,
+          "int8": false,
+          "capture": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "runtime": {
+            "gpu": "NVIDIA L4",
+            "architecture": "x86_64",
+            "torch": "2.5.1+cu124",
+            "cuda": "12.4",
+            "onnx": "1.17.0",
+            "tensorrt": "10.4.0",
+            "capability": [
+              8,
+              9
+            ],
+            "tf32_override": "0"
+          }
+        }
+      },
+      "checks": {
+        "T6/final-search-head-b4": {
+          "source": "59e2dd12bbb99454f8e5f46baf3e7342244379874dd8e75dc83986dde92f8c16",
+          "record": "ea9f8a81b68de65c198c7b13ccc9464e067f58cfbf3324f14ece36b92e957c57",
+          "correct": 979,
+          "fps": 57.954
+        },
+        "T10/screen-surge-head-b4": {
+          "source": "15b3102c099f70bc5a24073fa06ed323f8c601fa586ad603e3092f7f720eae05",
+          "record": "a869336b409e1f2dff58de1ea0d802c5b6d51e49f56c985481c3195887d56584",
+          "correct": 978,
+          "fps": 58.295
+        }
+      },
+      "pairs": [
+        {
+          "a": "T6/final-search-head-b4",
+          "b": "T10/screen-surge-head-b4",
+          "same_engine": false,
+          "same_build_key": false,
+          "same_adapter": false,
+          "same_coordinates": false,
+          "common_wrong": 14,
+          "a_only": 7,
+          "b_only": 8
+        }
+      ],
+      "plans": 2,
+      "always_correct": 971,
+      "always_wrong": 14,
+      "unstable": 15,
+      "lowest_correct": 978,
+      "highest_correct": 979
+    },
+    {
+      "settings": {
+        "det": {
+          "graph": "87d92062fb730d6e4d8a1b2e68a727bf3cd82326103a11a44b8727b8855f7c14",
+          "options": {
+            "maximum": 4,
+            "optimum": 4,
+            "precision": "fp32",
+            "workspace_mib": 1024,
+            "optimization_level": 1
+          },
+          "precision_policy": null,
+          "scope": null,
+          "tf32": false,
+          "int8": false,
+          "capture": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "runtime": {
+            "gpu": "NVIDIA L4",
+            "architecture": "x86_64",
+            "torch": "2.5.1+cu124",
+            "cuda": "12.4",
+            "onnx": "1.17.0",
+            "tensorrt": "10.4.0",
+            "capability": [
+              8,
+              9
+            ],
+            "tf32_override": "0"
+          }
+        },
+        "pose": {
+          "graph": "dfc320ddb098b65b8a1b62e307af933b7e3104025fc22b16b0fa1fd1cc314f33",
+          "options": {
+            "maximum": 4,
+            "optimum": 4,
+            "precision": "fp32",
+            "workspace_mib": 1024,
+            "optimization_level": 1
+          },
+          "precision_policy": null,
+          "scope": null,
+          "tf32": false,
+          "int8": false,
+          "capture": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "runtime": {
+            "gpu": "NVIDIA L4",
+            "architecture": "x86_64",
+            "torch": "2.5.1+cu124",
+            "cuda": "12.4",
+            "onnx": "1.17.0",
+            "tensorrt": "10.4.0",
+            "capability": [
+              8,
+              9
+            ],
+            "tf32_override": "0"
+          }
+        }
+      },
+      "checks": {
+        "T6/final-search-float-b4": {
+          "source": "59e2dd12bbb99454f8e5f46baf3e7342244379874dd8e75dc83986dde92f8c16",
+          "record": "841f50172aa39ffd29eaad53c1d92ce2a7700929d2bc2025fb63042b7584fd63",
+          "correct": 1000,
+          "fps": 23.998
+        },
+        "T9/final-dual-head-b4": {
+          "source": "78a825177c174a8d2b77274863cf968935226c9087188bc21c73daa4150e3e1a",
+          "record": "63d5c0b6ef876ab3a7521d494ea0b94129edac4883cf599e532cff2513acf508",
+          "correct": 1000,
+          "fps": 24.573
+        },
+        "T9/final-dual-scoped-b4": {
+          "source": "78a825177c174a8d2b77274863cf968935226c9087188bc21c73daa4150e3e1a",
+          "record": "ff383bf179fcb3d2cf62ae3ea5fa070d104086b1d874534f95363f3476c9ffd5",
+          "correct": 1000,
+          "fps": 23.953
+        },
+        "T9/final-dual-norm-b4": {
+          "source": "78a825177c174a8d2b77274863cf968935226c9087188bc21c73daa4150e3e1a",
+          "record": "010fd804c21a0932f74f29cf32e5017b5a489049e895682459c35219b3a78b44",
+          "correct": 1000,
+          "fps": 24.057
+        },
+        "T10/final-surge-fast-b4": {
+          "source": "15b3102c099f70bc5a24073fa06ed323f8c601fa586ad603e3092f7f720eae05",
+          "record": "78fcf7d13053712b0b316fa23595e2243f8527a0db01e8781a9cb2d22c404517",
+          "correct": 1000,
+          "fps": 24.264
+        },
+        "T10/final-surge-head-b4": {
+          "source": "15b3102c099f70bc5a24073fa06ed323f8c601fa586ad603e3092f7f720eae05",
+          "record": "cd83735bb94fa692b45d16d9a0ac91f03babeeafd3f7c05e0071c4ca7ff50dc2",
+          "correct": 1000,
+          "fps": 24.322
+        },
+        "T10/final-surge-reg-b4": {
+          "source": "15b3102c099f70bc5a24073fa06ed323f8c601fa586ad603e3092f7f720eae05",
+          "record": "6ce63ff870f9cd5b87bbcb853bf87be5cd9f6d9b43c2cd41435450e73b9d8474",
+          "correct": 1000,
+          "fps": 24.232
+        }
+      },
+      "pairs": [
+        {
+          "a": "T6/final-search-float-b4",
+          "b": "T9/final-dual-head-b4",
+          "same_engine": false,
+          "same_build_key": false,
+          "same_adapter": false,
+          "same_coordinates": false,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T6/final-search-float-b4",
+          "b": "T9/final-dual-scoped-b4",
+          "same_engine": false,
+          "same_build_key": false,
+          "same_adapter": false,
+          "same_coordinates": false,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T6/final-search-float-b4",
+          "b": "T9/final-dual-norm-b4",
+          "same_engine": false,
+          "same_build_key": false,
+          "same_adapter": false,
+          "same_coordinates": false,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T6/final-search-float-b4",
+          "b": "T10/final-surge-fast-b4",
+          "same_engine": false,
+          "same_build_key": false,
+          "same_adapter": false,
+          "same_coordinates": false,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T6/final-search-float-b4",
+          "b": "T10/final-surge-head-b4",
+          "same_engine": false,
+          "same_build_key": false,
+          "same_adapter": false,
+          "same_coordinates": false,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T6/final-search-float-b4",
+          "b": "T10/final-surge-reg-b4",
+          "same_engine": false,
+          "same_build_key": false,
+          "same_adapter": false,
+          "same_coordinates": false,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T9/final-dual-head-b4",
+          "b": "T9/final-dual-scoped-b4",
+          "same_engine": true,
+          "same_build_key": true,
+          "same_adapter": true,
+          "same_coordinates": true,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T9/final-dual-head-b4",
+          "b": "T9/final-dual-norm-b4",
+          "same_engine": true,
+          "same_build_key": true,
+          "same_adapter": true,
+          "same_coordinates": true,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T9/final-dual-head-b4",
+          "b": "T10/final-surge-fast-b4",
+          "same_engine": false,
+          "same_build_key": true,
+          "same_adapter": true,
+          "same_coordinates": false,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T9/final-dual-head-b4",
+          "b": "T10/final-surge-head-b4",
+          "same_engine": false,
+          "same_build_key": true,
+          "same_adapter": true,
+          "same_coordinates": false,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T9/final-dual-head-b4",
+          "b": "T10/final-surge-reg-b4",
+          "same_engine": false,
+          "same_build_key": true,
+          "same_adapter": true,
+          "same_coordinates": false,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T9/final-dual-scoped-b4",
+          "b": "T9/final-dual-norm-b4",
+          "same_engine": true,
+          "same_build_key": true,
+          "same_adapter": true,
+          "same_coordinates": true,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T9/final-dual-scoped-b4",
+          "b": "T10/final-surge-fast-b4",
+          "same_engine": false,
+          "same_build_key": true,
+          "same_adapter": true,
+          "same_coordinates": false,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T9/final-dual-scoped-b4",
+          "b": "T10/final-surge-head-b4",
+          "same_engine": false,
+          "same_build_key": true,
+          "same_adapter": true,
+          "same_coordinates": false,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T9/final-dual-scoped-b4",
+          "b": "T10/final-surge-reg-b4",
+          "same_engine": false,
+          "same_build_key": true,
+          "same_adapter": true,
+          "same_coordinates": false,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T9/final-dual-norm-b4",
+          "b": "T10/final-surge-fast-b4",
+          "same_engine": false,
+          "same_build_key": true,
+          "same_adapter": true,
+          "same_coordinates": false,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T9/final-dual-norm-b4",
+          "b": "T10/final-surge-head-b4",
+          "same_engine": false,
+          "same_build_key": true,
+          "same_adapter": true,
+          "same_coordinates": false,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T9/final-dual-norm-b4",
+          "b": "T10/final-surge-reg-b4",
+          "same_engine": false,
+          "same_build_key": true,
+          "same_adapter": true,
+          "same_coordinates": false,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T10/final-surge-fast-b4",
+          "b": "T10/final-surge-head-b4",
+          "same_engine": true,
+          "same_build_key": true,
+          "same_adapter": true,
+          "same_coordinates": true,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T10/final-surge-fast-b4",
+          "b": "T10/final-surge-reg-b4",
+          "same_engine": true,
+          "same_build_key": true,
+          "same_adapter": true,
+          "same_coordinates": true,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        {
+          "a": "T10/final-surge-head-b4",
+          "b": "T10/final-surge-reg-b4",
+          "same_engine": true,
+          "same_build_key": true,
+          "same_adapter": true,
+          "same_coordinates": true,
+          "common_wrong": 0,
+          "a_only": 0,
+          "b_only": 0
+        }
+      ],
+      "plans": 3,
+      "always_correct": 1000,
+      "always_wrong": 0,
+      "unstable": 0,
+      "lowest_correct": 1000,
+      "highest_correct": 1000
+    },
+    {
+      "settings": {
+        "det": {
+          "graph": "87d92062fb730d6e4d8a1b2e68a727bf3cd82326103a11a44b8727b8855f7c14",
+          "options": {
+            "maximum": 4,
+            "optimum": 4,
+            "precision": "fp16",
+            "workspace_mib": 1024,
+            "optimization_level": 0
+          },
+          "precision_policy": "11202f985f8a1dd5c2b2a2719e9dd8bb3224adb598f50832beb3271135c0482f",
+          "scope": "head",
+          "tf32": false,
+          "int8": false,
+          "capture": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "runtime": {
+            "gpu": "NVIDIA L4",
+            "architecture": "x86_64",
+            "torch": "2.5.1+cu124",
+            "cuda": "12.4",
+            "onnx": "1.17.0",
+            "tensorrt": "10.4.0",
+            "capability": [
+              8,
+              9
+            ],
+            "tf32_override": "0"
+          }
+        },
+        "pose": {
+          "graph": "dfc320ddb098b65b8a1b62e307af933b7e3104025fc22b16b0fa1fd1cc314f33",
+          "options": {
+            "maximum": 4,
+            "optimum": 4,
+            "precision": "fp16",
+            "workspace_mib": 1024,
+            "optimization_level": 0
+          },
+          "precision_policy": "11202f985f8a1dd5c2b2a2719e9dd8bb3224adb598f50832beb3271135c0482f",
+          "scope": "dense",
+          "tf32": false,
+          "int8": false,
+          "capture": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "runtime": {
+            "gpu": "NVIDIA L4",
+            "architecture": "x86_64",
+            "torch": "2.5.1+cu124",
+            "cuda": "12.4",
+            "onnx": "1.17.0",
+            "tensorrt": "10.4.0",
+            "capability": [
+              8,
+              9
+            ],
+            "tf32_override": "0"
+          }
+        }
+      },
+      "checks": {
+        "T8/final-flow-head-b4": {
+          "source": "f9818dad0270153fdf5a7a8813095a26dfc8c263bec12649aa3808a8966064f4",
+          "record": "832009132a5c1bc1380fa06b4a368cf3362d2fe55d9515f00e443bfd5bbdf73f",
+          "correct": 981,
+          "fps": 52.268
+        },
+        "T9/screen-dual-head-b4": {
+          "source": "78a825177c174a8d2b77274863cf968935226c9087188bc21c73daa4150e3e1a",
+          "record": "1e27abfd35ac4c3ac305712830a3dc04a2617a9e8141033d557501ea116cc721",
+          "correct": 974,
+          "fps": 50.509
+        }
+      },
+      "pairs": [
+        {
+          "a": "T8/final-flow-head-b4",
+          "b": "T9/screen-dual-head-b4",
+          "same_engine": false,
+          "same_build_key": false,
+          "same_adapter": false,
+          "same_coordinates": false,
+          "common_wrong": 16,
+          "a_only": 3,
+          "b_only": 10
+        }
+      ],
+      "plans": 2,
+      "always_correct": 971,
+      "always_wrong": 16,
+      "unstable": 13,
+      "lowest_correct": 974,
+      "highest_correct": 981
+    }
+  ],
+  "notes": [
+    "같은 JPEG 순서·모델·최적화 조건·라이브러리의 직접 실행만 비교한다.",
+    "같은 엔진 파일과 같은 빌드 키, 실행 어댑터 원문의 일치 여부를 따로 표시한다.",
+    "외부 서버 부하, 숨은 사진 분포와 원인별 영향은 판정할 수 없다.",
+    "검증은 로컬에서만 한다. 사진이나 좌표를 식별해 서비스 동작을 바꾸지 않는다."
+  ],
+  "missing": [
+    "T6/final-search-stem-b4",
+    "T6/final-search-three-b4"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "device": "cpu",
+  "torch": "2.1.2",
+  "batch": 1,
+  "folded": 308,
+  "convolutions": {
+    "det": {
+      "count": 182,
+      "mac": 141189760000
+    },
+    "pose": {
+      "count": 140,
+      "mac": 29115381760
+    }
+  },
+  "groups": {
+    "det": {
+      "stem/other": {
+        "calls": 1,
+        "mac_per_image": 110592000
+      },
+      "stem/3x3": {
+        "calls": 2,
+        "mac_per_image": 4423680000
+      },
+      "backbone/other": {
+        "calls": 70,
+        "mac_per_image": 23149696000
+      },
+      "backbone/3x3": {
+        "calls": 24,
+        "mac_per_image": 35389440000
+      },
+      "neck/other": {
+        "calls": 48,
+        "mac_per_image": 13009920000
+      },
+      "neck/3x3": {
+        "calls": 19,
+        "mac_per_image": 33914880000
+      },
+      "hidden/3x3": {
+        "calls": 12,
+        "mac_per_image": 30965760000
+      },
+      "output/other": {
+        "calls": 6,
+        "mac_per_image": 225792000
+      }
+    },
+    "pose": {
+      "stem/other": {
+        "calls": 1,
+        "mac_per_image": 29859840
+      },
+      "stem/3x3": {
+        "calls": 2,
+        "mac_per_image": 1194393600
+      },
+      "backbone/other": {
+        "calls": 70,
+        "mac_per_image": 6252006400
+      },
+      "backbone/3x3": {
+        "calls": 24,
+        "mac_per_image": 9555148800
+      },
+      "neck/other": {
+        "calls": 32,
+        "mac_per_image": 3127680000
+      },
+      "neck/3x3": {
+        "calls": 8,
+        "mac_per_image": 3185049600
+      },
+      "output/other": {
+        "calls": 3,
+        "mac_per_image": 5771243520
+      }
+    }
+  },
+  "tf32_allowed_mac": {
+    "math-spatial": {
+      "det": 100270080000,
+      "pose": 23344138240
+    },
+    "math-features": {
+      "det": 109998208000,
+      "pose": 23344138240
+    },
+    "math-late": {
+      "det": 77890560000,
+      "pose": 23344138240
+    },
+    "math-tuned": {
+      "det": 0,
+      "pose": 0
+    }
+  },
+  "note": "입력 한 장의 합성곱 호출을 기록했다. TF32 허용 연산량은 설정상 범위이며 CPU에서는 TF32를 사용하지 않았다."
+}

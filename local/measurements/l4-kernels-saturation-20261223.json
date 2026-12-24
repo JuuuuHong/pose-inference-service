@@ -1,0 +1,1793 @@
+{
+  "suite": "kernels",
+  "complete": false,
+  "checked": 20,
+  "missing": [
+    "http-search-stem-main-high",
+    "http-search-stem-main-peak",
+    "http-search-three-main-high",
+    "http-search-three-main-peak"
+  ],
+  "by_engine": true,
+  "placements": {
+    "search-one": [
+      "dacd564867f9075a2392d9df746e2781cb7a2599780ed2c4f418ac9d973536eb",
+      "e8aa17d555c9206fb4333cf598b9eb11d42b2366884747fcef4e28842814a1cd"
+    ],
+    "search-two": [
+      "49a627cc5f2981c0c4b00326a978d62f1d78230b2fbd8728947843bc639e9339",
+      "8e7501c7ca9d7b87af403aee0c416dbfa565bf0a93f1318cc2f4d15b92de5d3a"
+    ],
+    "search-wide": [
+      "4d9f08e2745168f9ff5cbda693d8a39a4b9f55b43928d8b9d2607ae0c5926eed",
+      "61df936c96b2d23ee2e6bcb7f490099459e2beb7b0151d793adef5968937ce76"
+    ],
+    "search-small": [
+      "7cc29cbe5c360706da6848f7e9e473afa28dea9a5cb23bb07b55c9d5056453da"
+    ],
+    "search-head": [
+      "7c347c317e6ee7b6fae1538c6e83f17936fafb82476139d86a3c176b33d85470"
+    ],
+    "search-float": [
+      "dcab72455c6d06f2482fbf7f0b0ebea047598e63a6a1a2ea474f7db2f634f646"
+    ]
+  },
+  "placement_note": "엔진 로드 방식이나 예열 조건이 다른 측정은 합치거나 서로 빼지 않는다.",
+  "rows": [
+    {
+      "name": "search-one",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.076711,
+      "tail_s": 0.076711,
+      "max_send_lag_ms": 110.432,
+      "sent": 2090,
+      "status_codes": {
+        "200": 722,
+        "503": 1368
+      },
+      "http_200": 722,
+      "http_503": 1368,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1368,
+      "unsuccessful": 1402,
+      "success_rate": 0.3291866028708134,
+      "correct": 688,
+      "wrong": 34,
+      "bad_format": 0,
+      "judged": 722,
+      "accuracy": 0.9529085872576177,
+      "p50_ms": 102.972,
+      "p95_ms": 144.447,
+      "p99_ms": 211.331,
+      "http_503_p95_ms": 4.672,
+      "correct_per_send_s": 68.8,
+      "correct_per_elapsed_s": 68.27624608862952,
+      "http_200_per_send_s": 72.2,
+      "http_200_per_elapsed_s": 71.650362901149,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 675,
+        "max": 683
+      },
+      "correct_after_window": {
+        "min": 5,
+        "max": 13
+      },
+      "correct_in_window_per_s": {
+        "min": 67.5,
+        "max": 68.3
+      },
+      "http_200_in_window_per_s": {
+        "min": 70.8,
+        "max": 71.6
+      },
+      "batches": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 179
+      },
+      "batch_count": 182,
+      "executed": 722,
+      "mean_batch": 3.967032967032967,
+      "batch_fill": 0.9917582417582418,
+      "full_batch_fraction": 0.9835164835164835,
+      "by_batch": {
+        "1": {
+          "traced": 1,
+          "correct": 1,
+          "wrong": 0
+        },
+        "2": {
+          "traced": 2,
+          "correct": 2,
+          "wrong": 0
+        },
+        "3": {
+          "traced": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "4": {
+          "traced": 716,
+          "correct": 682,
+          "wrong": 34
+        }
+      },
+      "placement_id": "dacd564867f9075a2392d9df746e2781cb7a2599780ed2c4f418ac9d973536eb",
+      "suffix": "main"
+    },
+    {
+      "name": "search-one",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.091442,
+      "tail_s": 0.091442,
+      "max_send_lag_ms": 159.932,
+      "sent": 7500,
+      "status_codes": {
+        "200": 666,
+        "503": 6834
+      },
+      "http_200": 666,
+      "http_503": 6834,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 6834,
+      "unsuccessful": 6862,
+      "success_rate": 0.08506666666666667,
+      "correct": 638,
+      "wrong": 28,
+      "bad_format": 0,
+      "judged": 666,
+      "accuracy": 0.9579579579579579,
+      "p50_ms": 121.439,
+      "p95_ms": 183.08,
+      "p99_ms": 271.201,
+      "http_503_p95_ms": 7.636,
+      "correct_per_send_s": 63.8,
+      "correct_per_elapsed_s": 63.22188642614207,
+      "http_200_per_send_s": 66.6,
+      "http_200_per_elapsed_s": 65.99651467054956,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 618,
+        "max": 630
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 20
+      },
+      "correct_in_window_per_s": {
+        "min": 61.8,
+        "max": 63.0
+      },
+      "http_200_in_window_per_s": {
+        "min": 64.6,
+        "max": 65.8
+      },
+      "batches": {
+        "2": 1,
+        "4": 166
+      },
+      "batch_count": 167,
+      "executed": 666,
+      "mean_batch": 3.9880239520958085,
+      "batch_fill": 0.9970059880239521,
+      "full_batch_fraction": 0.9940119760479041,
+      "by_batch": {
+        "2": {
+          "traced": 2,
+          "correct": 2,
+          "wrong": 0
+        },
+        "4": {
+          "traced": 664,
+          "correct": 636,
+          "wrong": 28
+        }
+      },
+      "placement_id": "dacd564867f9075a2392d9df746e2781cb7a2599780ed2c4f418ac9d973536eb",
+      "suffix": "main"
+    },
+    {
+      "name": "search-one",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.063695,
+      "tail_s": 0.063695,
+      "max_send_lag_ms": 120.058,
+      "sent": 2090,
+      "status_codes": {
+        "200": 781,
+        "503": 1309
+      },
+      "http_200": 781,
+      "http_503": 1309,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1309,
+      "unsuccessful": 1341,
+      "success_rate": 0.3583732057416268,
+      "correct": 749,
+      "wrong": 32,
+      "bad_format": 0,
+      "judged": 781,
+      "accuracy": 0.9590268886043534,
+      "p50_ms": 97.621,
+      "p95_ms": 111.143,
+      "p99_ms": 221.196,
+      "http_503_p95_ms": 7.359,
+      "correct_per_send_s": 74.9,
+      "correct_per_elapsed_s": 74.42594395001042,
+      "http_200_per_send_s": 78.1,
+      "http_200_per_elapsed_s": 77.6056905540162,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 733,
+        "max": 741
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 16
+      },
+      "correct_in_window_per_s": {
+        "min": 73.3,
+        "max": 74.1
+      },
+      "http_200_in_window_per_s": {
+        "min": 76.4,
+        "max": 77.2
+      },
+      "batches": {
+        "1": 4,
+        "2": 104,
+        "3": 179,
+        "4": 8
+      },
+      "batch_count": 295,
+      "executed": 781,
+      "mean_batch": 2.647457627118644,
+      "batch_fill": 0.661864406779661,
+      "full_batch_fraction": 0.02711864406779661,
+      "by_batch": {
+        "1": {
+          "traced": 4,
+          "correct": 4,
+          "wrong": 0
+        },
+        "2": {
+          "traced": 208,
+          "correct": 201,
+          "wrong": 7
+        },
+        "3": {
+          "traced": 537,
+          "correct": 515,
+          "wrong": 22
+        },
+        "4": {
+          "traced": 32,
+          "correct": 29,
+          "wrong": 3
+        }
+      },
+      "placement_id": "dacd564867f9075a2392d9df746e2781cb7a2599780ed2c4f418ac9d973536eb",
+      "suffix": "split"
+    },
+    {
+      "name": "search-one",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.115708,
+      "tail_s": 0.115708,
+      "max_send_lag_ms": 160.432,
+      "sent": 7500,
+      "status_codes": {
+        "200": 715,
+        "503": 6785
+      },
+      "http_200": 715,
+      "http_503": 6785,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 6785,
+      "unsuccessful": 6824,
+      "success_rate": 0.09013333333333333,
+      "correct": 676,
+      "wrong": 39,
+      "bad_format": 0,
+      "judged": 715,
+      "accuracy": 0.9454545454545454,
+      "p50_ms": 120.867,
+      "p95_ms": 134.783,
+      "p99_ms": 267.969,
+      "http_503_p95_ms": 12.113,
+      "correct_per_send_s": 67.6,
+      "correct_per_elapsed_s": 66.82676091480695,
+      "http_200_per_send_s": 71.5,
+      "http_200_per_elapsed_s": 70.68215096758428,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 655,
+        "max": 666
+      },
+      "correct_after_window": {
+        "min": 10,
+        "max": 21
+      },
+      "correct_in_window_per_s": {
+        "min": 65.5,
+        "max": 66.6
+      },
+      "http_200_in_window_per_s": {
+        "min": 69.3,
+        "max": 70.5
+      },
+      "batches": {
+        "1": 1,
+        "2": 102,
+        "3": 154,
+        "4": 12
+      },
+      "batch_count": 269,
+      "executed": 715,
+      "mean_batch": 2.657992565055762,
+      "batch_fill": 0.6644981412639405,
+      "full_batch_fraction": 0.04460966542750929,
+      "by_batch": {
+        "1": {
+          "traced": 1,
+          "correct": 1,
+          "wrong": 0
+        },
+        "2": {
+          "traced": 204,
+          "correct": 190,
+          "wrong": 14
+        },
+        "3": {
+          "traced": 462,
+          "correct": 440,
+          "wrong": 22
+        },
+        "4": {
+          "traced": 48,
+          "correct": 45,
+          "wrong": 3
+        }
+      },
+      "placement_id": "dacd564867f9075a2392d9df746e2781cb7a2599780ed2c4f418ac9d973536eb",
+      "suffix": "split"
+    },
+    {
+      "name": "search-one",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.041493,
+      "tail_s": 0.041493,
+      "max_send_lag_ms": 102.311,
+      "sent": 2090,
+      "status_codes": {
+        "200": 605,
+        "503": 1485
+      },
+      "http_200": 605,
+      "http_503": 1485,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1485,
+      "unsuccessful": 1516,
+      "success_rate": 0.27464114832535885,
+      "correct": 574,
+      "wrong": 31,
+      "bad_format": 0,
+      "judged": 605,
+      "accuracy": 0.9487603305785124,
+      "p50_ms": 66.166,
+      "p95_ms": 82.595,
+      "p99_ms": 162.374,
+      "http_503_p95_ms": 2.633,
+      "correct_per_send_s": 57.4,
+      "correct_per_elapsed_s": 57.162814334481936,
+      "http_200_per_send_s": 60.5,
+      "http_200_per_elapsed_s": 60.25000465568218,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 566,
+        "max": 570
+      },
+      "correct_after_window": {
+        "min": 4,
+        "max": 8
+      },
+      "correct_in_window_per_s": {
+        "min": 56.6,
+        "max": 57.0
+      },
+      "http_200_in_window_per_s": {
+        "min": 59.6,
+        "max": 60.1
+      },
+      "batches": {
+        "1": 27,
+        "2": 82,
+        "3": 90,
+        "4": 36
+      },
+      "batch_count": 235,
+      "executed": 605,
+      "mean_batch": 2.574468085106383,
+      "batch_fill": 0.6436170212765957,
+      "full_batch_fraction": 0.15319148936170213,
+      "by_batch": {
+        "1": {
+          "traced": 27,
+          "correct": 26,
+          "wrong": 1
+        },
+        "2": {
+          "traced": 164,
+          "correct": 155,
+          "wrong": 9
+        },
+        "3": {
+          "traced": 270,
+          "correct": 256,
+          "wrong": 14
+        },
+        "4": {
+          "traced": 144,
+          "correct": 137,
+          "wrong": 7
+        }
+      },
+      "placement_id": "e8aa17d555c9206fb4333cf598b9eb11d42b2366884747fcef4e28842814a1cd",
+      "suffix": "short"
+    },
+    {
+      "name": "search-one",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.048968,
+      "tail_s": 0.048968,
+      "max_send_lag_ms": 133.303,
+      "sent": 7500,
+      "status_codes": {
+        "200": 588,
+        "503": 6912
+      },
+      "http_200": 588,
+      "http_503": 6912,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 6912,
+      "unsuccessful": 6930,
+      "success_rate": 0.076,
+      "correct": 570,
+      "wrong": 18,
+      "bad_format": 0,
+      "judged": 588,
+      "accuracy": 0.9693877551020408,
+      "p50_ms": 68.366,
+      "p95_ms": 94.033,
+      "p99_ms": 192.223,
+      "http_503_p95_ms": 5.487,
+      "correct_per_send_s": 57.0,
+      "correct_per_elapsed_s": 56.722242522814284,
+      "http_200_per_send_s": 58.8,
+      "http_200_per_elapsed_s": 58.51347123406105,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 559,
+        "max": 567
+      },
+      "correct_after_window": {
+        "min": 3,
+        "max": 11
+      },
+      "correct_in_window_per_s": {
+        "min": 55.9,
+        "max": 56.7
+      },
+      "http_200_in_window_per_s": {
+        "min": 57.6,
+        "max": 58.4
+      },
+      "batches": {
+        "1": 13,
+        "2": 14,
+        "3": 21,
+        "4": 121
+      },
+      "batch_count": 169,
+      "executed": 588,
+      "mean_batch": 3.4792899408284024,
+      "batch_fill": 0.8698224852071006,
+      "full_batch_fraction": 0.7159763313609467,
+      "by_batch": {
+        "1": {
+          "traced": 13,
+          "correct": 12,
+          "wrong": 1
+        },
+        "2": {
+          "traced": 28,
+          "correct": 28,
+          "wrong": 0
+        },
+        "3": {
+          "traced": 63,
+          "correct": 61,
+          "wrong": 2
+        },
+        "4": {
+          "traced": 484,
+          "correct": 469,
+          "wrong": 15
+        }
+      },
+      "placement_id": "e8aa17d555c9206fb4333cf598b9eb11d42b2366884747fcef4e28842814a1cd",
+      "suffix": "short"
+    },
+    {
+      "name": "search-two",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.075347,
+      "tail_s": 0.075347,
+      "max_send_lag_ms": 109.132,
+      "sent": 2090,
+      "status_codes": {
+        "200": 732,
+        "503": 1358
+      },
+      "http_200": 732,
+      "http_503": 1358,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1358,
+      "unsuccessful": 1401,
+      "success_rate": 0.32966507177033494,
+      "correct": 689,
+      "wrong": 43,
+      "bad_format": 0,
+      "judged": 732,
+      "accuracy": 0.9412568306010929,
+      "p50_ms": 102.282,
+      "p95_ms": 115.596,
+      "p99_ms": 203.787,
+      "http_503_p95_ms": 5.033,
+      "correct_per_send_s": 68.9,
+      "correct_per_elapsed_s": 68.38474148830804,
+      "http_200_per_send_s": 73.2,
+      "http_200_per_elapsed_s": 72.65258457103263,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 674,
+        "max": 682
+      },
+      "correct_after_window": {
+        "min": 7,
+        "max": 15
+      },
+      "correct_in_window_per_s": {
+        "min": 67.4,
+        "max": 68.2
+      },
+      "http_200_in_window_per_s": {
+        "min": 71.6,
+        "max": 72.4
+      },
+      "batches": {
+        "1": 1,
+        "3": 1,
+        "4": 182
+      },
+      "batch_count": 184,
+      "executed": 732,
+      "mean_batch": 3.9782608695652173,
+      "batch_fill": 0.9945652173913043,
+      "full_batch_fraction": 0.9891304347826086,
+      "by_batch": {
+        "1": {
+          "traced": 1,
+          "correct": 1,
+          "wrong": 0
+        },
+        "3": {
+          "traced": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "4": {
+          "traced": 728,
+          "correct": 685,
+          "wrong": 43
+        }
+      },
+      "placement_id": "49a627cc5f2981c0c4b00326a978d62f1d78230b2fbd8728947843bc639e9339",
+      "suffix": "main"
+    },
+    {
+      "name": "search-two",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.172251,
+      "tail_s": 0.172251,
+      "max_send_lag_ms": 166.099,
+      "sent": 7500,
+      "status_codes": {
+        "200": 681,
+        "503": 6819
+      },
+      "http_200": 681,
+      "http_503": 6819,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 6819,
+      "unsuccessful": 6846,
+      "success_rate": 0.0872,
+      "correct": 654,
+      "wrong": 27,
+      "bad_format": 0,
+      "judged": 681,
+      "accuracy": 0.960352422907489,
+      "p50_ms": 120.296,
+      "p95_ms": 139.049,
+      "p99_ms": 259.552,
+      "http_503_p95_ms": 7.721,
+      "correct_per_send_s": 65.4,
+      "correct_per_elapsed_s": 64.29255432253883,
+      "http_200_per_send_s": 68.1,
+      "http_200_per_elapsed_s": 66.94683408814824,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 639,
+        "max": 643
+      },
+      "correct_after_window": {
+        "min": 11,
+        "max": 15
+      },
+      "correct_in_window_per_s": {
+        "min": 63.9,
+        "max": 64.3
+      },
+      "http_200_in_window_per_s": {
+        "min": 66.5,
+        "max": 66.9
+      },
+      "batches": {
+        "1": 1,
+        "4": 170
+      },
+      "batch_count": 171,
+      "executed": 681,
+      "mean_batch": 3.982456140350877,
+      "batch_fill": 0.9956140350877193,
+      "full_batch_fraction": 0.9941520467836257,
+      "by_batch": {
+        "1": {
+          "traced": 1,
+          "correct": 1,
+          "wrong": 0
+        },
+        "4": {
+          "traced": 680,
+          "correct": 653,
+          "wrong": 27
+        }
+      },
+      "placement_id": "49a627cc5f2981c0c4b00326a978d62f1d78230b2fbd8728947843bc639e9339",
+      "suffix": "main"
+    },
+    {
+      "name": "search-two",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.076969,
+      "tail_s": 0.076969,
+      "max_send_lag_ms": 106.323,
+      "sent": 2090,
+      "status_codes": {
+        "200": 786,
+        "503": 1304
+      },
+      "http_200": 786,
+      "http_503": 1304,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1304,
+      "unsuccessful": 1334,
+      "success_rate": 0.3617224880382775,
+      "correct": 756,
+      "wrong": 30,
+      "bad_format": 0,
+      "judged": 786,
+      "accuracy": 0.9618320610687023,
+      "p50_ms": 97.414,
+      "p95_ms": 111.101,
+      "p99_ms": 204.642,
+      "http_503_p95_ms": 7.118,
+      "correct_per_send_s": 75.6,
+      "correct_per_elapsed_s": 75.02255886665921,
+      "http_200_per_send_s": 78.6,
+      "http_200_per_elapsed_s": 77.99964453597109,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 741,
+        "max": 749
+      },
+      "correct_after_window": {
+        "min": 7,
+        "max": 15
+      },
+      "correct_in_window_per_s": {
+        "min": 74.1,
+        "max": 74.9
+      },
+      "http_200_in_window_per_s": {
+        "min": 77.0,
+        "max": 77.8
+      },
+      "batches": {
+        "1": 2,
+        "2": 98,
+        "3": 196
+      },
+      "batch_count": 296,
+      "executed": 786,
+      "mean_batch": 2.6554054054054053,
+      "batch_fill": 0.6638513513513513,
+      "full_batch_fraction": 0.0,
+      "by_batch": {
+        "1": {
+          "traced": 2,
+          "correct": 2,
+          "wrong": 0
+        },
+        "2": {
+          "traced": 196,
+          "correct": 187,
+          "wrong": 9
+        },
+        "3": {
+          "traced": 588,
+          "correct": 567,
+          "wrong": 21
+        }
+      },
+      "placement_id": "8e7501c7ca9d7b87af403aee0c416dbfa565bf0a93f1318cc2f4d15b92de5d3a",
+      "suffix": "split"
+    },
+    {
+      "name": "search-two",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.204661,
+      "tail_s": 0.204661,
+      "max_send_lag_ms": 164.449,
+      "sent": 7500,
+      "status_codes": {
+        "200": 719,
+        "503": 6781
+      },
+      "http_200": 719,
+      "http_503": 6781,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 6781,
+      "unsuccessful": 6819,
+      "success_rate": 0.0908,
+      "correct": 681,
+      "wrong": 38,
+      "bad_format": 0,
+      "judged": 719,
+      "accuracy": 0.9471488178025035,
+      "p50_ms": 119.171,
+      "p95_ms": 139.814,
+      "p99_ms": 273.24,
+      "http_503_p95_ms": 11.857,
+      "correct_per_send_s": 68.1,
+      "correct_per_elapsed_s": 66.73421096496983,
+      "http_200_per_send_s": 71.9,
+      "http_200_per_elapsed_s": 70.45799953570237,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 659,
+        "max": 670
+      },
+      "correct_after_window": {
+        "min": 11,
+        "max": 22
+      },
+      "correct_in_window_per_s": {
+        "min": 65.9,
+        "max": 67.0
+      },
+      "http_200_in_window_per_s": {
+        "min": 69.7,
+        "max": 70.8
+      },
+      "batches": {
+        "1": 8,
+        "2": 140,
+        "3": 61,
+        "4": 62
+      },
+      "batch_count": 271,
+      "executed": 719,
+      "mean_batch": 2.6531365313653135,
+      "batch_fill": 0.6632841328413284,
+      "full_batch_fraction": 0.22878228782287824,
+      "by_batch": {
+        "1": {
+          "traced": 8,
+          "correct": 7,
+          "wrong": 1
+        },
+        "2": {
+          "traced": 280,
+          "correct": 265,
+          "wrong": 15
+        },
+        "3": {
+          "traced": 183,
+          "correct": 173,
+          "wrong": 10
+        },
+        "4": {
+          "traced": 248,
+          "correct": 236,
+          "wrong": 12
+        }
+      },
+      "placement_id": "8e7501c7ca9d7b87af403aee0c416dbfa565bf0a93f1318cc2f4d15b92de5d3a",
+      "suffix": "split"
+    },
+    {
+      "name": "search-wide",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 8,
+      "elapsed_s": 10.27339,
+      "tail_s": 0.27339,
+      "max_send_lag_ms": 130.992,
+      "sent": 2090,
+      "status_codes": {
+        "200": 720,
+        "503": 1370
+      },
+      "http_200": 720,
+      "http_503": 1370,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1370,
+      "unsuccessful": 1409,
+      "success_rate": 0.3258373205741627,
+      "correct": 681,
+      "wrong": 39,
+      "bad_format": 0,
+      "judged": 720,
+      "accuracy": 0.9458333333333333,
+      "p50_ms": 211.193,
+      "p95_ms": 304.706,
+      "p99_ms": 330.247,
+      "http_503_p95_ms": 3.325,
+      "correct_per_send_s": 68.1,
+      "correct_per_elapsed_s": 66.28775895785131,
+      "http_200_per_send_s": 72.0,
+      "http_200_per_elapsed_s": 70.08397422856525,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 656,
+        "max": 671
+      },
+      "correct_after_window": {
+        "min": 10,
+        "max": 25
+      },
+      "correct_in_window_per_s": {
+        "min": 65.6,
+        "max": 67.1
+      },
+      "http_200_in_window_per_s": {
+        "min": 69.3,
+        "max": 70.9
+      },
+      "batches": {
+        "1": 1,
+        "3": 1,
+        "4": 1,
+        "8": 89
+      },
+      "batch_count": 92,
+      "executed": 720,
+      "mean_batch": 7.826086956521739,
+      "batch_fill": 0.9782608695652174,
+      "full_batch_fraction": 0.967391304347826,
+      "by_batch": {
+        "1": {
+          "traced": 1,
+          "correct": 0,
+          "wrong": 1
+        },
+        "3": {
+          "traced": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "4": {
+          "traced": 4,
+          "correct": 3,
+          "wrong": 1
+        },
+        "8": {
+          "traced": 712,
+          "correct": 675,
+          "wrong": 37
+        }
+      },
+      "placement_id": "4d9f08e2745168f9ff5cbda693d8a39a4b9f55b43928d8b9d2607ae0c5926eed",
+      "suffix": "main"
+    },
+    {
+      "name": "search-wide",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 8,
+      "elapsed_s": 10.149798,
+      "tail_s": 0.149798,
+      "max_send_lag_ms": 152.956,
+      "sent": 7500,
+      "status_codes": {
+        "200": 673,
+        "503": 6827
+      },
+      "http_200": 673,
+      "http_503": 6827,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 6827,
+      "unsuccessful": 6858,
+      "success_rate": 0.0856,
+      "correct": 642,
+      "wrong": 31,
+      "bad_format": 0,
+      "judged": 673,
+      "accuracy": 0.9539375928677564,
+      "p50_ms": 236.703,
+      "p95_ms": 370.67,
+      "p99_ms": 382.586,
+      "http_503_p95_ms": 8.934,
+      "correct_per_send_s": 64.2,
+      "correct_per_elapsed_s": 63.252490345128045,
+      "http_200_per_send_s": 67.3,
+      "http_200_per_elapsed_s": 66.30673832129466,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 621,
+        "max": 628
+      },
+      "correct_after_window": {
+        "min": 14,
+        "max": 21
+      },
+      "correct_in_window_per_s": {
+        "min": 62.1,
+        "max": 62.8
+      },
+      "http_200_in_window_per_s": {
+        "min": 64.9,
+        "max": 65.7
+      },
+      "batches": {
+        "1": 1,
+        "8": 84
+      },
+      "batch_count": 85,
+      "executed": 673,
+      "mean_batch": 7.91764705882353,
+      "batch_fill": 0.9897058823529412,
+      "full_batch_fraction": 0.9882352941176471,
+      "by_batch": {
+        "1": {
+          "traced": 1,
+          "correct": 1,
+          "wrong": 0
+        },
+        "8": {
+          "traced": 672,
+          "correct": 641,
+          "wrong": 31
+        }
+      },
+      "placement_id": "4d9f08e2745168f9ff5cbda693d8a39a4b9f55b43928d8b9d2607ae0c5926eed",
+      "suffix": "main"
+    },
+    {
+      "name": "search-wide",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 8,
+      "elapsed_s": 10.153249,
+      "tail_s": 0.153249,
+      "max_send_lag_ms": 110.052,
+      "sent": 2090,
+      "status_codes": {
+        "200": 759,
+        "503": 1331
+      },
+      "http_200": 759,
+      "http_503": 1331,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1331,
+      "unsuccessful": 1371,
+      "success_rate": 0.34401913875598084,
+      "correct": 719,
+      "wrong": 40,
+      "bad_format": 0,
+      "judged": 759,
+      "accuracy": 0.9472990777338604,
+      "p50_ms": 200.562,
+      "p95_ms": 295.107,
+      "p99_ms": 316.01,
+      "http_503_p95_ms": 5.371,
+      "correct_per_send_s": 71.9,
+      "correct_per_elapsed_s": 70.81477072019015,
+      "http_200_per_send_s": 75.9,
+      "http_200_per_elapsed_s": 74.75439635135511,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 703,
+        "max": 704
+      },
+      "correct_after_window": {
+        "min": 15,
+        "max": 16
+      },
+      "correct_in_window_per_s": {
+        "min": 70.3,
+        "max": 70.4
+      },
+      "http_200_in_window_per_s": {
+        "min": 74.1,
+        "max": 74.3
+      },
+      "batches": {
+        "1": 2,
+        "2": 10,
+        "3": 2,
+        "5": 75,
+        "6": 46,
+        "8": 10
+      },
+      "batch_count": 145,
+      "executed": 759,
+      "mean_batch": 5.23448275862069,
+      "batch_fill": 0.6543103448275862,
+      "full_batch_fraction": 0.06896551724137931,
+      "by_batch": {
+        "1": {
+          "traced": 2,
+          "correct": 0,
+          "wrong": 2
+        },
+        "2": {
+          "traced": 20,
+          "correct": 20,
+          "wrong": 0
+        },
+        "3": {
+          "traced": 6,
+          "correct": 5,
+          "wrong": 1
+        },
+        "5": {
+          "traced": 375,
+          "correct": 359,
+          "wrong": 16
+        },
+        "6": {
+          "traced": 276,
+          "correct": 261,
+          "wrong": 15
+        },
+        "8": {
+          "traced": 80,
+          "correct": 74,
+          "wrong": 6
+        }
+      },
+      "placement_id": "61df936c96b2d23ee2e6bcb7f490099459e2beb7b0151d793adef5968937ce76",
+      "suffix": "split"
+    },
+    {
+      "name": "search-wide",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 8,
+      "elapsed_s": 10.321224,
+      "tail_s": 0.321224,
+      "max_send_lag_ms": 195.504,
+      "sent": 7500,
+      "status_codes": {
+        "200": 719,
+        "503": 6781
+      },
+      "http_200": 719,
+      "http_503": 6781,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 6781,
+      "unsuccessful": 6811,
+      "success_rate": 0.09186666666666667,
+      "correct": 689,
+      "wrong": 30,
+      "bad_format": 0,
+      "judged": 719,
+      "accuracy": 0.9582753824756607,
+      "p50_ms": 229.838,
+      "p95_ms": 356.873,
+      "p99_ms": 377.129,
+      "http_503_p95_ms": 12.304,
+      "correct_per_send_s": 68.9,
+      "correct_per_elapsed_s": 66.75564836108585,
+      "http_200_per_send_s": 71.9,
+      "http_200_per_elapsed_s": 69.66228036519699,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 646,
+        "max": 673
+      },
+      "correct_after_window": {
+        "min": 16,
+        "max": 43
+      },
+      "correct_in_window_per_s": {
+        "min": 64.6,
+        "max": 67.3
+      },
+      "http_200_in_window_per_s": {
+        "min": 67.5,
+        "max": 70.3
+      },
+      "batches": {
+        "1": 1,
+        "2": 2,
+        "3": 2,
+        "4": 66,
+        "5": 19,
+        "6": 1,
+        "7": 17,
+        "8": 28
+      },
+      "batch_count": 136,
+      "executed": 719,
+      "mean_batch": 5.286764705882353,
+      "batch_fill": 0.6608455882352942,
+      "full_batch_fraction": 0.20588235294117646,
+      "by_batch": {
+        "1": {
+          "traced": 1,
+          "correct": 1,
+          "wrong": 0
+        },
+        "2": {
+          "traced": 4,
+          "correct": 4,
+          "wrong": 0
+        },
+        "3": {
+          "traced": 6,
+          "correct": 6,
+          "wrong": 0
+        },
+        "4": {
+          "traced": 264,
+          "correct": 248,
+          "wrong": 16
+        },
+        "5": {
+          "traced": 95,
+          "correct": 94,
+          "wrong": 1
+        },
+        "6": {
+          "traced": 6,
+          "correct": 6,
+          "wrong": 0
+        },
+        "7": {
+          "traced": 119,
+          "correct": 112,
+          "wrong": 7
+        },
+        "8": {
+          "traced": 224,
+          "correct": 218,
+          "wrong": 6
+        }
+      },
+      "placement_id": "61df936c96b2d23ee2e6bcb7f490099459e2beb7b0151d793adef5968937ce76",
+      "suffix": "split"
+    },
+    {
+      "name": "search-small",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.090963,
+      "tail_s": 0.090963,
+      "max_send_lag_ms": 108.077,
+      "sent": 2090,
+      "status_codes": {
+        "200": 691,
+        "503": 1399
+      },
+      "http_200": 691,
+      "http_503": 1399,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1399,
+      "unsuccessful": 1435,
+      "success_rate": 0.3133971291866029,
+      "correct": 655,
+      "wrong": 36,
+      "bad_format": 0,
+      "judged": 691,
+      "accuracy": 0.9479015918958031,
+      "p50_ms": 109.113,
+      "p95_ms": 121.49,
+      "p99_ms": 213.047,
+      "http_503_p95_ms": 4.817,
+      "correct_per_send_s": 65.5,
+      "correct_per_elapsed_s": 64.90956314080232,
+      "http_200_per_send_s": 69.1,
+      "http_200_per_elapsed_s": 68.47711164930443,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 641,
+        "max": 649
+      },
+      "correct_after_window": {
+        "min": 6,
+        "max": 14
+      },
+      "correct_in_window_per_s": {
+        "min": 64.1,
+        "max": 64.9
+      },
+      "http_200_in_window_per_s": {
+        "min": 67.6,
+        "max": 68.4
+      },
+      "batches": {
+        "1": 1,
+        "3": 2,
+        "4": 171
+      },
+      "batch_count": 174,
+      "executed": 691,
+      "mean_batch": 3.971264367816092,
+      "batch_fill": 0.992816091954023,
+      "full_batch_fraction": 0.9827586206896551,
+      "by_batch": {
+        "1": {
+          "traced": 1,
+          "correct": 0,
+          "wrong": 1
+        },
+        "3": {
+          "traced": 6,
+          "correct": 6,
+          "wrong": 0
+        },
+        "4": {
+          "traced": 684,
+          "correct": 649,
+          "wrong": 35
+        }
+      },
+      "placement_id": "7cc29cbe5c360706da6848f7e9e473afa28dea9a5cb23bb07b55c9d5056453da",
+      "suffix": "main"
+    },
+    {
+      "name": "search-small",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.103956,
+      "tail_s": 0.103956,
+      "max_send_lag_ms": 136.892,
+      "sent": 7500,
+      "status_codes": {
+        "200": 658,
+        "503": 6842
+      },
+      "http_200": 658,
+      "http_503": 6842,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 6842,
+      "unsuccessful": 6884,
+      "success_rate": 0.08213333333333334,
+      "correct": 616,
+      "wrong": 42,
+      "bad_format": 0,
+      "judged": 658,
+      "accuracy": 0.9361702127659575,
+      "p50_ms": 124.411,
+      "p95_ms": 135.857,
+      "p99_ms": 258.521,
+      "http_503_p95_ms": 7.084,
+      "correct_per_send_s": 61.6,
+      "correct_per_elapsed_s": 60.96621956786035,
+      "http_200_per_send_s": 65.8,
+      "http_200_per_elapsed_s": 65.12300726566902,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 599,
+        "max": 607
+      },
+      "correct_after_window": {
+        "min": 9,
+        "max": 17
+      },
+      "correct_in_window_per_s": {
+        "min": 59.9,
+        "max": 60.7
+      },
+      "http_200_in_window_per_s": {
+        "min": 64.1,
+        "max": 64.9
+      },
+      "batches": {
+        "1": 2,
+        "4": 164
+      },
+      "batch_count": 166,
+      "executed": 658,
+      "mean_batch": 3.963855421686747,
+      "batch_fill": 0.9909638554216867,
+      "full_batch_fraction": 0.9879518072289156,
+      "by_batch": {
+        "1": {
+          "traced": 2,
+          "correct": 2,
+          "wrong": 0
+        },
+        "4": {
+          "traced": 656,
+          "correct": 614,
+          "wrong": 42
+        }
+      },
+      "placement_id": "7cc29cbe5c360706da6848f7e9e473afa28dea9a5cb23bb07b55c9d5056453da",
+      "suffix": "main"
+    },
+    {
+      "name": "search-head",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.068853,
+      "tail_s": 0.068853,
+      "max_send_lag_ms": 117.866,
+      "sent": 2090,
+      "status_codes": {
+        "200": 617,
+        "503": 1473
+      },
+      "http_200": 617,
+      "http_503": 1473,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1473,
+      "unsuccessful": 1491,
+      "success_rate": 0.28660287081339714,
+      "correct": 599,
+      "wrong": 18,
+      "bad_format": 0,
+      "judged": 617,
+      "accuracy": 0.9708265802269044,
+      "p50_ms": 121.704,
+      "p95_ms": 136.604,
+      "p99_ms": 229.689,
+      "http_503_p95_ms": 4.111,
+      "correct_per_send_s": 59.9,
+      "correct_per_elapsed_s": 59.49039081214116,
+      "http_200_per_send_s": 61.7,
+      "http_200_per_elapsed_s": 61.27808202185492,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 590,
+        "max": 594
+      },
+      "correct_after_window": {
+        "min": 5,
+        "max": 9
+      },
+      "correct_in_window_per_s": {
+        "min": 59.0,
+        "max": 59.4
+      },
+      "http_200_in_window_per_s": {
+        "min": 60.8,
+        "max": 61.2
+      },
+      "batches": {
+        "1": 1,
+        "4": 154
+      },
+      "batch_count": 155,
+      "executed": 617,
+      "mean_batch": 3.9806451612903224,
+      "batch_fill": 0.9951612903225806,
+      "full_batch_fraction": 0.9935483870967742,
+      "by_batch": {
+        "1": {
+          "traced": 1,
+          "correct": 1,
+          "wrong": 0
+        },
+        "4": {
+          "traced": 616,
+          "correct": 598,
+          "wrong": 18
+        }
+      },
+      "placement_id": "7c347c317e6ee7b6fae1538c6e83f17936fafb82476139d86a3c176b33d85470",
+      "suffix": "main"
+    },
+    {
+      "name": "search-head",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.11681,
+      "tail_s": 0.11681,
+      "max_send_lag_ms": 148.126,
+      "sent": 7500,
+      "status_codes": {
+        "200": 589,
+        "503": 6911
+      },
+      "http_200": 589,
+      "http_503": 6911,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 6911,
+      "unsuccessful": 6925,
+      "success_rate": 0.07666666666666666,
+      "correct": 575,
+      "wrong": 14,
+      "bad_format": 0,
+      "judged": 589,
+      "accuracy": 0.9762308998302207,
+      "p50_ms": 138.108,
+      "p95_ms": 148.98,
+      "p99_ms": 281.072,
+      "http_503_p95_ms": 6.446,
+      "correct_per_send_s": 57.5,
+      "correct_per_elapsed_s": 56.83609754458175,
+      "http_200_per_send_s": 58.9,
+      "http_200_per_elapsed_s": 58.21993296305852,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 555,
+        "max": 567
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 20
+      },
+      "correct_in_window_per_s": {
+        "min": 55.5,
+        "max": 56.7
+      },
+      "http_200_in_window_per_s": {
+        "min": 56.9,
+        "max": 58.1
+      },
+      "batches": {
+        "1": 1,
+        "4": 147
+      },
+      "batch_count": 148,
+      "executed": 589,
+      "mean_batch": 3.97972972972973,
+      "batch_fill": 0.9949324324324325,
+      "full_batch_fraction": 0.9932432432432432,
+      "by_batch": {
+        "1": {
+          "traced": 1,
+          "correct": 1,
+          "wrong": 0
+        },
+        "4": {
+          "traced": 588,
+          "correct": 574,
+          "wrong": 14
+        }
+      },
+      "placement_id": "7c347c317e6ee7b6fae1538c6e83f17936fafb82476139d86a3c176b33d85470",
+      "suffix": "main"
+    },
+    {
+      "name": "search-float",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.230804,
+      "tail_s": 0.230804,
+      "max_send_lag_ms": 87.322,
+      "sent": 2090,
+      "status_codes": {
+        "200": 253,
+        "503": 1837
+      },
+      "http_200": 253,
+      "http_503": 1837,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1837,
+      "unsuccessful": 1837,
+      "success_rate": 0.12105263157894737,
+      "correct": 253,
+      "wrong": 0,
+      "bad_format": 0,
+      "judged": 253,
+      "accuracy": 1.0,
+      "p50_ms": 315.035,
+      "p95_ms": 386.702,
+      "p99_ms": 398.808,
+      "http_503_p95_ms": 1.274,
+      "correct_per_send_s": 25.3,
+      "correct_per_elapsed_s": 24.729239266044,
+      "http_200_per_send_s": 25.3,
+      "http_200_per_elapsed_s": 24.729239266044,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 244,
+        "max": 245
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 9
+      },
+      "correct_in_window_per_s": {
+        "min": 24.4,
+        "max": 24.5
+      },
+      "http_200_in_window_per_s": {
+        "min": 24.4,
+        "max": 24.5
+      },
+      "batches": {
+        "1": 1,
+        "4": 63
+      },
+      "batch_count": 64,
+      "executed": 253,
+      "mean_batch": 3.953125,
+      "batch_fill": 0.98828125,
+      "full_batch_fraction": 0.984375,
+      "by_batch": {
+        "1": {
+          "traced": 1,
+          "correct": 1,
+          "wrong": 0
+        },
+        "4": {
+          "traced": 252,
+          "correct": 252,
+          "wrong": 0
+        }
+      },
+      "placement_id": "dcab72455c6d06f2482fbf7f0b0ebea047598e63a6a1a2ea474f7db2f634f646",
+      "suffix": "main"
+    },
+    {
+      "name": "search-float",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.28593,
+      "tail_s": 0.28593,
+      "max_send_lag_ms": 115.396,
+      "sent": 7500,
+      "status_codes": {
+        "200": 250,
+        "503": 7250
+      },
+      "http_200": 250,
+      "http_503": 7250,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 7250,
+      "unsuccessful": 7250,
+      "success_rate": 0.03333333333333333,
+      "correct": 250,
+      "wrong": 0,
+      "bad_format": 0,
+      "judged": 250,
+      "accuracy": 1.0,
+      "p50_ms": 325.865,
+      "p95_ms": 422.747,
+      "p99_ms": 444.784,
+      "http_503_p95_ms": 5.435,
+      "correct_per_send_s": 25.0,
+      "correct_per_elapsed_s": 24.305045824733398,
+      "http_200_per_send_s": 25.0,
+      "http_200_per_elapsed_s": 24.305045824733398,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 238,
+        "max": 242
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 12
+      },
+      "correct_in_window_per_s": {
+        "min": 23.8,
+        "max": 24.2
+      },
+      "http_200_in_window_per_s": {
+        "min": 23.8,
+        "max": 24.2
+      },
+      "batches": {
+        "2": 1,
+        "4": 62
+      },
+      "batch_count": 63,
+      "executed": 250,
+      "mean_batch": 3.9682539682539684,
+      "batch_fill": 0.9920634920634921,
+      "full_batch_fraction": 0.9841269841269841,
+      "by_batch": {
+        "2": {
+          "traced": 2,
+          "correct": 2,
+          "wrong": 0
+        },
+        "4": {
+          "traced": 248,
+          "correct": 248,
+          "wrong": 0
+        }
+      },
+      "placement_id": "dcab72455c6d06f2482fbf7f0b0ebea047598e63a6a1a2ea474f7db2f634f646",
+      "suffix": "main"
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "search-one",
+      "stage": "high",
+      "suffix": "split",
+      "delta": {
+        "batch_fill": -0.3298938349785808,
+        "correct": 61,
+        "wrong": -2,
+        "failed": -59,
+        "http_503": -59,
+        "p50_ms": -5.350999999999999,
+        "p95_ms": -33.304,
+        "p99_ms": 9.865000000000009,
+        "http_503_p95_ms": 2.6870000000000003,
+        "correct_per_send_s": 6.1000000000000085,
+        "correct_per_elapsed_s": 6.149697861380901,
+        "http_200_per_send_s": 5.8999999999999915,
+        "http_200_per_elapsed_s": 5.955327652867211,
+        "correct_in_window_per_s": {
+          "min": 5.0,
+          "max": 6.599999999999994
+        },
+        "http_200_in_window_per_s": {
+          "min": 4.800000000000011,
+          "max": 6.400000000000006
+        },
+        "correct_after_window": {
+          "min": -5,
+          "max": 11
+        }
+      }
+    },
+    {
+      "name": "search-one",
+      "stage": "peak",
+      "suffix": "split",
+      "delta": {
+        "batch_fill": -0.33250784676001166,
+        "correct": 38,
+        "wrong": 11,
+        "failed": -49,
+        "http_503": -49,
+        "p50_ms": -0.5719999999999885,
+        "p95_ms": -48.297000000000025,
+        "p99_ms": -3.2320000000000277,
+        "http_503_p95_ms": 4.476999999999999,
+        "correct_per_send_s": 3.799999999999997,
+        "correct_per_elapsed_s": 3.6048744886648834,
+        "http_200_per_send_s": 4.900000000000006,
+        "http_200_per_elapsed_s": 4.685636297034719,
+        "correct_in_window_per_s": {
+          "min": 2.5,
+          "max": 4.799999999999997
+        },
+        "http_200_in_window_per_s": {
+          "min": 3.5,
+          "max": 5.900000000000006
+        },
+        "correct_after_window": {
+          "min": -10,
+          "max": 13
+        }
+      }
+    }
+  ],
+  "notes": [
+    "발송 시간 기준 처리량에는 구간 종료 뒤 도착한 결과도 포함된다.",
+    "전체 경과 시간은 발송 시작부터 마지막 응답 수집까지이며 최소 10초로 기록된다.",
+    "배치 채움률은 실행 장수를 최대 배치 크기와 배치 실행 수의 곱으로 나눈 값이다.",
+    "구간 내 정답 처리량은 완료 시각의 범위로 계산하며 경계 1μs 이내는 미확정이다.",
+    "차이는 같은 후보와 단계에서 비교 정책 값에서 main 값을 뺀 결과다."
+  ]
+}

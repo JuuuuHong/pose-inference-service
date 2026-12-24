@@ -1,0 +1,16 @@
+# 검증한 ORT 이미지에서 TensorRT 구성 및 기존 모델 파일을 상속한다.
+FROM motiphysio-ort:local AS trt-dual
+WORKDIR /app
+COPY local/request_rate.py local/dual_engine.py local/dual_runtime.py local/dual_service.py ./
+COPY local/surge_runtime.py local/reserve_runtime.py local/branch_runtime.py local/tensor_runtime.py local/trt_branches.py ./
+ENV DUAL_BACKEND=trt-dual ORT_BACKEND="" NVIDIA_TF32_OVERRIDE=0 TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=0 PORT=8080
+USER 10001:10001
+RUN python -B -c 'import sys, inspect, os, dual_service as s, server, surge_runtime, reserve_runtime; \
+    assert "torch" not in sys.modules and "on_arrival" in inspect.signature(s.create_app).parameters; \
+    assert "track_backlog" in inspect.signature(server.Batcher).parameters and callable(server.PendingAdmission.adjust); \
+    assert "backlog" in inspect.signature(reserve_runtime.Engine.detect_people).parameters; \
+    assert "trace" in inspect.signature(reserve_runtime.Engine.configure).parameters; \
+    assert s.GROUP == os.environ["DUAL_BACKEND"]; \
+    assert all(s.configure(dict(os.environ, DUAL_PROFILE=n, DUAL_POLICY=p)) == (n, c, cfg) for module in (s.runtime, surge_runtime, reserve_runtime) for n, c in module.profiles().items() for p, cfg in module.policies(n))'
+EXPOSE 8080
+CMD ["python", "-B", "dual_service.py"]

@@ -1,0 +1,15 @@
+.DS_Store
+.env*
+.venv/
+__pycache__/
+*.zip
+/docs/
+*.jsonl
+local/data/
+local/practice_loadtool_v1/
+local/policy_kit/
+local/results/
+tmp/pdfs/
+.omc/
+/AGENTS.md
+/output/

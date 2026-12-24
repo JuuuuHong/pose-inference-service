@@ -1,0 +1,13 @@
+{
+  "blocked_by": [
+    "high",
+    "peak",
+    "screen-surge-fast-b4"
+  ],
+  "image_receipt_matched": false,
+  "mode": "local_only",
+  "raw_verified": false,
+  "startup_verified": false,
+  "status": "failures",
+  "submission_authorized": false
+}

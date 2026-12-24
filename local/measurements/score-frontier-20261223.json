@@ -1,0 +1,603 @@
+{
+  "mode": "offline_simulation_only",
+  "spec": "2.1",
+  "source": "local/measurements/l4-gcp-20261222.json",
+  "reproduce": ".venv/bin/python -B local/score_frontier.py local/measurements/l4-gcp-20261222.json --workers 2 3 4 5 6 7 8 --sizes 1 2 3 4 8 16",
+  "profile": "direct",
+  "precision": "fp16",
+  "samples": 64,
+  "seed": 233,
+  "measured_wrong": {
+    "1": 1,
+    "2": 1,
+    "4": 0,
+    "8": 1,
+    "16": 1
+  },
+  "batch_ms_with_decode": {
+    "1": 86.91775008341676,
+    "2": 103.0374975729322,
+    "4": 135.875024059185,
+    "8": 236.5911914280475,
+    "16": 433.1968893312479
+  },
+  "scored_requests_per_simulation": 2359500,
+  "server_batch_queue_cases": 84,
+  "simulations": 420,
+  "all_requests_correct_cases": 0,
+  "ranking": "장애 5단계의 보수적 합계 최저점, 중앙값, 평균 순이며 시험 순위가 아니다.",
+  "best_by_maximum": [
+    {
+      "maximum": 2,
+      "batch": 4,
+      "queue": 0,
+      "overload_wait_ms": 35,
+      "worst": 51.79,
+      "median": 52.23,
+      "mean": 54.808,
+      "conservative_by_fault_stage": [
+        59.19,
+        59.02,
+        52.23,
+        51.81,
+        51.79
+      ],
+      "stage3_correct_fraction_with_fault": 0.15096,
+      "stage5_correct_fraction_with_fault": 0.004785
+    },
+    {
+      "maximum": 3,
+      "batch": 4,
+      "queue": 1,
+      "overload_wait_ms": 0,
+      "worst": 52.22,
+      "median": 53.66,
+      "mean": 55.398,
+      "conservative_by_fault_stage": [
+        59.49,
+        59.29,
+        53.66,
+        52.33,
+        52.22
+      ],
+      "stage3_correct_fraction_with_fault": 0.34602,
+      "stage5_correct_fraction_with_fault": 0.009612777777777777
+    },
+    {
+      "maximum": 4,
+      "batch": 4,
+      "queue": 1,
+      "overload_wait_ms": 0,
+      "worst": 53.23,
+      "median": 55.85,
+      "mean": 56.636,
+      "conservative_by_fault_stage": [
+        60.44,
+        60.24,
+        55.85,
+        53.42,
+        53.23
+      ],
+      "stage3_correct_fraction_with_fault": 0.51902,
+      "stage5_correct_fraction_with_fault": 0.014420555555555556
+    },
+    {
+      "maximum": 5,
+      "batch": 4,
+      "queue": 1,
+      "overload_wait_ms": 0,
+      "worst": 54.27,
+      "median": 58.04,
+      "mean": 57.894,
+      "conservative_by_fault_stage": [
+        61.41,
+        61.2,
+        58.04,
+        54.55,
+        54.27
+      ],
+      "stage3_correct_fraction_with_fault": 0.69194,
+      "stage5_correct_fraction_with_fault": 0.019227222222222222
+    },
+    {
+      "maximum": 6,
+      "batch": 8,
+      "queue": 0,
+      "overload_wait_ms": 35,
+      "worst": 55.01,
+      "median": 59.44,
+      "mean": 58.82,
+      "conservative_by_fault_stage": [
+        62.15,
+        61.92,
+        59.44,
+        55.58,
+        55.01
+      ],
+      "stage3_correct_fraction_with_fault": 0.77928,
+      "stage5_correct_fraction_with_fault": 0.026474444444444443
+    },
+    {
+      "maximum": 7,
+      "batch": 8,
+      "queue": 0,
+      "overload_wait_ms": 35,
+      "worst": 55.0,
+      "median": 61.84,
+      "mean": 59.344,
+      "conservative_by_fault_stage": [
+        62.09,
+        61.84,
+        62.22,
+        55.57,
+        55.0
+      ],
+      "stage3_correct_fraction_with_fault": 0.97096,
+      "stage5_correct_fraction_with_fault": 0.03163388888888889
+    },
+    {
+      "maximum": 8,
+      "batch": 8,
+      "queue": 0,
+      "overload_wait_ms": 35,
+      "worst": 55.0,
+      "median": 61.63,
+      "mean": 59.216,
+      "conservative_by_fault_stage": [
+        62.01,
+        61.79,
+        61.63,
+        55.65,
+        55.0
+      ],
+      "stage3_correct_fraction_with_fault": 0.9705,
+      "stage5_correct_fraction_with_fault": 0.036726666666666664
+    }
+  ],
+  "baseline": {
+    "policy": {
+      "maximum": 8,
+      "minimum": 2,
+      "reserve": true,
+      "initial": null,
+      "boot_seconds": 300,
+      "batch": 4,
+      "queue": 1,
+      "wait_ms": 2,
+      "overload_wait_ms": 0,
+      "exclude_seconds": 10,
+      "replace_seconds": 300,
+      "extra_ms": 0
+    },
+    "scored_usd": 3.835008333333333,
+    "precheck_62min_usd": 8.19898,
+    "idle_usd_per_min": 0.03334166666666667,
+    "ideal": {
+      "all_correct_1ms_total": 95.44,
+      "points": {
+        "success": 20.0,
+        "accuracy": 5.0,
+        "p50_ms": 5.0,
+        "p95_ms": 5.0,
+        "p99_ms": 5.0,
+        "fault_success": 12.0,
+        "recovery": 8.0,
+        "cost": 18.59,
+        "sustainability": 1.85,
+        "security": 10.0,
+        "operations": 5.0
+      },
+      "latency_geomean_ms_for_100_before_rounding": 0.060811894476075025
+    },
+    "by_fault_stage": [
+      {
+        "id": "1",
+        "correct": 199966,
+        "wrong": 864,
+        "failed": 2158670,
+        "p50_ms": 270.615,
+        "p95_ms": 271.672,
+        "p99_ms": 271.741,
+        "recovery_censored": false,
+        "last_bad_window_end_s": 290,
+        "stage_success": [
+          0.978,
+          0.9843333333333333,
+          0.9857,
+          0.141354,
+          0.039253333333333335
+        ],
+        "points": {
+          "success": 10.75,
+          "accuracy": 4.98,
+          "p50_ms": 1.96,
+          "p95_ms": 1.96,
+          "p99_ms": 1.96,
+          "fault_success": 11.74,
+          "recovery": 0.27,
+          "cost": 11.45,
+          "sustainability": 1.85,
+          "security": 10.0,
+          "operations": 5.0
+        },
+        "conservative_total": 61.92
+      },
+      {
+        "id": "2",
+        "correct": 199948,
+        "wrong": 864,
+        "failed": 2158688,
+        "p50_ms": 270.772,
+        "p95_ms": 271.68,
+        "p99_ms": 271.741,
+        "recovery_censored": true,
+        "last_bad_window_end_s": 540,
+        "stage_success": [
+          0.984,
+          0.9821111111111112,
+          0.98568,
+          0.141354,
+          0.039253333333333335
+        ],
+        "points": {
+          "success": 10.75,
+          "accuracy": 4.98,
+          "p50_ms": 1.96,
+          "p95_ms": 1.96,
+          "p99_ms": 1.96,
+          "fault_success": 11.79,
+          "recovery": 0.0,
+          "cost": 11.45,
+          "sustainability": 1.85,
+          "security": 10.0,
+          "operations": 5.0
+        },
+        "conservative_total": 61.7
+      },
+      {
+        "id": "3",
+        "correct": 199085,
+        "wrong": 858,
+        "failed": 2159557,
+        "p50_ms": 271.192,
+        "p95_ms": 271.692,
+        "p99_ms": 271.734,
+        "recovery_censored": true,
+        "last_bad_window_end_s": 300,
+        "stage_success": [
+          0.984,
+          0.9843333333333333,
+          0.96806,
+          0.14137,
+          0.03924777777777778
+        ],
+        "points": {
+          "success": 10.74,
+          "accuracy": 4.98,
+          "p50_ms": 1.96,
+          "p95_ms": 1.96,
+          "p99_ms": 1.96,
+          "fault_success": 11.62,
+          "recovery": 0.0,
+          "cost": 11.44,
+          "sustainability": 1.85,
+          "security": 10.0,
+          "operations": 5.0
+        },
+        "conservative_total": 61.51
+      },
+      {
+        "id": "4",
+        "correct": 189858,
+        "wrong": 877,
+        "failed": 2168765,
+        "p50_ms": 271.126,
+        "p95_ms": 271.668,
+        "p99_ms": 271.726,
+        "recovery_censored": true,
+        "last_bad_window_end_s": 300,
+        "stage_success": [
+          0.984,
+          0.9843333333333333,
+          0.98562,
+          0.12113,
+          0.03925611111111111
+        ],
+        "points": {
+          "success": 14.97,
+          "accuracy": 4.98,
+          "p50_ms": 1.96,
+          "p95_ms": 1.96,
+          "p99_ms": 1.96,
+          "fault_success": 1.45,
+          "recovery": 0.0,
+          "cost": 11.3,
+          "sustainability": 1.85,
+          "security": 10.0,
+          "operations": 5.0
+        },
+        "conservative_total": 55.43
+      },
+      {
+        "id": "5",
+        "correct": 189889,
+        "wrong": 877,
+        "failed": 2168734,
+        "p50_ms": 268.094,
+        "p95_ms": 271.529,
+        "p99_ms": 271.714,
+        "recovery_censored": true,
+        "last_bad_window_end_s": 300,
+        "stage_success": [
+          0.984,
+          0.9843333333333333,
+          0.9857,
+          0.141338,
+          0.03365777777777778
+        ],
+        "points": {
+          "success": 15.48,
+          "accuracy": 4.98,
+          "p50_ms": 1.96,
+          "p95_ms": 1.96,
+          "p99_ms": 1.96,
+          "fault_success": 0.4,
+          "recovery": 0.0,
+          "cost": 11.3,
+          "sustainability": 1.85,
+          "security": 10.0,
+          "operations": 5.0
+        },
+        "conservative_total": 54.89
+      }
+    ]
+  },
+  "notes": [
+    "명세 2.1 잠정 수치와 10장 표를 적용했다. 5장은 정확도를 자격으로만 설명하지만 10장은 5점을 배정한다.",
+    "정확도는 장애 포함 채점 전 구간, 정상 성공률·정답 지연은 장애 단계를 뺀다. 지연 순위는 연습 도구와 같다.",
+    "항목은 소수 둘째 자리까지 사사오입한 뒤 합산한다. 복구는 300초부터 0점이며 로그식은 자르지 않는다.",
+    "장애 시점부터 단계 끝까지 10초씩 관측한다. 마지막 창이 99% 미만이면 보수적 합계에서 복구 점수를 뺀다.",
+    "각 단계에서 따로 한 대가 종료되는 다섯 경우다. 보수적 합계 최저점·중앙값·평균 순이며 실제 순위 예측은 아니다.",
+    "균일 도착과 최소 미완료 요청 분배를 가정했다. 동률은 순환, 제외 전 장애 서버로 보낸 요청은 즉시 실패한다.",
+    "추론·대기 중의 서버 종료는 유실이다. 정책 변경과 기동은 설정 초 단위로 모델링하며 실제 AWS 전환은 미측정이다.",
+    "최대 8대 이외의 설정은 ASG와 확장 정책의 대수를 함께 변경한 가정이다. 현 템플릿의 기준 이미지 성능은 다르다.",
+    "선기동 initial 지정 시 초기 대수만 바꾼다. 저부하 10분 또는 급감 시 최소 대수, 500건/분 이상이면 최대로 확장한다.",
+    "채점 중에는 기동·교체 중인 목표 대수도 과금한다. 유휴 비용은 마지막 180초 기준이며 보안·운영 15점을 가정한다.",
+    "각 배치의 모델 시간에 평균 JPEG 해독 시간을 직렬 합산했다. 미측정 중간 크기 시간은 선형 보간한다.",
+    "오답은 배치별 표본 비율대로 균등 분산하며 미측정 크기는 최대 오답률이다. all_correct_assumption 시 모두 정답이다.",
+    "pad_to_max는 가정이다. timing은 부분 묶음에 최대 배치 모델 시간만, full은 최대 배치 오답률도 적용한다.",
+    "패딩 시 실제 사진만 해독하며 여분 입력 채우기 비용은 모른다. 표본의 정답률과 복구 시간은 비공개 사진에서 달라진다.",
+    "추가 지연은 응답 시간에만 더한다. HTTP 전송·경합, 사진별 지연과 오답 순서가 실제와 다를 수 있다.",
+    "ideal은 처리량 제한을 무시한 무오답·무실패·복구 0초 산술 비교다. 실측 성능이나 점수 상한이 아니다."
+  ],
+  "sensitivity_8gpu_batch4_queue1": [
+    {
+      "args": "--workers 8 --sizes 4 --queues 1",
+      "maximum": 8,
+      "batch": 4,
+      "queue": 1,
+      "overload_wait_ms": 0,
+      "worst": 54.89,
+      "median": 61.51,
+      "mean": 59.09,
+      "conservative_by_fault_stage": [
+        61.92,
+        61.7,
+        61.51,
+        55.43,
+        54.89
+      ],
+      "stage3_correct_fraction_with_fault": 0.96806,
+      "stage5_correct_fraction_with_fault": 0.03365777777777778
+    },
+    {
+      "args": "--workers 8 --sizes 4 --queues 1 --latency p95 --extra-ms 4",
+      "maximum": 8,
+      "batch": 4,
+      "queue": 1,
+      "overload_wait_ms": 0,
+      "worst": 54.61,
+      "median": 61.22,
+      "mean": 58.8,
+      "conservative_by_fault_stage": [
+        61.64,
+        61.42,
+        61.22,
+        55.11,
+        54.61
+      ],
+      "stage3_correct_fraction_with_fault": 0.96666,
+      "stage5_correct_fraction_with_fault": 0.03195222222222222
+    },
+    {
+      "args": "--workers 8 --sizes 4 --queues 1 --demand --boot-seconds 300",
+      "maximum": 8,
+      "batch": 4,
+      "queue": 1,
+      "overload_wait_ms": 0,
+      "worst": 55.37,
+      "median": 61.99,
+      "mean": 59.522,
+      "conservative_by_fault_stage": [
+        62.25,
+        62.09,
+        61.99,
+        55.91,
+        55.37
+      ],
+      "stage3_correct_fraction_with_fault": 0.96852,
+      "stage5_correct_fraction_with_fault": 0.03365555555555556
+    },
+    {
+      "args": "--workers 8 --sizes 4 --queues 1 --demand --boot-seconds 600",
+      "maximum": 8,
+      "batch": 4,
+      "queue": 1,
+      "overload_wait_ms": 0,
+      "worst": 53.91,
+      "median": 58.06,
+      "mean": 57.574,
+      "conservative_by_fault_stage": [
+        60.81,
+        60.64,
+        58.06,
+        54.45,
+        53.91
+      ],
+      "stage3_correct_fraction_with_fault": 0.6594,
+      "stage5_correct_fraction_with_fault": 0.033646666666666665
+    },
+    {
+      "args": "--workers 8 --sizes 4 --queues 1 --onset 120",
+      "maximum": 8,
+      "batch": 4,
+      "queue": 1,
+      "overload_wait_ms": 0,
+      "worst": 54.97,
+      "median": 61.42,
+      "mean": 59.744,
+      "conservative_by_fault_stage": [
+        65.12,
+        61.7,
+        61.42,
+        55.51,
+        54.97
+      ],
+      "stage3_correct_fraction_with_fault": 0.96844,
+      "stage5_correct_fraction_with_fault": 0.03560888888888889
+    },
+    {
+      "args": "--workers 8 --sizes 4 --queues 1 --onset -30",
+      "maximum": 8,
+      "batch": 4,
+      "queue": 1,
+      "overload_wait_ms": 0,
+      "worst": 55.07,
+      "median": 61.32,
+      "mean": 60.564,
+      "conservative_by_fault_stage": [
+        69.14,
+        61.7,
+        61.32,
+        55.59,
+        55.07
+      ],
+      "stage3_correct_fraction_with_fault": 0.96808,
+      "stage5_correct_fraction_with_fault": 0.038065
+    },
+    {
+      "args": "--workers 8 --sizes 4 --queues 1 --all-correct",
+      "maximum": 8,
+      "batch": 4,
+      "queue": 1,
+      "overload_wait_ms": 0,
+      "worst": 55.15,
+      "median": 69.6,
+      "mean": 63.996,
+      "conservative_by_fault_stage": [
+        69.75,
+        69.79,
+        69.6,
+        55.69,
+        55.15
+      ],
+      "stage3_correct_fraction_with_fault": 0.98224,
+      "stage5_correct_fraction_with_fault": 0.033665
+    },
+    {
+      "args": "--workers 8 --sizes 4 --queues 1 --initial 6 --boot-seconds 600",
+      "maximum": 8,
+      "batch": 4,
+      "queue": 1,
+      "overload_wait_ms": 0,
+      "worst": 55.05,
+      "median": 61.12,
+      "mean": 59.142,
+      "conservative_by_fault_stage": [
+        62.09,
+        61.86,
+        61.12,
+        55.59,
+        55.05
+      ],
+      "stage3_correct_fraction_with_fault": 0.92622,
+      "stage5_correct_fraction_with_fault": 0.03365055555555556
+    },
+    {
+      "args": "--workers 8 --sizes 4 --queues 1 --initial 7 --boot-seconds 600",
+      "maximum": 8,
+      "batch": 4,
+      "queue": 1,
+      "overload_wait_ms": 0,
+      "worst": 54.96,
+      "median": 61.59,
+      "mean": 59.164,
+      "conservative_by_fault_stage": [
+        62.01,
+        61.76,
+        61.59,
+        55.5,
+        54.96
+      ],
+      "stage3_correct_fraction_with_fault": 0.96888,
+      "stage5_correct_fraction_with_fault": 0.033653888888888886
+    },
+    {
+      "args": "--workers 8 --sizes 4 --queues 1 --initial 7 --boot-seconds 600 --latency p95 --extra-ms 4",
+      "maximum": 8,
+      "batch": 4,
+      "queue": 1,
+      "overload_wait_ms": 0,
+      "worst": 54.69,
+      "median": 61.31,
+      "mean": 58.886,
+      "conservative_by_fault_stage": [
+        61.75,
+        61.49,
+        61.31,
+        55.19,
+        54.69
+      ],
+      "stage3_correct_fraction_with_fault": 0.96824,
+      "stage5_correct_fraction_with_fault": 0.03195722222222222
+    },
+    {
+      "args": "--workers 8 --sizes 4 --queues 1 --pad-to-max timing",
+      "maximum": 8,
+      "batch": 4,
+      "queue": 1,
+      "overload_wait_ms": 0,
+      "worst": 54.9,
+      "median": 61.7,
+      "mean": 60.592,
+      "conservative_by_fault_stage": [
+        61.93,
+        61.7,
+        69.01,
+        55.42,
+        54.9
+      ],
+      "stage3_correct_fraction_with_fault": 0.9699,
+      "stage5_correct_fraction_with_fault": 0.033525
+    },
+    {
+      "args": "--workers 8 --sizes 4 --queues 1 --pad-to-max full",
+      "maximum": 8,
+      "batch": 4,
+      "queue": 1,
+      "overload_wait_ms": 0,
+      "worst": 55.17,
+      "median": 69.53,
+      "mean": 63.988,
+      "conservative_by_fault_stage": [
+        69.76,
+        69.79,
+        69.53,
+        55.69,
+        55.17
+      ],
+      "stage3_correct_fraction_with_fault": 0.97784,
+      "stage5_correct_fraction_with_fault": 0.03353
+    }
+  ]
+}

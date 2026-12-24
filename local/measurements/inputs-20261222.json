@@ -1,0 +1,535 @@
+{
+  "native": [
+    {
+      "n": 1000,
+      "batch": 1,
+      "repeats": 2,
+      "official": false,
+      "identical": 1000,
+      "ms_per_image": [
+        0.13042,
+        0.09587
+      ],
+      "median_ms_per_image": [
+        0.07035,
+        0.03681
+      ],
+      "reduction_pct": 26.488,
+      "seed": 233,
+      "threads": 2,
+      "torch": "2.10.0",
+      "cv2": "4.13.0",
+      "stage": "native"
+    },
+    {
+      "n": 1000,
+      "batch": 3,
+      "repeats": 2,
+      "official": false,
+      "identical": 1000,
+      "ms_per_image": [
+        0.24432,
+        0.18298
+      ],
+      "median_ms_per_image": [
+        0.08914,
+        0.0464
+      ],
+      "reduction_pct": 25.106,
+      "seed": 233,
+      "threads": 2,
+      "torch": "2.10.0",
+      "cv2": "4.13.0",
+      "stage": "native"
+    },
+    {
+      "n": 1000,
+      "batch": 4,
+      "repeats": 2,
+      "official": false,
+      "identical": 1000,
+      "ms_per_image": [
+        0.33852,
+        0.21425
+      ],
+      "median_ms_per_image": [
+        0.16013,
+        0.06312
+      ],
+      "reduction_pct": 36.71,
+      "seed": 233,
+      "threads": 2,
+      "torch": "2.10.0",
+      "cv2": "4.13.0",
+      "stage": "native"
+    },
+    {
+      "n": 1000,
+      "batch": 8,
+      "repeats": 2,
+      "official": false,
+      "identical": 1000,
+      "ms_per_image": [
+        0.32681,
+        0.25087
+      ],
+      "median_ms_per_image": [
+        0.17352,
+        0.10897
+      ],
+      "reduction_pct": 23.237,
+      "seed": 233,
+      "threads": 2,
+      "torch": "2.10.0",
+      "cv2": "4.13.0",
+      "stage": "native"
+    }
+  ],
+  "detector": [
+    {
+      "n": 1000,
+      "batch": 1,
+      "repeats": 2,
+      "official": true,
+      "identical": 1000,
+      "ms_per_image": [
+        2.71422,
+        1.35859
+      ],
+      "median_ms_per_image": [
+        1.41117,
+        0.62606
+      ],
+      "reduction_pct": 49.946,
+      "seed": 233,
+      "threads": 2,
+      "torch": "2.1.2",
+      "cv2": "4.10.0",
+      "stage": "detector"
+    },
+    {
+      "n": 1000,
+      "batch": 3,
+      "repeats": 2,
+      "official": true,
+      "identical": 1000,
+      "ms_per_image": [
+        1.65286,
+        0.81603
+      ],
+      "median_ms_per_image": [
+        1.49456,
+        0.75136
+      ],
+      "reduction_pct": 50.63,
+      "seed": 233,
+      "threads": 2,
+      "torch": "2.1.2",
+      "cv2": "4.10.0",
+      "stage": "detector"
+    },
+    {
+      "n": 1000,
+      "batch": 4,
+      "repeats": 2,
+      "official": true,
+      "identical": 1000,
+      "ms_per_image": [
+        2.7431,
+        1.53401
+      ],
+      "median_ms_per_image": [
+        2.28341,
+        0.86689
+      ],
+      "reduction_pct": 44.078,
+      "seed": 233,
+      "threads": 2,
+      "torch": "2.1.2",
+      "cv2": "4.10.0",
+      "stage": "detector"
+    },
+    {
+      "n": 1000,
+      "batch": 8,
+      "repeats": 2,
+      "official": true,
+      "identical": 1000,
+      "ms_per_image": [
+        2.79561,
+        1.71563
+      ],
+      "median_ms_per_image": [
+        2.59061,
+        1.52358
+      ],
+      "reduction_pct": 38.631,
+      "seed": 233,
+      "threads": 2,
+      "torch": "2.1.2",
+      "cv2": "4.10.0",
+      "stage": "detector"
+    }
+  ],
+  "pose": [
+    {
+      "n": 1000,
+      "batch": 1,
+      "repeats": 2,
+      "official": true,
+      "identical": 1000,
+      "ms_per_image": [
+        4.17709,
+        3.1163
+      ],
+      "median_ms_per_image": [
+        2.00619,
+        1.51006
+      ],
+      "reduction_pct": 25.396,
+      "stage": "pose",
+      "seed": 233,
+      "threads": 2,
+      "torch": "2.1.2",
+      "cv2": "4.10.0"
+    },
+    {
+      "n": 1000,
+      "batch": 3,
+      "repeats": 2,
+      "official": true,
+      "identical": 1000,
+      "ms_per_image": [
+        4.01497,
+        2.98972
+      ],
+      "median_ms_per_image": [
+        3.72763,
+        2.30744
+      ],
+      "reduction_pct": 25.536,
+      "stage": "pose",
+      "seed": 233,
+      "threads": 2,
+      "torch": "2.1.2",
+      "cv2": "4.10.0"
+    },
+    {
+      "n": 1000,
+      "batch": 4,
+      "repeats": 2,
+      "official": true,
+      "identical": 1000,
+      "ms_per_image": [
+        4.16035,
+        3.20821
+      ],
+      "median_ms_per_image": [
+        3.93529,
+        3.01911
+      ],
+      "reduction_pct": 22.886,
+      "stage": "pose",
+      "seed": 233,
+      "threads": 2,
+      "torch": "2.1.2",
+      "cv2": "4.10.0"
+    },
+    {
+      "n": 1000,
+      "batch": 8,
+      "repeats": 2,
+      "official": true,
+      "identical": 1000,
+      "ms_per_image": [
+        4.0589,
+        3.12864
+      ],
+      "median_ms_per_image": [
+        4.02858,
+        3.05034
+      ],
+      "reduction_pct": 22.919,
+      "stage": "pose",
+      "seed": 233,
+      "threads": 2,
+      "torch": "2.1.2",
+      "cv2": "4.10.0"
+    }
+  ],
+  "prediction": {
+    "batch": 3,
+    "n": 3,
+    "seed": 233,
+    "threads": 8,
+    "identical": 3,
+    "passed": 3,
+    "max_px": 0.00707,
+    "max_mm": 0.0309
+  },
+  "http_8_threads": {
+    "http_smoke": {
+      "planned": 1,
+      "sent": 1,
+      "counts": {
+        "ok": 0,
+        "wrong": 0,
+        "timeout": 0,
+        "conn_error": 0,
+        "http_error": 1,
+        "bad_format": 0,
+        "id_mismatch": 0
+      },
+      "loss_rate": 1.0,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_ms": null,
+      "status_codes": {
+        "504": 1
+      }
+    }
+  },
+  "direct_4_threads": {
+    "device": "cpu",
+    "precision": "fp32",
+    "profile": "direct",
+    "native": null,
+    "threads": 4,
+    "runtime": {
+      "architecture": "x86_64",
+      "torch": "2.1.2",
+      "opencv": "4.10.0",
+      "device_name": "cpu",
+      "batch_pixels": true
+    },
+    "folded": 308,
+    "seed": 233,
+    "batch": 1,
+    "n": 1,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "seconds": 10.407,
+    "images_per_second": 0.096,
+    "full_batch_model": {
+      "samples": 1,
+      "images_per_second": 0.096,
+      "p50_ms": 10388.386,
+      "p95_ms": 10388.386,
+      "p99_ms": 10388.386
+    },
+    "partial_images": 0,
+    "images_over_model_deadline": 1,
+    "peak_allocated_mib": null,
+    "ms_per_image": {},
+    "max_mean_px": 0.00707,
+    "max_mean_mm": 0.0309
+  },
+  "single_4_threads": {
+    "http_smoke": {
+      "planned": 1,
+      "sent": 1,
+      "counts": {
+        "ok": 0,
+        "wrong": 0,
+        "timeout": 0,
+        "conn_error": 0,
+        "http_error": 1,
+        "bad_format": 0,
+        "id_mismatch": 0
+      },
+      "loss_rate": 1.0,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_ms": null,
+      "status_codes": {
+        "504": 1
+      }
+    }
+  },
+  "direct_8_threads": {
+    "device": "cpu",
+    "precision": "fp32",
+    "profile": "direct",
+    "native": null,
+    "threads": 8,
+    "runtime": {
+      "architecture": "x86_64",
+      "torch": "2.1.2",
+      "opencv": "4.10.0",
+      "device_name": "cpu",
+      "batch_pixels": true,
+      "omp_wait_policy": "PASSIVE",
+      "kmp_blocktime": "0"
+    },
+    "folded": 308,
+    "seed": 233,
+    "batch": 1,
+    "n": 1,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "seconds": 8.01,
+    "images_per_second": 0.125,
+    "full_batch_model": {
+      "samples": 1,
+      "images_per_second": 0.125,
+      "p50_ms": 7995.727,
+      "p95_ms": 7995.727,
+      "p99_ms": 7995.727
+    },
+    "partial_images": 0,
+    "images_over_model_deadline": 0,
+    "peak_allocated_mib": null,
+    "ms_per_image": {},
+    "max_mean_px": 0.00707,
+    "max_mean_mm": 0.0309
+  },
+  "single_8_threads": {
+    "http_smoke": {
+      "planned": 1,
+      "sent": 1,
+      "counts": {
+        "ok": 1,
+        "wrong": 0,
+        "timeout": 0,
+        "conn_error": 0,
+        "http_error": 0,
+        "bad_format": 0,
+        "id_mismatch": 0
+      },
+      "loss_rate": 0.0,
+      "p50_ms": 8030.8,
+      "p95_ms": 8030.8,
+      "p99_ms": 8030.8,
+      "max_ms": 8030.8,
+      "status_codes": {
+        "200": 1
+      }
+    }
+  },
+  "http_repeat": {
+    "threads": 8,
+    "cpu_passive": true,
+    "settings": {
+      "rps": [
+        0.1
+      ],
+      "duration": 30,
+      "batch": 1,
+      "sweep": null,
+      "wait_ms": 2,
+      "fixed_wait": false,
+      "overload_wait_ms": 0.0,
+      "overload_window_ms": 100,
+      "queue": 1,
+      "seed": 927,
+      "device": "cpu",
+      "precision": "fp32",
+      "native": null,
+      "batch_pixels": true,
+      "profile": "direct"
+    },
+    "summary": {
+      "sent": 3,
+      "schedule_ok": true,
+      "p50_ms": 8118.2,
+      "p95_ms": 8286.3,
+      "max_ms": 8286.3,
+      "counts": {
+        "ok": 3,
+        "wrong": 0,
+        "timeout": 0,
+        "conn_error": 0,
+        "http_error": 0,
+        "bad_format": 0,
+        "id_mismatch": 0
+      },
+      "status_codes": {
+        "200": 3
+      },
+      "batches": {
+        "1": 3
+      }
+    }
+  },
+  "native_onnx": {
+    "model": {
+      "seed": 233,
+      "device": "cpu",
+      "profile": "onnx-compact-cpu",
+      "threads": 4,
+      "batch": 1,
+      "n": 1,
+      "wrong": 0,
+      "images_over_model_deadline": 0,
+      "max_mean_px": 0.00707,
+      "max_mean_mm": 0.03098,
+      "seconds": 2.075,
+      "full_batch_model": {
+        "samples": 1,
+        "images_per_second": 0.484,
+        "p50_ms": 2065.459,
+        "p95_ms": 2065.459,
+        "p99_ms": 2065.459
+      },
+      "output_bytes": {
+        "det": 14448,
+        "pose": 1596
+      }
+    },
+    "http": {
+      "sent": 1,
+      "schedule_ok": true,
+      "max_ms": 1381.3,
+      "counts": {
+        "ok": 1,
+        "wrong": 0,
+        "timeout": 0,
+        "conn_error": 0,
+        "http_error": 0,
+        "bad_format": 0,
+        "id_mismatch": 0
+      },
+      "status_codes": {
+        "200": 1
+      }
+    }
+  },
+  "passive_verify": {
+    "threads": 8,
+    "omp_wait_policy": "PASSIVE",
+    "kmp_blocktime": "0",
+    "prediction": {
+      "batch": 3,
+      "n": 3,
+      "seed": 233,
+      "threads": 8,
+      "identical": 3,
+      "passed": 3,
+      "max_px": 0.00707,
+      "max_mm": 0.0309
+    },
+    "http_smoke": {
+      "planned": 1,
+      "sent": 1,
+      "counts": {
+        "ok": 1,
+        "wrong": 0,
+        "timeout": 0,
+        "conn_error": 0,
+        "http_error": 0,
+        "bad_format": 0,
+        "id_mismatch": 0
+      },
+      "loss_rate": 0.0,
+      "p50_ms": 8160.7,
+      "p95_ms": 8160.7,
+      "p99_ms": 8160.7,
+      "max_ms": 8160.7,
+      "status_codes": {
+        "200": 1
+      }
+    }
+  }
+}

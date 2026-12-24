@@ -1,0 +1,42 @@
+{
+  "source": "transition-graphs-main",
+  "bundle": "7edc973ebf5366b55b8c1ff157a09b1b77c5970e4716cb0cf7cf0b0b48cefaa5",
+  "seed": 233,
+  "torch": "2.10.0",
+  "ort": "1.32.0",
+  "repeats": 4,
+  "dense_count": 3,
+  "spikes": [
+    {
+      "l4_ms": 806.695,
+      "candidates": 54997,
+      "shortcut": true,
+      "median_ms": {
+        "full": 293.4488,
+        "selected": 13.6937
+      },
+      "equal": true
+    },
+    {
+      "l4_ms": 907.778,
+      "candidates": 69028,
+      "shortcut": true,
+      "median_ms": {
+        "full": 356.5319,
+        "selected": 20.8097
+      },
+      "equal": true
+    },
+    {
+      "l4_ms": 754.816,
+      "candidates": 54157,
+      "shortcut": true,
+      "median_ms": {
+        "full": 269.9944,
+        "selected": 13.2246
+      },
+      "equal": true
+    }
+  ],
+  "note": "L4에서 지연이 500ms를 넘기 시작한 사진을 CPU FP32로 다시 검출했다. 순서 교차와 첫 회 제외를 적용한 CPU의 상자 선별 시간이다. GPU 재검증이 필요하다."
+}

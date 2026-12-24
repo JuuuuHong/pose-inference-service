@@ -1,0 +1,460 @@
+{
+  "scope": "맥 GPU의 실제 모델, 공식 연습 클라이언트, 127.0.0.1. L4와 별도 환경이다.",
+  "runs": [
+    {
+      "device": "mps",
+      "torch": "2.10.0",
+      "seed": 541,
+      "startup_s": 25.146,
+      "autocast": [],
+      "preconverted": false,
+      "fp16_convs": {},
+      "output_dtypes": {
+        "det": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ],
+        "pose": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ]
+      },
+      "batch": 4,
+      "trial": 0,
+      "separate_stages": false,
+      "stages": [
+        {
+          "planned": 1000,
+          "sent": 1000,
+          "planned_rps": 4.0,
+          "counts": {
+            "ok": 1000,
+            "wrong": 0,
+            "timeout": 0,
+            "conn_error": 0,
+            "http_error": 0,
+            "bad_format": 0,
+            "id_mismatch": 0
+          },
+          "loss_rate": 0.0,
+          "p50_ms": 134.4,
+          "p95_ms": 165.6,
+          "p99_ms": 186.0,
+          "max_ms": 206.1,
+          "schedule_ok": true,
+          "max_send_lag_ms": 28.68,
+          "judged": 1000,
+          "accuracy": 1.0,
+          "success_rate": 1.0,
+          "elapsed_s": 250,
+          "correct_rps": 4.0,
+          "http_503": 0,
+          "http_504": 0,
+          "status_codes": {
+            "200": 1000
+          },
+          "batches": {
+            "1": 1000
+          },
+          "timings_ms": {
+            "batch_1": {
+              "model_returned": {
+                "n": 1000,
+                "mean": 131.094,
+                "p50": 124.21,
+                "p95": 154.809
+              }
+            },
+            "request_http_200": {
+              "read": {
+                "n": 1000,
+                "mean": 0.112,
+                "p50": 0.037,
+                "p95": 0.201
+              },
+              "decode": {
+                "n": 1000,
+                "mean": 4.124,
+                "p50": 3.224,
+                "p95": 8.686
+              },
+              "queue": {
+                "n": 1000,
+                "mean": 0.292,
+                "p50": 0.057,
+                "p95": 0.676
+              },
+              "inference_wait": {
+                "n": 1000,
+                "mean": 132.872,
+                "p50": 126.708,
+                "p95": 156.141
+              },
+              "response": {
+                "n": 1000,
+                "mean": 0.302,
+                "p50": 0.203,
+                "p95": 0.505
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "device": "mps",
+      "torch": "2.10.0",
+      "seed": 829,
+      "startup_s": 40.371,
+      "autocast": [],
+      "preconverted": false,
+      "fp16_convs": {},
+      "output_dtypes": {
+        "det": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ],
+        "pose": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ]
+      },
+      "batch": 4,
+      "trial": 0,
+      "separate_stages": false,
+      "stages": [
+        {
+          "planned": 1000,
+          "sent": 1000,
+          "planned_rps": 8.0,
+          "counts": {
+            "ok": 1000,
+            "wrong": 0,
+            "timeout": 0,
+            "conn_error": 0,
+            "http_error": 0,
+            "bad_format": 0,
+            "id_mismatch": 0
+          },
+          "loss_rate": 0.0,
+          "p50_ms": 117.7,
+          "p95_ms": 124.8,
+          "p99_ms": 135.4,
+          "max_ms": 173.7,
+          "schedule_ok": true,
+          "max_send_lag_ms": 25.05,
+          "judged": 1000,
+          "accuracy": 1.0,
+          "success_rate": 1.0,
+          "elapsed_s": 125,
+          "correct_rps": 8.0,
+          "http_503": 0,
+          "http_504": 0,
+          "status_codes": {
+            "200": 1000
+          },
+          "batches": {
+            "1": 1000
+          },
+          "timings_ms": {
+            "batch_1": {
+              "model_returned": {
+                "n": 1000,
+                "mean": 116.283,
+                "p50": 114.571,
+                "p95": 120.825
+              }
+            },
+            "request_http_200": {
+              "read": {
+                "n": 1000,
+                "mean": 0.037,
+                "p50": 0.031,
+                "p95": 0.072
+              },
+              "decode": {
+                "n": 1000,
+                "mean": 1.79,
+                "p50": 1.712,
+                "p95": 2.757
+              },
+              "queue": {
+                "n": 1000,
+                "mean": 0.239,
+                "p50": 0.04,
+                "p95": 0.053
+              },
+              "inference_wait": {
+                "n": 1000,
+                "mean": 116.466,
+                "p50": 114.739,
+                "p95": 121.137
+              },
+              "response": {
+                "n": 1000,
+                "mean": 0.193,
+                "p50": 0.188,
+                "p95": 0.207
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "device": "mps",
+      "torch": "2.10.0",
+      "seed": 829,
+      "startup_s": 21.707,
+      "autocast": [],
+      "preconverted": false,
+      "fp16_convs": {
+        "pose": "head"
+      },
+      "output_dtypes": {
+        "det": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ],
+        "pose": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ]
+      },
+      "batch": 4,
+      "trial": 0,
+      "separate_stages": false,
+      "stages": [
+        {
+          "planned": 1000,
+          "sent": 1000,
+          "planned_rps": 8.0,
+          "counts": {
+            "ok": 1000,
+            "wrong": 0,
+            "timeout": 0,
+            "conn_error": 0,
+            "http_error": 0,
+            "bad_format": 0,
+            "id_mismatch": 0
+          },
+          "loss_rate": 0.0,
+          "p50_ms": 119.8,
+          "p95_ms": 286.3,
+          "p99_ms": 379.0,
+          "max_ms": 490.7,
+          "schedule_ok": true,
+          "max_send_lag_ms": 16.535,
+          "judged": 1000,
+          "accuracy": 1.0,
+          "success_rate": 1.0,
+          "elapsed_s": 125.1365,
+          "correct_rps": 7.9913,
+          "http_503": 0,
+          "http_504": 0,
+          "status_codes": {
+            "200": 1000
+          },
+          "batches": {
+            "1": 916,
+            "2": 42
+          },
+          "timings_ms": {
+            "batch_1": {
+              "model_returned": {
+                "n": 916,
+                "mean": 119.329,
+                "p50": 114.952,
+                "p95": 133.83
+              }
+            },
+            "request_http_200": {
+              "read": {
+                "n": 1000,
+                "mean": 0.052,
+                "p50": 0.035,
+                "p95": 0.156
+              },
+              "decode": {
+                "n": 1000,
+                "mean": 2.481,
+                "p50": 2.112,
+                "p95": 4.821
+              },
+              "queue": {
+                "n": 1000,
+                "mean": 30.983,
+                "p50": 0.062,
+                "p95": 124.21
+              },
+              "inference_wait": {
+                "n": 1000,
+                "mean": 128.195,
+                "p50": 116.134,
+                "p95": 216.352
+              },
+              "response": {
+                "n": 1000,
+                "mean": 0.3,
+                "p50": 0.197,
+                "p95": 0.515
+              }
+            },
+            "batch_2": {
+              "model_returned": {
+                "n": 42,
+                "mean": 219.28,
+                "p50": 218.791,
+                "p95": 237.986
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "device": "mps",
+      "torch": "2.10.0",
+      "seed": 541,
+      "startup_s": 23.754,
+      "autocast": [],
+      "preconverted": false,
+      "fp16_convs": {},
+      "output_dtypes": {
+        "det": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ],
+        "pose": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ]
+      },
+      "compact": {
+        "detections": 1000,
+        "fallback": 7,
+        "det_bytes": 19788800,
+        "pose_bytes": 2128000
+      },
+      "batch": 4,
+      "trial": 0,
+      "separate_stages": false,
+      "stages": [
+        {
+          "planned": 1000,
+          "sent": 1000,
+          "planned_rps": 10.0,
+          "counts": {
+            "ok": 1000,
+            "wrong": 0,
+            "timeout": 0,
+            "conn_error": 0,
+            "http_error": 0,
+            "bad_format": 0,
+            "id_mismatch": 0
+          },
+          "loss_rate": 0.0,
+          "p50_ms": 213.4,
+          "p95_ms": 354.9,
+          "p99_ms": 398.2,
+          "max_ms": 513.1,
+          "schedule_ok": true,
+          "max_send_lag_ms": 7.836,
+          "judged": 1000,
+          "accuracy": 1.0,
+          "success_rate": 1.0,
+          "elapsed_s": 100.1172,
+          "correct_rps": 9.9883,
+          "http_503": 0,
+          "http_504": 0,
+          "status_codes": {
+            "200": 1000
+          },
+          "batches": {
+            "1": 233,
+            "2": 379,
+            "3": 3
+          },
+          "timings_ms": {
+            "batch_1": {
+              "model_returned": {
+                "n": 233,
+                "mean": 110.929,
+                "p50": 110.498,
+                "p95": 112.947
+              }
+            },
+            "request_http_200": {
+              "read": {
+                "n": 1000,
+                "mean": 0.049,
+                "p50": 0.037,
+                "p95": 0.108
+              },
+              "decode": {
+                "n": 1000,
+                "mean": 2.04,
+                "p50": 1.858,
+                "p95": 3.62
+              },
+              "queue": {
+                "n": 1000,
+                "mean": 72.725,
+                "p50": 96.472,
+                "p95": 145.617
+              },
+              "inference_wait": {
+                "n": 1000,
+                "mean": 175.265,
+                "p50": 190.894,
+                "p95": 203.635
+              },
+              "response": {
+                "n": 1000,
+                "mean": 0.213,
+                "p50": 0.184,
+                "p95": 0.443
+              }
+            },
+            "batch_2": {
+              "model_returned": {
+                "n": 379,
+                "mean": 193.004,
+                "p50": 190.821,
+                "p95": 203.138
+              }
+            },
+            "batch_3": {
+              "model_returned": {
+                "n": 3,
+                "mean": 295.209,
+                "p50": 297.372,
+                "p95": 299.628
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

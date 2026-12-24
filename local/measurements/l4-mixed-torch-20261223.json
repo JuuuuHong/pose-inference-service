@@ -1,0 +1,322 @@
+{
+  "mode": "offline",
+  "suite": "mixed",
+  "status": "failures",
+  "report_complete": true,
+  "candidates": [
+    {
+      "profile": "math-features",
+      "policy": "main",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "final-math-features-b4": {
+          "wrong": 6,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-math-features-main-normal": {
+          "wrong": 1,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-math-features-main-loss": {
+          "wrong": 0,
+          "failed": 1,
+          "timeouts": 0,
+          "http_503": 1
+        },
+        "http-math-features-main-return": {
+          "wrong": 1,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-math-features-main-high": {
+          "wrong": 1,
+          "failed": 1833,
+          "timeouts": 0,
+          "http_503": 1833
+        },
+        "http-math-features-main-peak": {
+          "wrong": 1,
+          "failed": 7251,
+          "timeouts": 0,
+          "http_503": 7251
+        },
+        "transition-math-features-main/before": {
+          "wrong": 3,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "transition-math-features-main/loss": {
+          "wrong": 2,
+          "failed": 2,
+          "timeouts": 0,
+          "http_503": 2
+        },
+        "transition-math-features-main/return": {
+          "wrong": 1,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 19.431439452000024,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 994,
+        "wrong": 6,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 248,
+        "sent": 7500,
+        "rejected": 7251,
+        "correct_per_second": 24.134089781344173
+      }
+    },
+    {
+      "profile": "math-late",
+      "policy": "main",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "final-math-late-b4": {
+          "wrong": 7,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-math-late-main-loss": {
+          "wrong": 1,
+          "failed": 9,
+          "timeouts": 0,
+          "http_503": 9
+        },
+        "http-math-late-main-return": {
+          "wrong": 1,
+          "failed": 2,
+          "timeouts": 0,
+          "http_503": 2
+        },
+        "http-math-late-main-high": {
+          "wrong": 7,
+          "failed": 1857,
+          "timeouts": 0,
+          "http_503": 1857
+        },
+        "http-math-late-main-peak": {
+          "wrong": 0,
+          "failed": 7275,
+          "timeouts": 0,
+          "http_503": 7275
+        },
+        "transition-math-late-main/before": {
+          "wrong": 1,
+          "failed": 3,
+          "timeouts": 0,
+          "http_503": 3
+        },
+        "transition-math-late-main/loss": {
+          "wrong": 2,
+          "failed": 13,
+          "timeouts": 0,
+          "http_503": 13
+        },
+        "transition-math-late-main/return": {
+          "wrong": 2,
+          "failed": 3,
+          "timeouts": 0,
+          "http_503": 3
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 20.956344834000017,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 993,
+        "wrong": 7,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 225,
+        "sent": 7500,
+        "rejected": 7275,
+        "correct_per_second": 21.76357081967508
+      }
+    },
+    {
+      "profile": "math-spatial",
+      "policy": "main",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "final-math-spatial-b4": {
+          "wrong": 1,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-math-spatial-main-loss": {
+          "wrong": 0,
+          "failed": 13,
+          "timeouts": 0,
+          "http_503": 13
+        },
+        "http-math-spatial-main-high": {
+          "wrong": 0,
+          "failed": 1861,
+          "timeouts": 0,
+          "http_503": 1861
+        },
+        "http-math-spatial-main-peak": {
+          "wrong": 0,
+          "failed": 7283,
+          "timeouts": 0,
+          "http_503": 7283
+        },
+        "transition-math-spatial-main/before": {
+          "wrong": 1,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "transition-math-spatial-main/loss": {
+          "wrong": 0,
+          "failed": 19,
+          "timeouts": 0,
+          "http_503": 19
+        },
+        "transition-math-spatial-main/return": {
+          "wrong": 0,
+          "failed": 1,
+          "timeouts": 0,
+          "http_503": 1
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 27.28825869200002,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 999,
+        "wrong": 1,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 217,
+        "sent": 7500,
+        "rejected": 7283,
+        "correct_per_second": 21.247885370302175
+      }
+    },
+    {
+      "profile": "math-tuned",
+      "policy": "main",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "final-math-tuned-b4": {
+          "wrong": 1,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-math-tuned-main-normal": {
+          "wrong": 0,
+          "failed": 37,
+          "timeouts": 0,
+          "http_503": 37
+        },
+        "http-math-tuned-main-loss": {
+          "wrong": 0,
+          "failed": 62,
+          "timeouts": 0,
+          "http_503": 62
+        },
+        "http-math-tuned-main-return": {
+          "wrong": 0,
+          "failed": 37,
+          "timeouts": 0,
+          "http_503": 37
+        },
+        "http-math-tuned-main-high": {
+          "wrong": 0,
+          "failed": 1929,
+          "timeouts": 0,
+          "http_503": 1929
+        },
+        "http-math-tuned-main-peak": {
+          "wrong": 0,
+          "failed": 7339,
+          "timeouts": 0,
+          "http_503": 7339
+        },
+        "transition-math-tuned-main/before": {
+          "wrong": 0,
+          "failed": 47,
+          "timeouts": 0,
+          "http_503": 47
+        },
+        "transition-math-tuned-main/loss": {
+          "wrong": 0,
+          "failed": 80,
+          "timeouts": 0,
+          "http_503": 80
+        },
+        "transition-math-tuned-main/return": {
+          "wrong": 0,
+          "failed": 53,
+          "timeouts": 0,
+          "http_503": 53
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 34.120085990000035,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 999,
+        "wrong": 1,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 161,
+        "sent": 7500,
+        "rejected": 7339,
+        "correct_per_second": 15.441800955185688
+      }
+    }
+  ]
+}

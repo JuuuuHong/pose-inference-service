@@ -1,0 +1,21 @@
+# 공식 모델 기반의 두 처리 방식은 서로 다른 라이브러리 환경을 유지한다.
+FROM motiphysio-peaks:local AS adaptive-pose
+WORKDIR /app
+COPY local/trt_pipeline.py local/kernel_runtime.py local/routed_runtime.py ./
+COPY local/request_rate.py local/peak_adaptive.py local/routed_service.py ./
+ENV ROUTED_BACKEND=adaptive-pose PORT=8080
+USER 10001:10001
+RUN python -B -c 'import sys, inspect, os, routed_service as s, peak_adaptive; assert "torch" not in sys.modules and "on_arrival" in inspect.signature(s.create_app).parameters; assert s.runtime.TORCH == os.environ["ROUTED_BACKEND"]'
+EXPOSE 8080
+CMD ["python", "-B", "routed_service.py"]
+
+FROM motiphysio-ort:local AS trt-blend
+WORKDIR /app
+COPY inference/simcc.py inference/detector_graph.py inference/pose_graph.py ./
+COPY local/peak_graph.py local/peak_policy.py local/request_rate.py ./
+COPY local/blend_engine.py local/routed_runtime.py local/routed_service.py ./
+ENV ROUTED_BACKEND=trt-blend ORT_BACKEND="" NVIDIA_TF32_OVERRIDE=0 PORT=8080
+USER 10001:10001
+RUN python -B -c 'import sys, inspect, os, routed_service as s; assert "torch" not in sys.modules and "on_arrival" in inspect.signature(s.create_app).parameters; assert s.runtime.TRT == os.environ["ROUTED_BACKEND"]; import peak_graph, blend_engine, direct_trt; assert "peak_features" in inspect.signature(direct_trt.prepare).parameters'
+EXPOSE 8080
+CMD ["python", "-B", "routed_service.py"]

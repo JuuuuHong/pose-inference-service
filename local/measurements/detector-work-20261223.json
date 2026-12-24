@@ -1,0 +1,641 @@
+{
+  "modes": "local_cpu_only",
+  "regression": {
+    "device": "cpu",
+    "threads": 2,
+    "runtime": "1.32.0",
+    "sha256": "e9b7ba75705db7db13c427ac7395fbe8a0769e8667aadf67ade6f615f1759ed3",
+    "detector": {
+      "total_flops": 282379520000,
+      "conv_count": 182,
+      "regression_flops": 30987264000,
+      "classification_dependencies": 173,
+      "duplicate_weights": [],
+      "duplicate_convs": [],
+      "output_filters": 61852,
+      "zero_filters": 0,
+      "duplicate_filters": 0,
+      "global_pooling": [
+        {
+          "name": "/GlobalAveragePool",
+          "input": [
+            160,
+            160,
+            160
+          ],
+          "used_by": [
+            "cls8",
+            "cls16",
+            "cls32",
+            "reg8",
+            "reg16",
+            "reg32"
+          ]
+        },
+        {
+          "name": "/GlobalAveragePool_1",
+          "input": [
+            320,
+            80,
+            80
+          ],
+          "used_by": [
+            "cls8",
+            "cls16",
+            "cls32",
+            "reg8",
+            "reg16",
+            "reg32"
+          ]
+        },
+        {
+          "name": "/GlobalAveragePool_2",
+          "input": [
+            640,
+            40,
+            40
+          ],
+          "used_by": [
+            "cls8",
+            "cls16",
+            "cls32",
+            "reg8",
+            "reg16",
+            "reg32"
+          ]
+        },
+        {
+          "name": "/GlobalAveragePool_3",
+          "input": [
+            1280,
+            20,
+            20
+          ],
+          "used_by": [
+            "cls8",
+            "cls16",
+            "cls32",
+            "reg8",
+            "reg16",
+            "reg32"
+          ]
+        }
+      ],
+      "output_dependencies": {
+        "cls8,cls16,cls32,reg8,reg16,reg32": 161843456000,
+        "cls16,cls32,reg16,reg32": 18780160000,
+        "cls32,reg32": 21678080000,
+        "cls8,reg8": 11796480000,
+        "cls16,reg16": 5898240000,
+        "cls8": 23920640000,
+        "reg8": 23609344000,
+        "cls16": 5980160000,
+        "reg16": 5902336000,
+        "cls32": 1495040000,
+        "reg32": 1475584000
+      }
+    },
+    "conv_only": {
+      "pose": 58230763520,
+      "both": 340610283520,
+      "ideal_speedup_if_no_regression": 1.1000806207756733,
+      "regression_aligned_mean": 8676433920.0,
+      "both_aligned_mean": 318299453440.0,
+      "work_ratio": 1.0700938372305613,
+      "reduction_pct": 6.550251463176962
+    },
+    "trial": {
+      "seeds": [
+        501,
+        729
+      ],
+      "sizes": [
+        8,
+        4
+      ],
+      "n": 12,
+      "active_cells": 757,
+      "same_boxes": 12,
+      "same_predictions": 12,
+      "correct": 12,
+      "max_mean_px": 0.04918,
+      "max_mean_mm": 0.367659,
+      "total_ms": {
+        "base": 43513.8066,
+        "split": 38634.5259,
+        "dense": 4053.2607,
+        "aligned": 1279.971
+      }
+    },
+    "caveat": "입력 모양 변경에 따른 부동소수점 차이는 실행 환경마다 다를 수 있다. 다른 CPU 작업과 겹친 시간이며 GPU 속도는 미측정이다."
+  },
+  "padding": {
+    "sha256": "e9b7ba75705db7db13c427ac7395fbe8a0769e8667aadf67ade6f615f1759ed3",
+    "n": 1000,
+    "detector_flops": 282379520000,
+    "weights": 102107320,
+    "pre_gate_flops": 29794304000,
+    "pre_gate_layers": 18,
+    "early_flops": 14966784000,
+    "mean_input_padding": 0.2698953125,
+    "fixed": {
+      "mean_flops": 7251826969.6,
+      "p50_flops": 6657280000.0,
+      "max_flops": 13919641600,
+      "detector_fraction": 0.025681136399693577,
+      "detector_work_ratio": 1.0263580408417798
+    },
+    "fixed_with_partial": {
+      "mean_flops": 7369441796.72,
+      "p50_flops": 6788357920.0,
+      "max_flops": 14050719520,
+      "detector_fraction": 0.026097649704624474,
+      "detector_work_ratio": 1.0267969881135508
+    },
+    "local_if_gates_free": {
+      "mean_flops": 10482565913.6,
+      "p50_flops": 8995328000.0,
+      "max_flops": 24901529600,
+      "detector_fraction": 0.037122259835274174,
+      "detector_work_ratio": 1.0385534510631884
+    },
+    "one_cut": {
+      "mean_flops": 2750014259.2,
+      "p50_flops": 1489715200.0,
+      "max_flops": 8938291200,
+      "detector_fraction": 0.009738717096763957,
+      "detector_work_ratio": 1.0098344924363922
+    },
+    "two_cuts": {
+      "mean_flops": 4831768576.0,
+      "p50_flops": 3734732800.0,
+      "max_flops": 11183308800,
+      "detector_fraction": 0.017110903000330902,
+      "detector_work_ratio": 1.017408782997556
+    },
+    "three_cuts": {
+      "mean_flops": 5781174272.0,
+      "p50_flops": 4945100800.0,
+      "max_flops": 12393676800,
+      "detector_fraction": 0.020473065015479876,
+      "detector_work_ratio": 1.0209009719735818
+    },
+    "implicit_zeros_flops": 6353110800,
+    "fixed_partial_and_zeros": {
+      "mean_flops": 13669438502.56,
+      "p50_flops": 13088216240.0,
+      "max_flops": 20330304080,
+      "detector_fraction": 0.04840803788660027,
+      "detector_work_ratio": 1.050870582995563
+    },
+    "segmentation_by_count": [
+      {
+        "ends": [
+          18
+        ],
+        "mean_flops": 2750014259.2
+      },
+      {
+        "ends": [
+          6,
+          18
+        ],
+        "mean_flops": 5011730432.0
+      },
+      {
+        "ends": [
+          6,
+          12,
+          18
+        ],
+        "mean_flops": 5781174272.0
+      },
+      {
+        "ends": [
+          6,
+          9,
+          12,
+          18
+        ],
+        "mean_flops": 5982574592.0
+      },
+      {
+        "ends": [
+          6,
+          9,
+          12,
+          15,
+          18
+        ],
+        "mean_flops": 6090033152.0
+      },
+      {
+        "ends": [
+          3,
+          6,
+          9,
+          12,
+          15,
+          18
+        ],
+        "mean_flops": 6105392332.8
+      },
+      {
+        "ends": [
+          2,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18
+        ],
+        "mean_flops": 6112440729.6
+      },
+      {
+        "ends": [
+          1,
+          2,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18
+        ],
+        "mean_flops": 6112960512.0
+      },
+      {
+        "ends": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          9,
+          12,
+          15,
+          18
+        ],
+        "mean_flops": 6112960512.0
+      }
+    ],
+    "comparison": {
+      "prefix_samples": 46,
+      "complete_model": false,
+      "max_feature_error": 0.0,
+      "max_gate_error": 0.0,
+      "max_fixed_tail_error": 0.0,
+      "max_gated_tail_change": 0.6238951683044434,
+      "max_zero_fill_error": 0.1676645278930664,
+      "total_reference_ms": 29006.375,
+      "total_three_cuts_ms": 23102.8977,
+      "memory_bytes": 555188224,
+      "threads": 1
+    },
+    "scope": "실사진은 앞 18층과 첫 채널 게이트까지만 비교했다. CPU의 실행 시간에는 다른 실험의 영향이 있다."
+  },
+  "pairs": {
+    "n": 12,
+    "seed": 501,
+    "batches": [
+      1,
+      2,
+      3,
+      4,
+      2
+    ],
+    "device": "cpu",
+    "threads": 2,
+    "runtime": "1.32.0",
+    "fixed_sha256": "34635cfab9b36981d7c313bc85a4b7ce46183be00aac7f44840342d51799e312",
+    "original_sha256": "e9b7ba75705db7db13c427ac7395fbe8a0769e8667aadf67ade6f615f1759ed3",
+    "slots": 256,
+    "candidate_counts": [
+      51,
+      165,
+      24,
+      24,
+      40,
+      110,
+      37,
+      103,
+      24,
+      25,
+      64,
+      64
+    ],
+    "pairs": true,
+    "pair_counts": [
+      51,
+      165,
+      24,
+      24,
+      40,
+      114,
+      37,
+      105,
+      24,
+      25,
+      75,
+      64
+    ],
+    "same_active_cells": 12,
+    "same_boxes": 12,
+    "dense_batches": 0,
+    "fixed_bytes": 73728,
+    "compact_bytes": 251464,
+    "passed": 12,
+    "max_mean_px": 0.04933,
+    "max_mean_mm": 0.367884
+  },
+  "head": [
+    {
+      "device": "cpu",
+      "threads": 1,
+      "seed": 501,
+      "batch": 1,
+      "repeats": 30,
+      "description": "기존 검출기와 관절 모델을 제외한 합성 출력 변환만 측정",
+      "read_bytes": {
+        "pairs": 6144,
+        "fixed": 87040,
+        "compact": 20640
+      },
+      "p50_ms": {
+        "compact": 0.7741,
+        "fixed": 1.744,
+        "pairs": 1.8502
+      }
+    },
+    {
+      "device": "cpu",
+      "threads": 1,
+      "seed": 501,
+      "batch": 4,
+      "repeats": 30,
+      "description": "기존 검출기와 관절 모델을 제외한 합성 출력 변환만 측정",
+      "read_bytes": {
+        "fixed": 348160,
+        "compact": 81528,
+        "pairs": 24576
+      },
+      "p50_ms": {
+        "compact": 1.4749,
+        "fixed": 3.1519,
+        "pairs": 3.5553
+      }
+    }
+  ],
+  "best": {
+    "runtime": "1.32.0",
+    "threads": 1,
+    "device": "cpu",
+    "seed": 501,
+    "repeat": 20,
+    "batch": 1,
+    "normal": {
+      "compact": {
+        "same_boxes": 1,
+        "dense_reads": 0,
+        "logical_bytes": 22704,
+        "p50_head_us": 807.355,
+        "p50_to_box_us": 960.75
+      },
+      "pairs": {
+        "same_boxes": 1,
+        "dense_reads": 0,
+        "logical_bytes": 6144,
+        "p50_head_us": 1639.812,
+        "p50_to_box_us": 1786.583
+      },
+      "best": {
+        "same_boxes": 1,
+        "dense_reads": 0,
+        "logical_bytes": 36,
+        "p50_head_us": 652.146,
+        "p50_to_box_us": 721.292
+      }
+    },
+    "saturated": {
+      "compact": {
+        "same_boxes": 1,
+        "dense_reads": 0,
+        "logical_bytes": 103544,
+        "p50_head_us": 779.938,
+        "p50_to_box_us": 3832.979
+      },
+      "pairs": {
+        "same_boxes": 1,
+        "dense_reads": 1,
+        "logical_bytes": 2828544,
+        "p50_head_us": 1812.979,
+        "p50_to_box_us": 4850.292
+      },
+      "best": {
+        "same_boxes": 1,
+        "dense_reads": 1,
+        "logical_bytes": 2822436,
+        "p50_head_us": 843.208,
+        "p50_to_box_us": 3906.876
+      }
+    },
+    "tie": {
+      "compact": {
+        "same_boxes": 1,
+        "dense_reads": 0,
+        "logical_bytes": 23048,
+        "p50_head_us": 752.145,
+        "p50_to_box_us": 885.812
+      },
+      "pairs": {
+        "same_boxes": 1,
+        "dense_reads": 0,
+        "logical_bytes": 6144,
+        "p50_head_us": 1615.021,
+        "p50_to_box_us": 1751.104
+      },
+      "best": {
+        "same_boxes": 1,
+        "dense_reads": 1,
+        "logical_bytes": 2822436,
+        "p50_head_us": 778.812,
+        "p50_to_box_us": 907.979
+      }
+    },
+    "invalid": {
+      "compact": {
+        "same_boxes": 1,
+        "dense_reads": 0,
+        "logical_bytes": 22704,
+        "p50_head_us": 756.312,
+        "p50_to_box_us": 890.896
+      },
+      "pairs": {
+        "same_boxes": 1,
+        "dense_reads": 0,
+        "logical_bytes": 6144,
+        "p50_head_us": 1619.292,
+        "p50_to_box_us": 1752.479
+      },
+      "best": {
+        "same_boxes": 1,
+        "dense_reads": 1,
+        "logical_bytes": 2822436,
+        "p50_head_us": 783.792,
+        "p50_to_box_us": 914.23
+      }
+    },
+    "sha256": "e9b7ba75705db7db13c427ac7395fbe8a0769e8667aadf67ade6f615f1759ed3",
+    "practice": {
+      "compact": {
+        "same_boxes": 12,
+        "dense_reads": 0,
+        "logical_bytes": 251464,
+        "p50_head_us": 801.666,
+        "p50_to_box_us": 954.271
+      },
+      "pairs": {
+        "same_boxes": 12,
+        "dense_reads": 0,
+        "logical_bytes": 73728,
+        "p50_head_us": 1791.146,
+        "p50_to_box_us": 1943.125
+      },
+      "best": {
+        "same_boxes": 12,
+        "dense_reads": 0,
+        "logical_bytes": 432,
+        "p50_head_us": 677.979,
+        "p50_to_box_us": 756.625
+      }
+    }
+  },
+  "per_image": {
+    "batch": 4,
+    "threads": 1,
+    "repeat": 20,
+    "device": "cpu",
+    "runtime": "1.32.0",
+    "normal": {
+      "best": {
+        "logical_bytes": 144,
+        "dense_reads": 0,
+        "same_boxes": 4,
+        "p50_head_us": 2663.521,
+        "p50_to_box_us": 2912.938
+      },
+      "compact": {
+        "logical_bytes": 90816,
+        "dense_reads": 0,
+        "same_boxes": 4,
+        "p50_head_us": 1484.375,
+        "p50_to_box_us": 2030.458
+      },
+      "pairs": {
+        "logical_bytes": 24576,
+        "dense_reads": 0,
+        "same_boxes": 4,
+        "p50_head_us": 2666.5,
+        "p50_to_box_us": 3199.104
+      },
+      "per_image": {
+        "logical_bytes": 144,
+        "dense_reads": 0,
+        "same_boxes": 4,
+        "p50_head_us": 2721.708,
+        "p50_to_box_us": 2930.5
+      }
+    },
+    "tie": {
+      "pairs": {
+        "logical_bytes": 24576,
+        "dense_reads": 0,
+        "same_boxes": 4,
+        "p50_head_us": 3096.708,
+        "p50_to_box_us": 3667.708
+      },
+      "per_image": {
+        "logical_bytes": 2822544,
+        "dense_reads": 1,
+        "same_boxes": 4,
+        "p50_head_us": 3170.792,
+        "p50_to_box_us": 3497.0
+      },
+      "compact": {
+        "logical_bytes": 91160,
+        "dense_reads": 0,
+        "same_boxes": 4,
+        "p50_head_us": 1498.312,
+        "p50_to_box_us": 2089.001
+      },
+      "best": {
+        "logical_bytes": 11289744,
+        "dense_reads": 1,
+        "same_boxes": 4,
+        "p50_head_us": 3575.833,
+        "p50_to_box_us": 4221.751
+      }
+    },
+    "saturated": {
+      "pairs": {
+        "logical_bytes": 11314176,
+        "dense_reads": 1,
+        "same_boxes": 4,
+        "p50_head_us": 5976.083,
+        "p50_to_box_us": 12561.416
+      },
+      "per_image": {
+        "logical_bytes": 2822544,
+        "dense_reads": 1,
+        "same_boxes": 4,
+        "p50_head_us": 3365.042,
+        "p50_to_box_us": 11126.541
+      },
+      "compact": {
+        "logical_bytes": 171656,
+        "dense_reads": 0,
+        "same_boxes": 4,
+        "p50_head_us": 2093.833,
+        "p50_to_box_us": 8042.084
+      },
+      "best": {
+        "logical_bytes": 11289744,
+        "dense_reads": 1,
+        "same_boxes": 4,
+        "p50_head_us": 6477.875,
+        "p50_to_box_us": 10841.375
+      }
+    },
+    "invalid": {
+      "compact": {
+        "logical_bytes": 90816,
+        "dense_reads": 0,
+        "same_boxes": 4,
+        "p50_head_us": 1635.625,
+        "p50_to_box_us": 2190.667
+      },
+      "best": {
+        "logical_bytes": 11289744,
+        "dense_reads": 1,
+        "same_boxes": 4,
+        "p50_head_us": 4604.188,
+        "p50_to_box_us": 5324.938
+      },
+      "pairs": {
+        "logical_bytes": 24576,
+        "dense_reads": 0,
+        "same_boxes": 4,
+        "p50_head_us": 2964.521,
+        "p50_to_box_us": 3600.563
+      },
+      "per_image": {
+        "logical_bytes": 2822544,
+        "dense_reads": 1,
+        "same_boxes": 4,
+        "p50_head_us": 3717.791,
+        "p50_to_box_us": 4194.52
+      }
+    }
+  }
+}

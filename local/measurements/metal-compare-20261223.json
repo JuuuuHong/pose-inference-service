@@ -1,0 +1,398 @@
+{
+  "conditions": "맥 내장 GPU, 연습 원본, 독립 실행. HTTP 외 실험은 클라이언트 제외. 다른 가벼운 로컬 작업이 진행 중일 수 있음.",
+  "trials": {
+    "metal-ranked-graph": {
+      "runtime": {
+        "model": "mps",
+        "heads": "cpu",
+        "torch": "2.10.0",
+        "ort": "1.32.0"
+      },
+      "seed": 541,
+      "half": false,
+      "ranked": true,
+      "compact": {
+        "detections": 1000,
+        "fallback": 1,
+        "ties_above_threshold": 0,
+        "close_above_threshold": 1,
+        "crowded": 0,
+        "det_bytes": 2854400,
+        "pose_bytes": 2128000
+      },
+      "same_input": {
+        "dynamic": {
+          "bytes": 19398848,
+          "exact_boxes": 1000,
+          "max_abs_difference": 0.0
+        },
+        "pairs": {
+          "bytes": 152908800,
+          "per_image_bytes": 42835200,
+          "exact_boxes": 1000,
+          "max_abs_difference": 0.0,
+          "fallback_batches": 13,
+          "fallback_images": 13
+        },
+        "best": {
+          "bytes": 67773600,
+          "per_image_bytes": 16970400,
+          "exact_boxes": 1000,
+          "max_abs_difference": 0.0,
+          "fallback_batches": 6,
+          "fallback_images": 6
+        },
+        "ranked": {
+          "bytes": 36000,
+          "per_image_bytes": 36000,
+          "exact_boxes": 1000,
+          "max_abs_difference": 0.0
+        },
+        "direct": {
+          "exact_boxes": 1000,
+          "max_abs_difference": 0.0
+        }
+      },
+      "bin_changes": 0,
+      "batch": 4,
+      "n": 1000,
+      "wrong": 0,
+      "accuracy": 1.0,
+      "seconds": 129.216,
+      "images_per_second": 7.739,
+      "full_batch_model": {
+        "samples": 250,
+        "images_per_second": 8.06,
+        "p50_ms": 498.849,
+        "p95_ms": 560.46,
+        "p99_ms": 584.29
+      },
+      "partial_images": 0,
+      "images_over_model_deadline": 0,
+      "peak_allocated_mib": null,
+      "ms_per_image": {},
+      "max_mean_px": 2.18647,
+      "max_mean_mm": 11.05894
+    },
+    "metal-ranked-mixed": {
+      "runtime": {
+        "model": "mps",
+        "heads": "cpu",
+        "torch": "2.10.0",
+        "ort": "1.32.0"
+      },
+      "seed": 541,
+      "half": true,
+      "ranked": true,
+      "compact": {
+        "detections": 1000,
+        "fallback": 1,
+        "ties_above_threshold": 0,
+        "close_above_threshold": 1,
+        "crowded": 0,
+        "det_bytes": 2854400,
+        "pose_bytes": 1064000
+      },
+      "same_input": {
+        "dynamic": {
+          "bytes": 19483816,
+          "exact_boxes": 1000,
+          "max_abs_difference": 0.0
+        },
+        "pairs": {
+          "bytes": 152908800,
+          "per_image_bytes": 42835200,
+          "exact_boxes": 1000,
+          "max_abs_difference": 0.0,
+          "fallback_batches": 13,
+          "fallback_images": 13
+        },
+        "best": {
+          "bytes": 67773600,
+          "per_image_bytes": 16970400,
+          "exact_boxes": 1000,
+          "max_abs_difference": 0.0,
+          "fallback_batches": 6,
+          "fallback_images": 6
+        },
+        "ranked": {
+          "bytes": 36000,
+          "per_image_bytes": 36000,
+          "exact_boxes": 1000,
+          "max_abs_difference": 0.0
+        },
+        "direct": {
+          "exact_boxes": 1000,
+          "max_abs_difference": 0.0
+        }
+      },
+      "bin_changes": 0,
+      "batch": 4,
+      "n": 1000,
+      "wrong": 12,
+      "accuracy": 0.988,
+      "seconds": 121.836,
+      "images_per_second": 8.208,
+      "full_batch_model": {
+        "samples": 250,
+        "images_per_second": 8.572,
+        "p50_ms": 471.44,
+        "p95_ms": 543.238,
+        "p99_ms": 565.625
+      },
+      "partial_images": 0,
+      "images_over_model_deadline": 0,
+      "peak_allocated_mib": null,
+      "ms_per_image": {},
+      "max_mean_px": 14.16146,
+      "max_mean_mm": 77.84168
+    },
+    "confidence-weak": {
+      "kind": "measured",
+      "validation": {
+        "batch": 4,
+        "n": 1000,
+        "wrong": 0,
+        "accuracy": 1.0,
+        "seconds": 116.183,
+        "images_per_second": 8.607,
+        "full_batch_model": {
+          "samples": 250,
+          "images_per_second": 9.077,
+          "p50_ms": 391.746,
+          "p95_ms": 588.211,
+          "p99_ms": 610.919
+        },
+        "partial_images": 0,
+        "images_over_model_deadline": 0,
+        "peak_allocated_mib": null,
+        "ms_per_image": {},
+        "max_mean_px": 2.89175,
+        "max_mean_mm": 23.90399
+      },
+      "rule": "weak",
+      "calls": {
+        "first": 1000,
+        "repeated": 141
+      },
+      "n": 1000,
+      "batch": 4,
+      "seed": 541,
+      "variants": false,
+      "pose_only": false,
+      "target": "practice_answers",
+      "device": "mps",
+      "torch": "2.10.0",
+      "fast": {
+        "detections": 1000,
+        "fallback": 7,
+        "ties_above_threshold": 0,
+        "close_above_threshold": 1,
+        "crowded": 6,
+        "det_bytes": 19788800,
+        "pose_bytes": 1064000
+      },
+      "precise": {
+        "detections": 141,
+        "fallback": 0,
+        "ties_above_threshold": 0,
+        "close_above_threshold": 0,
+        "crowded": 0,
+        "det_bytes": 4512,
+        "pose_bytes": 300048
+      },
+      "elapsed_s": 116.22361333307344
+    },
+    "confidence-pose-weak": {
+      "kind": "measured",
+      "validation": {
+        "batch": 4,
+        "n": 1000,
+        "wrong": 0,
+        "accuracy": 1.0,
+        "seconds": 107.678,
+        "images_per_second": 9.287,
+        "full_batch_model": {
+          "samples": 250,
+          "images_per_second": 9.822,
+          "p50_ms": 395.743,
+          "p95_ms": 464.475,
+          "p99_ms": 490.54
+        },
+        "partial_images": 0,
+        "images_over_model_deadline": 0,
+        "peak_allocated_mib": null,
+        "ms_per_image": {},
+        "max_mean_px": 3.34917,
+        "max_mean_mm": 15.88456
+      },
+      "rule": "weak",
+      "calls": {
+        "first": 1000,
+        "repeated": 143,
+        "reused_current_boxes": 143
+      },
+      "n": 1000,
+      "batch": 4,
+      "seed": 541,
+      "variants": false,
+      "pose_only": true,
+      "target": "practice_answers",
+      "device": "mps",
+      "torch": "2.10.0",
+      "fast": {
+        "detections": 1000,
+        "fallback": 7,
+        "ties_above_threshold": 0,
+        "close_above_threshold": 1,
+        "crowded": 6,
+        "det_bytes": 19788800,
+        "pose_bytes": 1064000
+      },
+      "precise": {
+        "detections": 0,
+        "fallback": 0,
+        "ties_above_threshold": 0,
+        "close_above_threshold": 0,
+        "crowded": 0,
+        "det_bytes": 0,
+        "pose_bytes": 304304
+      },
+      "elapsed_s": 107.72046487499028
+    },
+    "metal-warp-10": {
+      "device": "mps",
+      "torch": "2.10.0",
+      "opencv": "4.13.0",
+      "seed": 541,
+      "kernel": "shader",
+      "audit": false,
+      "fused": [
+        true,
+        true
+      ],
+      "output_dtypes": {
+        "det": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ],
+        "pose": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ]
+      },
+      "autocast": [],
+      "preconverted": false,
+      "fp16_convs": {},
+      "startup_s": 52.214,
+      "batch": 4,
+      "stages": [
+        {
+          "planned": 1000,
+          "sent": 1000,
+          "planned_rps": 10.0,
+          "counts": {
+            "ok": 1000,
+            "wrong": 0,
+            "timeout": 0,
+            "conn_error": 0,
+            "http_error": 0,
+            "bad_format": 0,
+            "id_mismatch": 0
+          },
+          "loss_rate": 0.0,
+          "p50_ms": 225.9,
+          "p95_ms": 325.1,
+          "p99_ms": 357.1,
+          "max_ms": 360.4,
+          "schedule_ok": true,
+          "max_send_lag_ms": 19.788,
+          "judged": 1000,
+          "accuracy": 1.0,
+          "success_rate": 1.0,
+          "elapsed_s": 100.1366,
+          "correct_rps": 9.9864,
+          "http_503": 0,
+          "http_504": 0,
+          "status_codes": {
+            "200": 1000
+          },
+          "batches": {
+            "1": 170,
+            "2": 415
+          },
+          "timings_ms": {
+            "batch_1": {
+              "model_returned": {
+                "n": 170,
+                "mean": 111.979,
+                "p50": 110.089,
+                "p95": 119.329
+              }
+            },
+            "request_http_200": {
+              "read": {
+                "n": 1000,
+                "mean": 0.116,
+                "p50": 0.043,
+                "p95": 0.096
+              },
+              "decode": {
+                "n": 1000,
+                "mean": 5.402,
+                "p50": 6.947,
+                "p95": 9.018
+              },
+              "queue": {
+                "n": 1000,
+                "mean": 65.981,
+                "p50": 92.876,
+                "p95": 116.663
+              },
+              "inference_wait": {
+                "n": 1000,
+                "mean": 180.675,
+                "p50": 191.83,
+                "p95": 200.488
+              },
+              "response": {
+                "n": 1000,
+                "mean": 0.328,
+                "p50": 0.182,
+                "p95": 0.373
+              }
+            },
+            "batch_2": {
+              "model_returned": {
+                "n": 415,
+                "mean": 190.991,
+                "p50": 189.717,
+                "p95": 198.347
+              }
+            }
+          }
+        }
+      ],
+      "compact": {
+        "detections": 1000,
+        "fallback": 7,
+        "ties_above_threshold": 0,
+        "close_above_threshold": 1,
+        "crowded": 6,
+        "det_bytes": 19788800,
+        "pose_bytes": 2128000
+      },
+      "warp": {
+        "images": 1000,
+        "reused": 860,
+        "upload_bytes": 48779456,
+        "reference_upload_bytes": 331776000
+      }
+    }
+  }
+}

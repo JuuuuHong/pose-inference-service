@@ -1,0 +1,308 @@
+{
+  "date": "2026-12-22",
+  "mode": "local",
+  "official_submission": false,
+  "gpu_run": false,
+  "command": "make l4-preflight",
+  "tests": {
+    "passed": 216,
+    "core": 128,
+    "dedicated_env": 55,
+    "native_additional": 15,
+    "docker": 18
+  },
+  "image": {
+    "id": "sha256:a45555b870cd666d57273f9420eab3d646db0bba18453fdbcaff9b76120af493",
+    "bytes": 13889741978,
+    "platform": "linux/amd64",
+    "user": "10001:10001",
+    "modules": 10,
+    "weights_verified": 2
+  },
+  "service": {
+    "image": "motiphysio-service:local",
+    "seed": 233,
+    "ok": true,
+    "health_status": 200,
+    "health_seconds": 15.671,
+    "status": 200,
+    "latency_ms": 8002.126169999883,
+    "request_id_ok": true,
+    "within_deadline": true,
+    "answer": "ok",
+    "detail": "0.01px 0.0mm",
+    "cleaned": true,
+    "elapsed_s": 25.16
+  },
+  "onnx_cpu": {
+    "2_threads": {
+      "score": {
+        "kind": "screen",
+        "name": "cpu",
+        "batch": 3,
+        "n": 4,
+        "partial_images": 1,
+        "timeouts": 3,
+        "seconds": 13.734262001002207,
+        "images_per_second": 0.29124244169130564,
+        "decode_ms_per_image": 6.463593774242327,
+        "model_ms_per_image": 3427.1019064763095,
+        "correct": 4,
+        "wrong": 0,
+        "bad_format": 0,
+        "judged": 4,
+        "accuracy": 1.0,
+        "p50_ms": 10207.324333954602,
+        "p95_ms": 10207.324333954602,
+        "p99_ms": 10207.324333954602
+      },
+      "placement": {
+        "det": {
+          "nodes": {
+            "CPUExecutionProvider": 856
+          },
+          "convolutions": {
+            "CPUExecutionProvider": 364
+          },
+          "trt_kernels": 0,
+          "warmup_batches": [
+            1,
+            3
+          ]
+        },
+        "pose": {
+          "nodes": {
+            "CPUExecutionProvider": 756
+          },
+          "convolutions": {
+            "CPUExecutionProvider": 280
+          },
+          "trt_kernels": 0,
+          "warmup_batches": [
+            1,
+            3
+          ]
+        }
+      }
+    },
+    "4_threads": {
+      "score": {
+        "kind": "screen",
+        "name": "cpu",
+        "batch": 3,
+        "n": 4,
+        "partial_images": 1,
+        "timeouts": 0,
+        "seconds": 9.72255391604267,
+        "images_per_second": 0.4114145351665072,
+        "decode_ms_per_image": 2.204937511123717,
+        "model_ms_per_image": 2428.433541499544,
+        "correct": 4,
+        "wrong": 0,
+        "bad_format": 0,
+        "judged": 4,
+        "accuracy": 1.0,
+        "p50_ms": 7759.722165996209,
+        "p95_ms": 7759.722165996209,
+        "p99_ms": 7759.722165996209
+      },
+      "placement": {
+        "det": {
+          "nodes": {
+            "CPUExecutionProvider": 856
+          },
+          "convolutions": {
+            "CPUExecutionProvider": 364
+          },
+          "trt_kernels": 0,
+          "warmup_batches": [
+            1,
+            3
+          ]
+        },
+        "pose": {
+          "nodes": {
+            "CPUExecutionProvider": 756
+          },
+          "convolutions": {
+            "CPUExecutionProvider": 280
+          },
+          "trt_kernels": 0,
+          "warmup_batches": [
+            1,
+            3
+          ]
+        }
+      }
+    }
+  },
+  "http_simulation": {
+    "simulated": true,
+    "accuracy": null,
+    "runs": [
+      {
+        "sent": 660,
+        "planned": 660,
+        "batches": {
+          "1": 2,
+          "2": 94,
+          "3": 154,
+          "4": 2
+        },
+        "schedule_ok": true,
+        "expired": false,
+        "status_codes": {
+          "200": 660
+        },
+        "max_send_lag_ms": 3.986,
+        "elapsed_s": 30.142022,
+        "segments": [
+          {
+            "rps": 21,
+            "seconds": 10,
+            "status": {
+              "200": 210
+            }
+          },
+          {
+            "rps": 24,
+            "seconds": 10,
+            "status": {
+              "200": 240
+            }
+          },
+          {
+            "rps": 21,
+            "seconds": 10,
+            "status": {
+              "200": 210
+            }
+          }
+        ]
+      },
+      {
+        "sent": 1500,
+        "planned": 1500,
+        "batches": {
+          "1": 1,
+          "4": 15
+        },
+        "schedule_ok": true,
+        "expired": false,
+        "status_codes": {
+          "200": 61,
+          "503": 1439
+        },
+        "max_send_lag_ms": 25.31,
+        "elapsed_s": 2.258581,
+        "segments": [
+          {
+            "rps": 750,
+            "seconds": 2,
+            "status": {
+              "200": 61,
+              "503": 1439
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "plan": {
+    "files": 1028,
+    "bundle": "16142757205251deac9733b047b2ac523cb01485990d5c81337c4e98722ca1af",
+    "screening": [
+      "direct",
+      "det",
+      "half",
+      "half-det",
+      "pixels",
+      "pixels-pose",
+      "pixels-det",
+      "pixels-det-pose",
+      "pixels-half",
+      "pixels-half-pose",
+      "pixels-half-det",
+      "pixels-half-det-pose",
+      "fp32"
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      8
+    ],
+    "screen_images": 24,
+    "control": [
+      "direct",
+      4
+    ],
+    "finalist_batches": [
+      4,
+      3,
+      8
+    ],
+    "photos_per_validation": 1000,
+    "http_conditions_per_batch": 4,
+    "stages": [
+      [
+        "low",
+        1
+      ],
+      [
+        "normal",
+        21
+      ],
+      [
+        "loss",
+        24
+      ],
+      [
+        "return",
+        21
+      ],
+      [
+        "high",
+        209
+      ],
+      [
+        "peak",
+        750
+      ]
+    ],
+    "transition": [
+      [
+        21,
+        10
+      ],
+      [
+        24,
+        10
+      ],
+      [
+        21,
+        10
+      ]
+    ],
+    "seconds_per_stage": 2,
+    "diagnostics": [
+      "cuda",
+      "trt-fp16",
+      "compile-pixels-half",
+      "compile-direct",
+      "compile-pixels",
+      "compile-half"
+    ]
+  },
+  "rehearsal": {
+    "mode": "rehearsal",
+    "files": 1028,
+    "checked": 190,
+    "resumed": [
+      "screen-direct-b3.json.gz"
+    ],
+    "policies": 144,
+    "winner": null
+  }
+}

@@ -1,0 +1,17 @@
+# 격리된 일회용 호스트에서 소스와 ID를 검사한 기본 이미지만 상속한다.
+FROM motiphysio-trt-dual:local AS compiler
+WORKDIR /app
+COPY baked_service.py baked_plans.py baked_launch.py ./
+USER 10001:10001
+CMD ["python", "-s", "-B", "baked_service.py", "--compile"]
+
+FROM compiler AS baked
+# 직접 생성한 계획 네 개와 메타데이터를 한 번만 복사한다. 전송되는 사진은 없다.
+COPY --chown=0:0 baked/ /app/baked/
+USER 0:0
+ARG COMPILER_SHA256
+RUN python -s -B -c 'import os, pathlib, re, sys; pin=os.environ["COMPILER_SHA256"]; re.fullmatch("[0-9a-f]{64}",pin) or sys.exit(1); f=pathlib.Path("/app/baked.sha256"); f.open("x").write(pin); f.chmod(0o444)'
+USER 10001:10001
+RUN python -s -B baked_service.py --inspect
+# 고정 엔진을 열지 못하면 같은 이미지의 새 빌드 서비스로 넘어간다.
+CMD ["python", "-s", "-B", "baked_launch.py"]

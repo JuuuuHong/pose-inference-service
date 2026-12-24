@@ -1,0 +1,601 @@
+{
+  "scope": "맥 GPU 및 로컬 ONNX CPU의 연습 1,000장 배치 1. 병행 작업과 준비 상태의 차이가 있어 속도 순위로 쓰지 않는다.",
+  "mps": [
+    {
+      "run": "full",
+      "device": "mps",
+      "torch": "2.10.0",
+      "seed": 541,
+      "startup_s": 34.809,
+      "autocast": [],
+      "output_dtypes": {
+        "det": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ],
+        "pose": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ]
+      },
+      "batch": 1,
+      "n": 1000,
+      "wrong": 0,
+      "accuracy": 1.0,
+      "seconds": 164.868,
+      "images_per_second": 6.065,
+      "full_batch_model": {
+        "samples": 1000,
+        "images_per_second": 6.211,
+        "p50_ms": 145.74,
+        "p95_ms": 240.249,
+        "p99_ms": 266.233
+      },
+      "partial_images": 0,
+      "images_over_model_deadline": 0,
+      "peak_allocated_mib": null,
+      "ms_per_image": {
+        "read_decode": 3.164,
+        "det_prepare": 0.249,
+        "det_forward": 107.361,
+        "pick_boxes": 4.854,
+        "pose_prepare": 1.029,
+        "pose_forward": 46.781,
+        "coordinates": 0.688,
+        "verify": 0.726
+      },
+      "max_mean_px": 2.18647,
+      "max_mean_mm": 11.05894
+    },
+    {
+      "run": "half",
+      "device": "mps",
+      "torch": "2.10.0",
+      "seed": 541,
+      "startup_s": 46.148,
+      "autocast": [
+        "det",
+        "pose"
+      ],
+      "output_dtypes": {
+        "det": [
+          "torch.float16",
+          "torch.float16",
+          "torch.float16",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ],
+        "pose": [
+          "torch.float16",
+          "torch.float16",
+          "torch.float16"
+        ]
+      },
+      "batch": 1,
+      "n": 1000,
+      "wrong": 33,
+      "accuracy": 0.967,
+      "seconds": 586.179,
+      "images_per_second": 1.706,
+      "full_batch_model": {
+        "samples": 1000,
+        "images_per_second": 1.719,
+        "p50_ms": 480.815,
+        "p95_ms": 1163.064,
+        "p99_ms": 1524.645
+      },
+      "partial_images": 0,
+      "images_over_model_deadline": 0,
+      "peak_allocated_mib": null,
+      "ms_per_image": {
+        "read_decode": 3.845,
+        "det_prepare": 0.259,
+        "det_forward": 299.699,
+        "pick_boxes": 4.003,
+        "pose_prepare": 0.863,
+        "pose_forward": 276.414,
+        "coordinates": 0.431,
+        "verify": 0.651
+      },
+      "max_mean_px": 14.65624,
+      "max_mean_mm": 82.19374
+    },
+    {
+      "run": "det-opt",
+      "device": "mps",
+      "torch": "2.10.0",
+      "seed": 541,
+      "startup_s": 47.269,
+      "autocast": [
+        "det"
+      ],
+      "preconverted": true,
+      "output_dtypes": {
+        "det": [
+          "torch.float16",
+          "torch.float16",
+          "torch.float16",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ],
+        "pose": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ]
+      },
+      "batch": 1,
+      "n": 1000,
+      "wrong": 32,
+      "accuracy": 0.968,
+      "seconds": 118.957,
+      "images_per_second": 8.406,
+      "full_batch_model": {
+        "samples": 1000,
+        "images_per_second": 8.641,
+        "p50_ms": 114.409,
+        "p95_ms": 124.273,
+        "p99_ms": 134.438
+      },
+      "partial_images": 0,
+      "images_over_model_deadline": 0,
+      "peak_allocated_mib": null,
+      "ms_per_image": {
+        "read_decode": 2.734,
+        "det_prepare": 0.181,
+        "det_forward": 76.899,
+        "pick_boxes": 3.376,
+        "pose_prepare": 0.69,
+        "pose_forward": 34.117,
+        "coordinates": 0.447,
+        "verify": 0.509
+      },
+      "max_mean_px": 13.32349,
+      "max_mean_mm": 67.04996
+    },
+    {
+      "run": "pose-opt",
+      "device": "mps",
+      "torch": "2.10.0",
+      "seed": 541,
+      "startup_s": 149.701,
+      "autocast": [
+        "pose"
+      ],
+      "preconverted": true,
+      "output_dtypes": {
+        "det": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ],
+        "pose": [
+          "torch.float16",
+          "torch.float16",
+          "torch.float16"
+        ]
+      },
+      "batch": 1,
+      "n": 1000,
+      "wrong": 2,
+      "accuracy": 0.998,
+      "seconds": 195.796,
+      "images_per_second": 5.107,
+      "full_batch_model": {
+        "samples": 1000,
+        "images_per_second": 5.252,
+        "p50_ms": 175.816,
+        "p95_ms": 308.773,
+        "p99_ms": 397.701
+      },
+      "partial_images": 0,
+      "images_over_model_deadline": 0,
+      "peak_allocated_mib": null,
+      "ms_per_image": {
+        "read_decode": 4.792,
+        "det_prepare": 0.373,
+        "det_forward": 120.346,
+        "pick_boxes": 4.251,
+        "pose_prepare": 0.788,
+        "pose_forward": 64.15,
+        "coordinates": 0.453,
+        "verify": 0.638
+      },
+      "max_mean_px": 12.00972,
+      "max_mean_mm": 56.84124
+    },
+    {
+      "run": "pose-features",
+      "device": "mps",
+      "torch": "2.10.0",
+      "seed": 541,
+      "startup_s": 48.995,
+      "autocast": [],
+      "preconverted": false,
+      "fp16_convs": {
+        "pose": "features"
+      },
+      "output_dtypes": {
+        "det": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ],
+        "pose": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ]
+      },
+      "batch": 1,
+      "n": 1000,
+      "wrong": 2,
+      "accuracy": 0.998,
+      "seconds": 141.089,
+      "images_per_second": 7.088,
+      "full_batch_model": {
+        "samples": 1000,
+        "images_per_second": 7.28,
+        "p50_ms": 129.546,
+        "p95_ms": 188.137,
+        "p99_ms": 243.827
+      },
+      "partial_images": 0,
+      "images_over_model_deadline": 0,
+      "peak_allocated_mib": null,
+      "ms_per_image": {
+        "read_decode": 3.364,
+        "det_prepare": 0.193,
+        "det_forward": 91.103,
+        "pick_boxes": 3.337,
+        "pose_prepare": 0.658,
+        "pose_forward": 41.728,
+        "coordinates": 0.335,
+        "verify": 0.367
+      },
+      "max_mean_px": 11.75608,
+      "max_mean_mm": 55.47883
+    },
+    {
+      "run": "cuda-like",
+      "device": "mps",
+      "torch": "2.10.0",
+      "seed": 541,
+      "startup_s": 61.877,
+      "autocast": [
+        "pose"
+      ],
+      "preconverted": true,
+      "fp16_convs": {
+        "det": "features"
+      },
+      "output_dtypes": {
+        "det": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ],
+        "pose": [
+          "torch.float16",
+          "torch.float16",
+          "torch.float16"
+        ]
+      },
+      "batch": 1,
+      "n": 1000,
+      "wrong": 11,
+      "accuracy": 0.989,
+      "seconds": 232.504,
+      "images_per_second": 4.301,
+      "full_batch_model": {
+        "samples": 1000,
+        "images_per_second": 4.37,
+        "p50_ms": 218.212,
+        "p95_ms": 372.429,
+        "p99_ms": 447.935
+      },
+      "partial_images": 0,
+      "images_over_model_deadline": 0,
+      "peak_allocated_mib": null,
+      "ms_per_image": {
+        "read_decode": 3.205,
+        "det_prepare": 0.254,
+        "det_forward": 156.567,
+        "pick_boxes": 3.504,
+        "pose_prepare": 0.746,
+        "pose_forward": 67.346,
+        "coordinates": 0.402,
+        "verify": 0.474
+      },
+      "max_mean_px": 14.15376,
+      "max_mean_mm": 77.79036
+    },
+    {
+      "run": "det-head",
+      "device": "mps",
+      "torch": "2.10.0",
+      "seed": 541,
+      "startup_s": 57.002,
+      "autocast": [],
+      "preconverted": false,
+      "fp16_convs": {
+        "det": "head"
+      },
+      "output_dtypes": {
+        "det": [
+          "torch.float16",
+          "torch.float16",
+          "torch.float16",
+          "torch.float16",
+          "torch.float16",
+          "torch.float16"
+        ],
+        "pose": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ]
+      },
+      "batch": 1,
+      "n": 1000,
+      "wrong": 28,
+      "accuracy": 0.972,
+      "seconds": 177.608,
+      "images_per_second": 5.63,
+      "full_batch_model": {
+        "samples": 1000,
+        "images_per_second": 5.797,
+        "p50_ms": 153.325,
+        "p95_ms": 259.225,
+        "p99_ms": 288.67
+      },
+      "partial_images": 0,
+      "images_over_model_deadline": 0,
+      "peak_allocated_mib": null,
+      "ms_per_image": {
+        "read_decode": 4.528,
+        "det_prepare": 0.279,
+        "det_forward": 112.047,
+        "pick_boxes": 5.953,
+        "pose_prepare": 0.956,
+        "pose_forward": 52.812,
+        "coordinates": 0.458,
+        "verify": 0.57
+      },
+      "max_mean_px": 8.84917,
+      "max_mean_mm": 52.14401
+    },
+    {
+      "run": "pose-head",
+      "device": "mps",
+      "torch": "2.10.0",
+      "seed": 541,
+      "startup_s": 39.59,
+      "autocast": [],
+      "preconverted": false,
+      "fp16_convs": {
+        "pose": "head"
+      },
+      "output_dtypes": {
+        "det": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ],
+        "pose": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ]
+      },
+      "batch": 1,
+      "n": 1000,
+      "wrong": 0,
+      "accuracy": 1.0,
+      "seconds": 139.906,
+      "images_per_second": 7.148,
+      "full_batch_model": {
+        "samples": 1000,
+        "images_per_second": 7.371,
+        "p50_ms": 133.112,
+        "p95_ms": 169.462,
+        "p99_ms": 203.51
+      },
+      "partial_images": 0,
+      "images_over_model_deadline": 0,
+      "peak_allocated_mib": null,
+      "ms_per_image": {
+        "read_decode": 3.763,
+        "det_prepare": 0.278,
+        "det_forward": 86.01,
+        "pick_boxes": 5.097,
+        "pose_prepare": 0.813,
+        "pose_forward": 43.109,
+        "coordinates": 0.359,
+        "verify": 0.471
+      },
+      "max_mean_px": 2.81857,
+      "max_mean_mm": 12.82604
+    }
+  ],
+  "onnx_cpu": {
+    "batch": 1,
+    "n": 1000,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "seconds": 2560.159,
+    "images_per_second": 0.391,
+    "full_batch_model": {
+      "samples": 1000,
+      "images_per_second": 0.391,
+      "p50_ms": 2497.315,
+      "p95_ms": 3311.689,
+      "p99_ms": 3723.447
+    },
+    "partial_images": 0,
+    "images_over_model_deadline": 0,
+    "peak_allocated_mib": null,
+    "ms_per_image": {},
+    "max_mean_px": 2.18647,
+    "max_mean_mm": 11.05894,
+    "first_errors": [],
+    "device": "cpu",
+    "seed": 541,
+    "threads": 5,
+    "folded": 308,
+    "profile": "onnx-compact-cpu",
+    "runtime": {
+      "onnxruntime": "1.32.0",
+      "architecture": "arm64",
+      "placement": {
+        "det": {
+          "nodes": {
+            "CPUExecutionProvider": 428
+          },
+          "convolutions": {
+            "CPUExecutionProvider": 182
+          },
+          "trt_kernels": 0,
+          "warmup_batches": [
+            1
+          ],
+          "io_binding": false
+        },
+        "pose": {
+          "nodes": {
+            "CPUExecutionProvider": 378
+          },
+          "convolutions": {
+            "CPUExecutionProvider": 140
+          },
+          "trt_kernels": 0,
+          "warmup_batches": [
+            1
+          ],
+          "io_binding": false
+        }
+      }
+    },
+    "startup_seconds": 4.008,
+    "output_bytes": {
+      "det": 19398848,
+      "pose": 1596000
+    },
+    "precision": "fp32"
+  },
+  "mixed_retry": {
+    "device": "mps",
+    "seed": 541,
+    "n": 1000,
+    "batch": 1,
+    "rule": "mid",
+    "pose_only": false,
+    "wrong_first": 11,
+    "wrong_final": 0,
+    "timeouts": 0,
+    "retry_count": 340,
+    "max_mean_px": 3.4964869759986876,
+    "max_mean_mm": 17.546669197082792,
+    "retry_seconds": 65.53620695893187,
+    "seconds": 266.22141429199837,
+    "max_batch_seconds": 0.5536602080101147,
+    "tests": {
+      "near": {
+        "flagged": 52,
+        "detected": 3,
+        "missed": 8
+      },
+      "mid": {
+        "flagged": 340,
+        "detected": 11,
+        "missed": 0
+      },
+      "wide": {
+        "flagged": 910,
+        "detected": 11,
+        "missed": 0
+      }
+    }
+  },
+  "compact_diagnostic": {
+    "runtime": {
+      "model": "mps",
+      "heads": "cpu",
+      "torch": "2.10.0",
+      "ort": "1.32.0"
+    },
+    "seed": 541,
+    "half": false,
+    "compact": {
+      "detections": 1000,
+      "fallback": 7,
+      "det_bytes": 19788800,
+      "pose_bytes": 2128000
+    },
+    "same_input": {
+      "dynamic": {
+        "bytes": 19398848,
+        "exact_boxes": 1000,
+        "max_abs_difference": 0.0
+      },
+      "pairs": {
+        "bytes": 152908800,
+        "exact_boxes": 1000,
+        "max_abs_difference": 0.0,
+        "fallback_batches": 13,
+        "fallback_images": 13
+      },
+      "best": {
+        "bytes": 67773600,
+        "exact_boxes": 1000,
+        "max_abs_difference": 0.0,
+        "fallback_batches": 6,
+        "fallback_images": 6
+      },
+      "direct": {
+        "exact_boxes": 1000,
+        "max_abs_difference": 0.0
+      }
+    },
+    "bin_changes": 0,
+    "batch": 4,
+    "n": 1000,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "seconds": 128.731,
+    "images_per_second": 7.768,
+    "full_batch_model": {
+      "samples": 250,
+      "images_per_second": 8.011,
+      "p50_ms": 433.587,
+      "p95_ms": 477.807,
+      "p99_ms": 509.137
+    },
+    "partial_images": 0,
+    "images_over_model_deadline": 4,
+    "peak_allocated_mib": null,
+    "ms_per_image": {},
+    "max_mean_px": 2.18647,
+    "max_mean_mm": 11.05894,
+    "first_errors": []
+  }
+}

@@ -1,0 +1,673 @@
+{
+  "mode": "offline_graph_accounting",
+  "target_fps": 750.0,
+  "sources": [
+    "https://www.nvidia.com/en-us/data-center/l4/",
+    "https://docs.nvidia.com/deeplearning/performance/dl-performance-convolutional/index.html",
+    "https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/"
+  ],
+  "models": {
+    "det": {
+      "input": [
+        1,
+        640,
+        640,
+        3
+      ],
+      "skipped_tensor_bytes": 408454880,
+      "mac": 141189760000,
+      "direct_ops": 282379520000,
+      "valid_mac": 138013204600,
+      "skip_pad_ops": 276026409200,
+      "counted": {
+        "Conv": {
+          "count": 182,
+          "mac": 141189760000
+        },
+        "Gemm": {
+          "count": 0,
+          "mac": 0
+        },
+        "MatMul": {
+          "count": 0,
+          "mac": 0
+        }
+      },
+      "excluded": {
+        "Transpose": 4,
+        "Cast": 2,
+        "Constant": 371,
+        "Sub": 1,
+        "Div": 1,
+        "Sigmoid": 172,
+        "Mul": 179,
+        "Add": 20,
+        "Concat": 16,
+        "GlobalAveragePool": 4,
+        "HardSigmoid": 4,
+        "MaxPool": 3,
+        "Resize": 2,
+        "Exp": 3,
+        "Reshape": 6,
+        "ReduceMax": 1,
+        "GreaterOrEqual": 1,
+        "NonZero": 1,
+        "GatherND": 2
+      },
+      "mac_by_kernel": {
+        "3x3": 104693760000,
+        "1x1": 20871808000,
+        "3x3_strided": 14856192000,
+        "5x5": 768000000
+      },
+      "largest_layers": [
+        {
+          "name": "/Conv_168",
+          "op": "Conv",
+          "left": [
+            1,
+            320,
+            80,
+            80
+          ],
+          "right": [
+            320,
+            320,
+            3,
+            3
+          ],
+          "output": [
+            1,
+            320,
+            80,
+            80
+          ],
+          "kernel": "3x3",
+          "mac": 5898240000,
+          "valid_mac": 5800345600
+        },
+        {
+          "name": "/Conv_167",
+          "op": "Conv",
+          "left": [
+            1,
+            320,
+            80,
+            80
+          ],
+          "right": [
+            320,
+            320,
+            3,
+            3
+          ],
+          "output": [
+            1,
+            320,
+            80,
+            80
+          ],
+          "kernel": "3x3",
+          "mac": 5898240000,
+          "valid_mac": 5800345600
+        },
+        {
+          "name": "/Conv_165",
+          "op": "Conv",
+          "left": [
+            1,
+            320,
+            80,
+            80
+          ],
+          "right": [
+            320,
+            320,
+            3,
+            3
+          ],
+          "output": [
+            1,
+            320,
+            80,
+            80
+          ],
+          "kernel": "3x3",
+          "mac": 5898240000,
+          "valid_mac": 5800345600
+        },
+        {
+          "name": "/Conv_164",
+          "op": "Conv",
+          "left": [
+            1,
+            320,
+            80,
+            80
+          ],
+          "right": [
+            320,
+            320,
+            3,
+            3
+          ],
+          "output": [
+            1,
+            320,
+            80,
+            80
+          ],
+          "kernel": "3x3",
+          "mac": 5898240000,
+          "valid_mac": 5800345600
+        },
+        {
+          "name": "/Conv_161",
+          "op": "Conv",
+          "left": [
+            1,
+            320,
+            80,
+            80
+          ],
+          "right": [
+            320,
+            320,
+            3,
+            3
+          ],
+          "output": [
+            1,
+            320,
+            80,
+            80
+          ],
+          "kernel": "3x3",
+          "mac": 5898240000,
+          "valid_mac": 5800345600
+        },
+        {
+          "name": "/Conv_162",
+          "op": "Conv",
+          "left": [
+            1,
+            640,
+            40,
+            40
+          ],
+          "right": [
+            320,
+            640,
+            3,
+            3
+          ],
+          "output": [
+            1,
+            320,
+            40,
+            40
+          ],
+          "kernel": "3x3",
+          "mac": 2949120000,
+          "valid_mac": 2851635200
+        },
+        {
+          "name": "/Conv_78",
+          "op": "Conv",
+          "left": [
+            1,
+            640,
+            40,
+            40
+          ],
+          "right": [
+            1280,
+            640,
+            3,
+            3
+          ],
+          "output": [
+            1,
+            1280,
+            20,
+            20
+          ],
+          "kernel": "3x3_strided",
+          "mac": 2949120000,
+          "valid_mac": 2851635200
+        },
+        {
+          "name": "/Conv_49",
+          "op": "Conv",
+          "left": [
+            1,
+            320,
+            80,
+            80
+          ],
+          "right": [
+            640,
+            320,
+            3,
+            3
+          ],
+          "output": [
+            1,
+            640,
+            40,
+            40
+          ],
+          "kernel": "3x3_strided",
+          "mac": 2949120000,
+          "valid_mac": 2900172800
+        }
+      ]
+    },
+    "pose": {
+      "input": [
+        1,
+        384,
+        288,
+        3
+      ],
+      "skipped_tensor_bytes": 369011936,
+      "mac": 29257923712,
+      "direct_ops": 58515847424,
+      "valid_mac": 27289061752,
+      "skip_pad_ops": 54578123504,
+      "counted": {
+        "Conv": {
+          "count": 140,
+          "mac": 29115381760
+        },
+        "Gemm": {
+          "count": 0,
+          "mac": 0
+        },
+        "MatMul": {
+          "count": 9,
+          "mac": 142541952
+        }
+      },
+      "excluded": {
+        "Constant": 317,
+        "Transpose": 2,
+        "Cast": 2,
+        "Sub": 1,
+        "Div": 5,
+        "Sigmoid": 134,
+        "Mul": 148,
+        "Add": 22,
+        "Concat": 18,
+        "GlobalAveragePool": 4,
+        "HardSigmoid": 4,
+        "MaxPool": 3,
+        "Resize": 2,
+        "Relu": 4,
+        "Shape": 2,
+        "Slice": 2,
+        "Reshape": 2,
+        "ReduceL2": 3,
+        "Clip": 3,
+        "DepthToSpace": 1,
+        "Split": 2,
+        "Unsqueeze": 1,
+        "Squeeze": 2,
+        "ArgMax": 3,
+        "ReduceMax": 2,
+        "Min": 1,
+        "Greater": 1,
+        "Where": 1
+      },
+      "mac_by_kernel": {
+        "3x3": 13934592000,
+        "7x7": 5771243520,
+        "1x1": 5222118400,
+        "3x3_strided": 4011171840,
+        "5x5": 176256000,
+        "MatMul": 142541952
+      },
+      "largest_layers": [
+        {
+          "name": "/Conv_139",
+          "op": "Conv",
+          "left": [
+            1,
+            960,
+            24,
+            18
+          ],
+          "right": [
+            133,
+            960,
+            7,
+            7
+          ],
+          "output": [
+            1,
+            133,
+            24,
+            18
+          ],
+          "kernel": "7x7",
+          "mac": 2702730240,
+          "valid_mac": 2270661120
+        },
+        {
+          "name": "/Conv_138",
+          "op": "Conv",
+          "left": [
+            1,
+            320,
+            24,
+            18
+          ],
+          "right": [
+            320,
+            320,
+            7,
+            7
+          ],
+          "output": [
+            1,
+            320,
+            24,
+            18
+          ],
+          "kernel": "7x7",
+          "mac": 2167603200,
+          "valid_mac": 1821081600
+        },
+        {
+          "name": "/Conv_137",
+          "op": "Conv",
+          "left": [
+            1,
+            1280,
+            12,
+            9
+          ],
+          "right": [
+            133,
+            1280,
+            7,
+            7
+          ],
+          "output": [
+            1,
+            133,
+            12,
+            9
+          ],
+          "kernel": "7x7",
+          "mac": 900910080,
+          "valid_mac": 625121280
+        },
+        {
+          "name": "/Conv_78",
+          "op": "Conv",
+          "left": [
+            1,
+            640,
+            24,
+            18
+          ],
+          "right": [
+            1280,
+            640,
+            3,
+            3
+          ],
+          "output": [
+            1,
+            1280,
+            12,
+            9
+          ],
+          "kernel": "3x3_strided",
+          "mac": 796262400,
+          "valid_mac": 745472000
+        },
+        {
+          "name": "/Conv_49",
+          "op": "Conv",
+          "left": [
+            1,
+            320,
+            48,
+            36
+          ],
+          "right": [
+            640,
+            320,
+            3,
+            3
+          ],
+          "output": [
+            1,
+            640,
+            24,
+            18
+          ],
+          "kernel": "3x3_strided",
+          "mac": 796262400,
+          "valid_mac": 770662400
+        },
+        {
+          "name": "/Conv_20",
+          "op": "Conv",
+          "left": [
+            1,
+            160,
+            96,
+            72
+          ],
+          "right": [
+            320,
+            160,
+            3,
+            3
+          ],
+          "output": [
+            1,
+            320,
+            48,
+            36
+          ],
+          "kernel": "3x3_strided",
+          "mac": 796262400,
+          "valid_mac": 783411200
+        },
+        {
+          "name": "/Conv_3",
+          "op": "Conv",
+          "left": [
+            1,
+            80,
+            192,
+            144
+          ],
+          "right": [
+            160,
+            80,
+            3,
+            3
+          ],
+          "output": [
+            1,
+            160,
+            96,
+            72
+          ],
+          "kernel": "3x3_strided",
+          "mac": 796262400,
+          "valid_mac": 789824000
+        },
+        {
+          "name": "/Conv_2",
+          "op": "Conv",
+          "left": [
+            1,
+            40,
+            192,
+            144
+          ],
+          "right": [
+            80,
+            40,
+            3,
+            3
+          ],
+          "output": [
+            1,
+            80,
+            192,
+            144
+          ],
+          "kernel": "3x3",
+          "mac": 796262400,
+          "valid_mac": 789824000
+        }
+      ]
+    }
+  },
+  "direct": {
+    "ops_per_image": 340895367424,
+    "required_teraops": 255.671525568,
+    "detector_share_pct": 82.83466042200011,
+    "pose_share_pct": 17.165339577999884,
+    "modes": {
+      "fp32": {
+        "peak_teraops": 30.3,
+        "fps_at_peak": 88.88357805787768,
+        "ms_per_image_at_peak": 11.250672192211223,
+        "shortfall_pct": 88.14885625894964,
+        "required_over_peak": 8.438004144158416,
+        "full_gpus_needed": 68,
+        "fleet_fps_one_lost": 622.1850464051438,
+        "detector_only_max_fps": 107.30239926748229,
+        "detector_budget_gops": -18.115847424,
+        "detector_reduction_pct": 106.41542539062323
+      },
+      "tf32": {
+        "peak_teraops": 60.0,
+        "fps_at_peak": 176.00708526312414,
+        "ms_per_image_at_peak": 5.681589457066667,
+        "shortfall_pct": 76.53238863158344,
+        "required_over_peak": 4.2611920928,
+        "full_gpus_needed": 35,
+        "fleet_fps_one_lost": 1232.049596841869,
+        "detector_only_max_fps": 212.47999854946988,
+        "detector_budget_gops": 21.484152576,
+        "detector_reduction_pct": 92.39174548635822
+      },
+      "fp16": {
+        "peak_teraops": 121.0,
+        "fps_at_peak": 354.9476219473004,
+        "ms_per_image_at_peak": 2.81731708614876,
+        "shortfall_pct": 52.67365040702662,
+        "required_over_peak": 2.11298781461157,
+        "full_gpus_needed": 17,
+        "fleet_fps_one_lost": 2484.6333536311026,
+        "detector_only_max_fps": 428.5013304080976,
+        "detector_budget_gops": 102.81748590933334,
+        "detector_reduction_pct": 63.58890123854118
+      },
+      "int8": {
+        "peak_teraops": 242.5,
+        "fps_at_peak": 711.3619696051268,
+        "ms_per_image_at_peak": 1.405754092470103,
+        "shortfall_pct": 5.151737385983102,
+        "required_over_peak": 1.0543155693525772,
+        "full_gpus_needed": 9,
+        "fleet_fps_one_lost": 4979.533787235888,
+        "detector_only_max_fps": 858.7733274707741,
+        "detector_budget_gops": 264.8174859093333,
+        "detector_reduction_pct": 6.219301630184326
+      }
+    },
+    "int8_detector_fp16_pose_serial_fps": 606.7763544129746
+  },
+  "skip_pad": {
+    "ops_per_image": 330604532704,
+    "required_teraops": 247.953399528,
+    "detector_share_pct": 83.49141705420433,
+    "pose_share_pct": 16.508582945795666,
+    "modes": {
+      "fp32": {
+        "peak_teraops": 30.3,
+        "fps_at_peak": 91.6502860749598,
+        "ms_per_image_at_peak": 10.91104068330033,
+        "shortfall_pct": 87.77996185667203,
+        "required_over_peak": 8.183280512475248,
+        "full_gpus_needed": 66,
+        "fleet_fps_one_lost": 641.5520025247185,
+        "detector_only_max_fps": 109.77210509609455,
+        "detector_budget_gops": -14.178123504,
+        "detector_reduction_pct": 105.13650978002144
+      },
+      "tf32": {
+        "peak_teraops": 60.0,
+        "fps_at_peak": 181.4857149999204,
+        "ms_per_image_at_peak": 5.510075545066666,
+        "shortfall_pct": 75.80190466667727,
+        "required_over_peak": 4.1325566588,
+        "full_gpus_needed": 34,
+        "fleet_fps_one_lost": 1270.4000049994427,
+        "detector_only_max_fps": 217.3705051407813,
+        "detector_budget_gops": 25.421876496,
+        "detector_reduction_pct": 90.79005644072987
+      },
+      "fp16": {
+        "peak_teraops": 121.0,
+        "fps_at_peak": 365.9961919165061,
+        "ms_per_image_at_peak": 2.7322688653223137,
+        "shortfall_pct": 51.20050774446585,
+        "required_over_peak": 2.0492016489917355,
+        "full_gpus_needed": 17,
+        "fleet_fps_one_lost": 2561.973343415543,
+        "detector_only_max_fps": 438.3638520339089,
+        "detector_budget_gops": 106.75520982933334,
+        "detector_reduction_pct": 61.32427685497952
+      },
+      "int8": {
+        "peak_teraops": 242.5,
+        "fps_at_peak": 733.5047647913449,
+        "ms_per_image_at_peak": 1.3633176606350514,
+        "shortfall_pct": 2.199364694487349,
+        "required_over_peak": 1.0224882454762887,
+        "full_gpus_needed": 9,
+        "fleet_fps_one_lost": 5134.533353539414,
+        "detector_only_max_fps": 878.539124943991,
+        "detector_budget_gops": 268.7552098293333,
+        "detector_reduction_pct": 2.634240466968585
+      }
+    },
+    "int8_detector_fp16_pose_serial_fps": 629.2030346859759
+  },
+  "priorities": {
+    "det_3x3_stride1_pct": 61.42281180945685,
+    "det_top_five_pct": 17.302200509706157,
+    "matrix_pct": 0.08362797833078717,
+    "int8_conv_fp16_matrix_serial_fps": 710.765114916708,
+    "fp16_required_det_3x3_cut_pct": 85.75584356253259,
+    "fp16_fps_by_det_3x3_cut_pct": {
+      "0": 354.9476219473004,
+      "50": 512.2742445304182,
+      "75": 658.1283043157961,
+      "100": 920.0971833253326
+    }
+  },
+  "assumptions": [
+    "배치 1, 사진 한 장마다 검출과 관절 추론 각 1회, MAC마다 곱과 합 두 연산을 센다.",
+    "FP32는 명시된 정격, TF32·FP16·INT8은 NVIDIA 희소성 표기치의 절반을 쓴다.",
+    "direct는 직접 합성곱·행렬곱, skip_pad는 커널이 명시적 0 패딩에 닿는 곱을 모두 생략한다.",
+    "INT8은 행렬곱까지 모두 같은 정밀도로 실행할 수 있다고 가정한다. 정확도는 검증하지 않았다.",
+    "혼합 정밀도는 두 연산군을 직렬 실행하고 형변환은 무료라고 가정한다.",
+    "일부 층의 연산 절감은 가상 비교다. 계산을 생략하면 같은 결과가 나온다고 가정하지 않는다.",
+    "변환 합성곱·그래프 대체 등으로 연산 수가 달라질 수 있으므로 모든 알고리즘의 절대 한계는 아니다.",
+    "활성화·풀링·별도 편향·양자화·입출력·메모리·JPEG·후처리·통신·대기는 제외했다.",
+    "검출 예산의 음수 또는 100% 초과 삭감은 관절 경로만으로도 목표 연산 예산을 넘는 경우다.",
+    "실행 시간은 장당 처리량의 역수다. 실제 응답 지연이나 GPU 실측이 아니다."
+  ]
+}

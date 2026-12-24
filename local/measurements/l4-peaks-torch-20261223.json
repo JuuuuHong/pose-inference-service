@@ -1,0 +1,930 @@
+{
+  "mode": "offline",
+  "suite": "peaks",
+  "status": "failures",
+  "report_complete": true,
+  "candidates": [
+    {
+      "profile": "peak-balanced",
+      "policy": "main",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "final-peak-balanced-b4": {
+          "wrong": 2,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-balanced-main-normal": {
+          "wrong": 1,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-balanced-main-high": {
+          "wrong": 0,
+          "failed": 1761,
+          "timeouts": 0,
+          "http_503": 1761
+        },
+        "http-peak-balanced-main-peak": {
+          "wrong": 1,
+          "failed": 7187,
+          "timeouts": 0,
+          "http_503": 7187
+        },
+        "transition-peak-balanced-main/return": {
+          "wrong": 0,
+          "failed": 4,
+          "timeouts": 0,
+          "http_503": 4
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 23.987061198999942,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 998,
+        "wrong": 2,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 312,
+        "sent": 7500,
+        "rejected": 7187,
+        "correct_per_second": 30.77027465231562
+      }
+    },
+    {
+      "profile": "peak-balanced",
+      "policy": "short",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "final-peak-balanced-b4": {
+          "wrong": 2,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-balanced-short-normal": {
+          "wrong": 1,
+          "failed": 1,
+          "timeouts": 0,
+          "http_503": 1
+        },
+        "http-peak-balanced-short-return": {
+          "wrong": 0,
+          "failed": 4,
+          "timeouts": 0,
+          "http_503": 4
+        },
+        "http-peak-balanced-short-high": {
+          "wrong": 0,
+          "failed": 1784,
+          "timeouts": 0,
+          "http_503": 1784
+        },
+        "http-peak-balanced-short-peak": {
+          "wrong": 1,
+          "failed": 7195,
+          "timeouts": 0,
+          "http_503": 7195
+        },
+        "transition-peak-balanced-short/before": {
+          "wrong": 0,
+          "failed": 2,
+          "timeouts": 0,
+          "http_503": 2
+        },
+        "transition-peak-balanced-short/loss": {
+          "wrong": 0,
+          "failed": 11,
+          "timeouts": 0,
+          "http_503": 11
+        },
+        "transition-peak-balanced-short/return": {
+          "wrong": 0,
+          "failed": 9,
+          "timeouts": 0,
+          "http_503": 9
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 23.986661137000016,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 998,
+        "wrong": 2,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 304,
+        "sent": 7500,
+        "rejected": 7195,
+        "correct_per_second": 29.965207830894503
+      }
+    },
+    {
+      "profile": "peak-broad",
+      "policy": "main",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "http-peak-broad-main-normal": {
+          "wrong": 0,
+          "failed": 44,
+          "timeouts": 0,
+          "http_503": 44
+        },
+        "http-peak-broad-main-loss": {
+          "wrong": 0,
+          "failed": 71,
+          "timeouts": 0,
+          "http_503": 71
+        },
+        "http-peak-broad-main-return": {
+          "wrong": 0,
+          "failed": 27,
+          "timeouts": 0,
+          "http_503": 27
+        },
+        "http-peak-broad-main-high": {
+          "wrong": 0,
+          "failed": 1933,
+          "timeouts": 0,
+          "http_503": 1933
+        },
+        "http-peak-broad-main-peak": {
+          "wrong": 0,
+          "failed": 7359,
+          "timeouts": 0,
+          "http_503": 7359
+        },
+        "transition-peak-broad-main/before": {
+          "wrong": 0,
+          "failed": 39,
+          "timeouts": 0,
+          "http_503": 39
+        },
+        "transition-peak-broad-main/loss": {
+          "wrong": 0,
+          "failed": 85,
+          "timeouts": 0,
+          "http_503": 85
+        },
+        "transition-peak-broad-main/return": {
+          "wrong": 0,
+          "failed": 56,
+          "timeouts": 0,
+          "http_503": 56
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 24.35271088500004,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 1000,
+        "wrong": 0,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 141,
+        "sent": 7500,
+        "rejected": 7359,
+        "correct_per_second": 13.647708128758866
+      }
+    },
+    {
+      "profile": "peak-guard",
+      "policy": "buffer",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "final-peak-guard-b4": {
+          "wrong": 1,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-guard-buffer-high": {
+          "wrong": 0,
+          "failed": 1813,
+          "timeouts": 0,
+          "http_503": 1813
+        },
+        "http-peak-guard-buffer-peak": {
+          "wrong": 1,
+          "failed": 7239,
+          "timeouts": 0,
+          "http_503": 7239
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 23.987218662999982,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 999,
+        "wrong": 1,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 260,
+        "sent": 7500,
+        "rejected": 7239,
+        "correct_per_second": 24.653022925225294
+      }
+    },
+    {
+      "profile": "peak-guard",
+      "policy": "main",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "final-peak-guard-b4": {
+          "wrong": 1,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-guard-main-high": {
+          "wrong": 0,
+          "failed": 1817,
+          "timeouts": 0,
+          "http_503": 1817
+        },
+        "http-peak-guard-main-peak": {
+          "wrong": 0,
+          "failed": 7231,
+          "timeouts": 0,
+          "http_503": 7231
+        },
+        "transition-peak-guard-main/loss": {
+          "wrong": 0,
+          "failed": 10,
+          "timeouts": 0,
+          "http_503": 10
+        },
+        "transition-peak-guard-main/return": {
+          "wrong": 0,
+          "failed": 6,
+          "timeouts": 0,
+          "http_503": 6
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 23.98745969200009,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 999,
+        "wrong": 1,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 269,
+        "sent": 7500,
+        "rejected": 7231,
+        "correct_per_second": 26.298809221203292
+      }
+    },
+    {
+      "profile": "peak-guard",
+      "policy": "short",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "final-peak-guard-b4": {
+          "wrong": 1,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-guard-short-normal": {
+          "wrong": 0,
+          "failed": 5,
+          "timeouts": 0,
+          "http_503": 5
+        },
+        "http-peak-guard-short-loss": {
+          "wrong": 0,
+          "failed": 16,
+          "timeouts": 0,
+          "http_503": 16
+        },
+        "http-peak-guard-short-return": {
+          "wrong": 0,
+          "failed": 6,
+          "timeouts": 0,
+          "http_503": 6
+        },
+        "http-peak-guard-short-high": {
+          "wrong": 1,
+          "failed": 1850,
+          "timeouts": 0,
+          "http_503": 1850
+        },
+        "http-peak-guard-short-peak": {
+          "wrong": 1,
+          "failed": 7261,
+          "timeouts": 0,
+          "http_503": 7261
+        },
+        "transition-peak-guard-short/before": {
+          "wrong": 0,
+          "failed": 9,
+          "timeouts": 0,
+          "http_503": 9
+        },
+        "transition-peak-guard-short/loss": {
+          "wrong": 0,
+          "failed": 19,
+          "timeouts": 0,
+          "http_503": 19
+        },
+        "transition-peak-guard-short/return": {
+          "wrong": 0,
+          "failed": 23,
+          "timeouts": 0,
+          "http_503": 23
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 23.98637011799993,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 999,
+        "wrong": 1,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 238,
+        "sent": 7500,
+        "rejected": 7261,
+        "correct_per_second": 23.697357266734862
+      }
+    },
+    {
+      "profile": "peak-low",
+      "policy": "main",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "final-peak-low-b4": {
+          "wrong": 2,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-low-main-normal": {
+          "wrong": 1,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-low-main-high": {
+          "wrong": 0,
+          "failed": 1737,
+          "timeouts": 0,
+          "http_503": 1737
+        },
+        "http-peak-low-main-peak": {
+          "wrong": 2,
+          "failed": 7151,
+          "timeouts": 0,
+          "http_503": 7151
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 23.986953327,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 998,
+        "wrong": 2,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 347,
+        "sent": 7500,
+        "rejected": 7151,
+        "correct_per_second": 34.12790035518588
+      }
+    },
+    {
+      "profile": "peak-margin",
+      "policy": "buffer",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "final-peak-margin-b4": {
+          "wrong": 1,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-margin-buffer-high": {
+          "wrong": 0,
+          "failed": 1785,
+          "timeouts": 0,
+          "http_503": 1785
+        },
+        "http-peak-margin-buffer-peak": {
+          "wrong": 0,
+          "failed": 7195,
+          "timeouts": 0,
+          "http_503": 7195
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 23.987094894000013,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 999,
+        "wrong": 1,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 305,
+        "sent": 7500,
+        "rejected": 7195,
+        "correct_per_second": 29.0616322899318
+      }
+    },
+    {
+      "profile": "peak-margin",
+      "policy": "main",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "final-peak-margin-b4": {
+          "wrong": 1,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-margin-main-high": {
+          "wrong": 0,
+          "failed": 1791,
+          "timeouts": 0,
+          "http_503": 1791
+        },
+        "http-peak-margin-main-peak": {
+          "wrong": 1,
+          "failed": 7207,
+          "timeouts": 0,
+          "http_503": 7207
+        },
+        "transition-peak-margin-main/loss": {
+          "wrong": 0,
+          "failed": 5,
+          "timeouts": 0,
+          "http_503": 5
+        },
+        "transition-peak-margin-main/return": {
+          "wrong": 0,
+          "failed": 3,
+          "timeouts": 0,
+          "http_503": 3
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 23.985040052000006,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 999,
+        "wrong": 1,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 292,
+        "sent": 7500,
+        "rejected": 7207,
+        "correct_per_second": 28.718186371784657
+      }
+    },
+    {
+      "profile": "peak-margin",
+      "policy": "short",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "final-peak-margin-b4": {
+          "wrong": 1,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-margin-short-normal": {
+          "wrong": 0,
+          "failed": 4,
+          "timeouts": 0,
+          "http_503": 4
+        },
+        "http-peak-margin-short-loss": {
+          "wrong": 0,
+          "failed": 2,
+          "timeouts": 0,
+          "http_503": 2
+        },
+        "http-peak-margin-short-return": {
+          "wrong": 0,
+          "failed": 4,
+          "timeouts": 0,
+          "http_503": 4
+        },
+        "http-peak-margin-short-high": {
+          "wrong": 0,
+          "failed": 1823,
+          "timeouts": 0,
+          "http_503": 1823
+        },
+        "http-peak-margin-short-peak": {
+          "wrong": 0,
+          "failed": 7243,
+          "timeouts": 0,
+          "http_503": 7243
+        },
+        "transition-peak-margin-short/before": {
+          "wrong": 0,
+          "failed": 4,
+          "timeouts": 0,
+          "http_503": 4
+        },
+        "transition-peak-margin-short/loss": {
+          "wrong": 0,
+          "failed": 13,
+          "timeouts": 0,
+          "http_503": 13
+        },
+        "transition-peak-margin-short/return": {
+          "wrong": 0,
+          "failed": 17,
+          "timeouts": 0,
+          "http_503": 17
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 23.987744504999984,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 999,
+        "wrong": 1,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 257,
+        "sent": 7500,
+        "rejected": 7243,
+        "correct_per_second": 25.456669875329673
+      }
+    },
+    {
+      "profile": "peak-motion",
+      "policy": "main",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "final-peak-motion-b4": {
+          "wrong": 2,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-motion-main-normal": {
+          "wrong": 1,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-motion-main-high": {
+          "wrong": 0,
+          "failed": 1761,
+          "timeouts": 0,
+          "http_503": 1761
+        },
+        "http-peak-motion-main-peak": {
+          "wrong": 2,
+          "failed": 7201,
+          "timeouts": 0,
+          "http_503": 7201
+        },
+        "transition-peak-motion-main/loss": {
+          "wrong": 0,
+          "failed": 2,
+          "timeouts": 0,
+          "http_503": 2
+        },
+        "transition-peak-motion-main/return": {
+          "wrong": 0,
+          "failed": 2,
+          "timeouts": 0,
+          "http_503": 2
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 24.07922100599986,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 998,
+        "wrong": 2,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 297,
+        "sent": 7500,
+        "rejected": 7201,
+        "correct_per_second": 28.842027553750324
+      }
+    },
+    {
+      "profile": "peak-near",
+      "policy": "main",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "final-peak-near-b4": {
+          "wrong": 2,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-near-main-normal": {
+          "wrong": 2,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-near-main-high": {
+          "wrong": 0,
+          "failed": 1757,
+          "timeouts": 0,
+          "http_503": 1757
+        },
+        "http-peak-near-main-peak": {
+          "wrong": 1,
+          "failed": 7151,
+          "timeouts": 0,
+          "http_503": 7151
+        },
+        "transition-peak-near-main/return": {
+          "wrong": 1,
+          "failed": 3,
+          "timeouts": 0,
+          "http_503": 3
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 23.985806268999983,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 998,
+        "wrong": 2,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 348,
+        "sent": 7500,
+        "rejected": 7151,
+        "correct_per_second": 34.32908731189041
+      }
+    },
+    {
+      "profile": "peak-off",
+      "policy": "main",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "final-peak-off-b4": {
+          "wrong": 11,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-off-main-normal": {
+          "wrong": 2,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-off-main-return": {
+          "wrong": 2,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-off-main-high": {
+          "wrong": 4,
+          "failed": 1663,
+          "timeouts": 0,
+          "http_503": 1663
+        },
+        "http-peak-off-main-peak": {
+          "wrong": 3,
+          "failed": 7099,
+          "timeouts": 0,
+          "http_503": 7099
+        },
+        "transition-peak-off-main/before": {
+          "wrong": 3,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "transition-peak-off-main/loss": {
+          "wrong": 2,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "transition-peak-off-main/return": {
+          "wrong": 5,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 23.985098738999984,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 989,
+        "wrong": 11,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 398,
+        "sent": 7500,
+        "rejected": 7099,
+        "correct_per_second": 39.16701790690472
+      }
+    },
+    {
+      "profile": "peak-off",
+      "policy": "short",
+      "status": "failures",
+      "matched": 8,
+      "missing": [],
+      "invalid": [],
+      "failures": {
+        "final-peak-off-b4": {
+          "wrong": 11,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-off-short-normal": {
+          "wrong": 2,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-off-short-return": {
+          "wrong": 2,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "http-peak-off-short-high": {
+          "wrong": 4,
+          "failed": 1726,
+          "timeouts": 0,
+          "http_503": 1726
+        },
+        "http-peak-off-short-peak": {
+          "wrong": 3,
+          "failed": 7130,
+          "timeouts": 0,
+          "http_503": 7130
+        },
+        "transition-peak-off-short/before": {
+          "wrong": 3,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        },
+        "transition-peak-off-short/loss": {
+          "wrong": 2,
+          "failed": 2,
+          "timeouts": 0,
+          "http_503": 2
+        },
+        "transition-peak-off-short/return": {
+          "wrong": 5,
+          "failed": 0,
+          "timeouts": 0,
+          "http_503": 0
+        }
+      },
+      "startup_verified": false,
+      "max_model_and_worker_s": 23.98577793,
+      "template": {
+        "security": 10.0,
+        "operations": 5.0,
+        "gpu_max": 8
+      },
+      "validation": {
+        "correct": 989,
+        "wrong": 11,
+        "judged": 1000,
+        "timeouts": 0
+      },
+      "peak": {
+        "correct": 367,
+        "sent": 7500,
+        "rejected": 7130,
+        "correct_per_second": 36.48263645201887
+      }
+    }
+  ]
+}

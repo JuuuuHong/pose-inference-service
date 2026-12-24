@@ -1,0 +1,793 @@
+{
+  "mode": "local_simulation_only",
+  "checked": {
+    "old8": {
+      "policy": {
+        "initial": 8,
+        "expand": 500,
+        "low_periods": 10,
+        "drop": true
+      },
+      "security": 10.0,
+      "operations": 5.0,
+      "gpu_max": 8,
+      "max_hourly_usd": 7.9345,
+      "precheck_62min_usd": 8.19898,
+      "fleet": {
+        "fast_failure_s": [
+          5,
+          10
+        ],
+        "no_reply_s": [
+          7,
+          12
+        ],
+        "planned_startup_limit_s": 285,
+        "measured_startup_s": null,
+        "healthy_floor_alarm": true
+      }
+    },
+    "guard8": {
+      "policy": {
+        "initial": 8,
+        "expand": 250,
+        "low_periods": 20,
+        "drop": true
+      },
+      "security": 10.0,
+      "operations": 5.0,
+      "gpu_max": 8,
+      "max_hourly_usd": 7.9345,
+      "precheck_62min_usd": 8.19898,
+      "fleet": {
+        "fast_failure_s": [
+          5,
+          10
+        ],
+        "no_reply_s": [
+          7,
+          12
+        ],
+        "planned_startup_limit_s": 285,
+        "measured_startup_s": null,
+        "healthy_floor_alarm": true
+      }
+    },
+    "demand2": {
+      "policy": {
+        "initial": 2,
+        "expand": 500,
+        "low_periods": 2,
+        "drop": false
+      },
+      "security": 10.0,
+      "operations": 5.0,
+      "gpu_max": 8,
+      "max_hourly_usd": 7.9345,
+      "precheck_62min_usd": 8.19898,
+      "fleet": {
+        "fast_failure_s": [
+          5,
+          10
+        ],
+        "no_reply_s": [
+          7,
+          12
+        ],
+        "planned_startup_limit_s": 285,
+        "measured_startup_s": null,
+        "healthy_floor_alarm": true
+      }
+    },
+    "early2": {
+      "policy": {
+        "initial": 2,
+        "expand": 250,
+        "low_periods": 20,
+        "drop": true
+      },
+      "security": 10.0,
+      "operations": 5.0,
+      "gpu_max": 8,
+      "max_hourly_usd": 7.9345,
+      "precheck_62min_usd": 8.19898,
+      "fleet": {
+        "fast_failure_s": [
+          5,
+          10
+        ],
+        "no_reply_s": [
+          7,
+          12
+        ],
+        "planned_startup_limit_s": 285,
+        "measured_startup_s": null,
+        "healthy_floor_alarm": true
+      }
+    },
+    "early3": {
+      "policy": {
+        "initial": 3,
+        "expand": 250,
+        "low_periods": 20,
+        "drop": true
+      },
+      "security": 10.0,
+      "operations": 5.0,
+      "gpu_max": 8,
+      "max_hourly_usd": 7.9345,
+      "precheck_62min_usd": 8.19898,
+      "fleet": {
+        "fast_failure_s": [
+          5,
+          10
+        ],
+        "no_reply_s": [
+          7,
+          12
+        ],
+        "planned_startup_limit_s": 285,
+        "measured_startup_s": null,
+        "healthy_floor_alarm": true
+      }
+    },
+    "early4": {
+      "policy": {
+        "initial": 4,
+        "expand": 250,
+        "low_periods": 20,
+        "drop": true
+      },
+      "security": 10.0,
+      "operations": 5.0,
+      "gpu_max": 8,
+      "max_hourly_usd": 7.9345,
+      "precheck_62min_usd": 8.19898,
+      "fleet": {
+        "fast_failure_s": [
+          5,
+          10
+        ],
+        "no_reply_s": [
+          7,
+          12
+        ],
+        "planned_startup_limit_s": 285,
+        "measured_startup_s": null,
+        "healthy_floor_alarm": true
+      }
+    },
+    "early5": {
+      "policy": {
+        "initial": 5,
+        "expand": 250,
+        "low_periods": 20,
+        "drop": true
+      },
+      "security": 10.0,
+      "operations": 5.0,
+      "gpu_max": 8,
+      "max_hourly_usd": 7.9345,
+      "precheck_62min_usd": 8.19898,
+      "fleet": {
+        "fast_failure_s": [
+          5,
+          10
+        ],
+        "no_reply_s": [
+          7,
+          12
+        ],
+        "planned_startup_limit_s": 285,
+        "measured_startup_s": null,
+        "healthy_floor_alarm": true
+      }
+    },
+    "early6": {
+      "policy": {
+        "initial": 6,
+        "expand": 250,
+        "low_periods": 20,
+        "drop": true
+      },
+      "security": 10.0,
+      "operations": 5.0,
+      "gpu_max": 8,
+      "max_hourly_usd": 7.9345,
+      "precheck_62min_usd": 8.19898,
+      "fleet": {
+        "fast_failure_s": [
+          5,
+          10
+        ],
+        "no_reply_s": [
+          7,
+          12
+        ],
+        "planned_startup_limit_s": 285,
+        "measured_startup_s": null,
+        "healthy_floor_alarm": true
+      }
+    },
+    "early7": {
+      "policy": {
+        "initial": 7,
+        "expand": 250,
+        "low_periods": 20,
+        "drop": true
+      },
+      "security": 10.0,
+      "operations": 5.0,
+      "gpu_max": 8,
+      "max_hourly_usd": 7.9345,
+      "precheck_62min_usd": 8.19898,
+      "fleet": {
+        "fast_failure_s": [
+          5,
+          10
+        ],
+        "no_reply_s": [
+          7,
+          12
+        ],
+        "planned_startup_limit_s": 285,
+        "measured_startup_s": null,
+        "healthy_floor_alarm": true
+      }
+    }
+  },
+  "local_cpu_ready_seconds": {
+    "motiphysio-service:local": 16.899,
+    "motiphysio-ort:local": 87.051
+  },
+  "expansion": [
+    {
+      "delay": 0,
+      "threshold": 250,
+      "action_after_stage2_s": [
+        10,
+        69
+      ],
+      "boot_allowance_s": [
+        471,
+        530
+      ],
+      "phase_with_shortest_allowance": 51,
+      "ready_by_stage3_out_of_60": {
+        "300": 60,
+        "390": 60,
+        "420": 60,
+        "450": 60,
+        "480": 51,
+        "600": 0
+      }
+    },
+    {
+      "delay": 0,
+      "threshold": 500,
+      "action_after_stage2_s": [
+        27,
+        86
+      ],
+      "boot_allowance_s": [
+        454,
+        513
+      ],
+      "phase_with_shortest_allowance": 34,
+      "ready_by_stage3_out_of_60": {
+        "300": 60,
+        "390": 60,
+        "420": 60,
+        "450": 60,
+        "480": 34,
+        "600": 0
+      }
+    },
+    {
+      "delay": 60,
+      "threshold": 250,
+      "action_after_stage2_s": [
+        70,
+        129
+      ],
+      "boot_allowance_s": [
+        411,
+        470
+      ],
+      "phase_with_shortest_allowance": 51,
+      "ready_by_stage3_out_of_60": {
+        "300": 60,
+        "390": 60,
+        "420": 51,
+        "450": 21,
+        "480": 0,
+        "600": 0
+      }
+    },
+    {
+      "delay": 60,
+      "threshold": 500,
+      "action_after_stage2_s": [
+        87,
+        146
+      ],
+      "boot_allowance_s": [
+        394,
+        453
+      ],
+      "phase_with_shortest_allowance": 34,
+      "ready_by_stage3_out_of_60": {
+        "300": 60,
+        "390": 60,
+        "420": 34,
+        "450": 4,
+        "480": 0,
+        "600": 0
+      }
+    },
+    {
+      "delay": 120,
+      "threshold": 250,
+      "action_after_stage2_s": [
+        130,
+        189
+      ],
+      "boot_allowance_s": [
+        351,
+        410
+      ],
+      "phase_with_shortest_allowance": 51,
+      "ready_by_stage3_out_of_60": {
+        "300": 60,
+        "390": 21,
+        "420": 0,
+        "450": 0,
+        "480": 0,
+        "600": 0
+      }
+    },
+    {
+      "delay": 120,
+      "threshold": 500,
+      "action_after_stage2_s": [
+        147,
+        206
+      ],
+      "boot_allowance_s": [
+        334,
+        393
+      ],
+      "phase_with_shortest_allowance": 34,
+      "ready_by_stage3_out_of_60": {
+        "300": 60,
+        "390": 4,
+        "420": 0,
+        "450": 0,
+        "480": 0,
+        "600": 0
+      }
+    }
+  ],
+  "idle": [
+    {
+      "delay": 0,
+      "drain": 15,
+      "release_after_idle_s": [
+        75,
+        134
+      ],
+      "full_savings_out_of_900": 900,
+      "last_180s_usd_per_min": [
+        0.033341666666666665,
+        0.033341666666666665
+      ]
+    },
+    {
+      "delay": 0,
+      "drain": 30,
+      "release_after_idle_s": [
+        90,
+        149
+      ],
+      "full_savings_out_of_900": 900,
+      "last_180s_usd_per_min": [
+        0.033341666666666665,
+        0.033341666666666665
+      ]
+    },
+    {
+      "delay": 0,
+      "drain": 60,
+      "release_after_idle_s": [
+        120,
+        179
+      ],
+      "full_savings_out_of_900": 900,
+      "last_180s_usd_per_min": [
+        0.033341666666666665,
+        0.033341666666666665
+      ]
+    },
+    {
+      "delay": 0,
+      "drain": 120,
+      "release_after_idle_s": [
+        180,
+        239
+      ],
+      "full_savings_out_of_900": 120,
+      "last_180s_usd_per_min": [
+        0.033341666666666665,
+        0.06630833333333333
+      ]
+    },
+    {
+      "delay": 60,
+      "drain": 15,
+      "release_after_idle_s": [
+        135,
+        194
+      ],
+      "full_savings_out_of_900": 795,
+      "last_180s_usd_per_min": [
+        0.033341666666666665,
+        0.04158333333333333
+      ]
+    },
+    {
+      "delay": 60,
+      "drain": 30,
+      "release_after_idle_s": [
+        150,
+        209
+      ],
+      "full_savings_out_of_900": 570,
+      "last_180s_usd_per_min": [
+        0.033341666666666665,
+        0.04982499999999999
+      ]
+    },
+    {
+      "delay": 60,
+      "drain": 60,
+      "release_after_idle_s": [
+        180,
+        239
+      ],
+      "full_savings_out_of_900": 120,
+      "last_180s_usd_per_min": [
+        0.033341666666666665,
+        0.06630833333333333
+      ]
+    },
+    {
+      "delay": 60,
+      "drain": 120,
+      "release_after_idle_s": [
+        240,
+        299
+      ],
+      "full_savings_out_of_900": 0,
+      "last_180s_usd_per_min": [
+        0.06630833333333333,
+        0.09927499999999999
+      ]
+    },
+    {
+      "delay": 120,
+      "drain": 15,
+      "release_after_idle_s": [
+        195,
+        254
+      ],
+      "full_savings_out_of_900": 0,
+      "last_180s_usd_per_min": [
+        0.04158333333333333,
+        0.07454999999999999
+      ]
+    },
+    {
+      "delay": 120,
+      "drain": 30,
+      "release_after_idle_s": [
+        210,
+        269
+      ],
+      "full_savings_out_of_900": 0,
+      "last_180s_usd_per_min": [
+        0.04982499999999999,
+        0.08279166666666667
+      ]
+    },
+    {
+      "delay": 120,
+      "drain": 60,
+      "release_after_idle_s": [
+        240,
+        299
+      ],
+      "full_savings_out_of_900": 0,
+      "last_180s_usd_per_min": [
+        0.06630833333333333,
+        0.09927499999999999
+      ]
+    },
+    {
+      "delay": 120,
+      "drain": 120,
+      "release_after_idle_s": [
+        300,
+        359
+      ],
+      "full_savings_out_of_900": 0,
+      "last_180s_usd_per_min": [
+        0.09927499999999999,
+        0.13224166666666667
+      ]
+    }
+  ],
+  "startup": [
+    {
+      "probes": 0,
+      "name": "old8",
+      "early_scale_in_out_of_60": 0,
+      "late_at_stage3_out_of_60_by_boot": {
+        "300": 0,
+        "420": 0,
+        "600": 0
+      },
+      "first_example_actions": null
+    },
+    {
+      "probes": 0,
+      "name": "guard8",
+      "early_scale_in_out_of_60": 0,
+      "late_at_stage3_out_of_60_by_boot": {
+        "300": 0,
+        "420": 0,
+        "600": 0
+      },
+      "first_example_actions": null
+    },
+    {
+      "probes": 120,
+      "name": "old8",
+      "early_scale_in_out_of_60": 6,
+      "late_at_stage3_out_of_60_by_boot": {
+        "300": 0,
+        "420": 6,
+        "600": 6
+      },
+      "first_example_actions": [
+        [
+          486,
+          2,
+          "low"
+        ],
+        [
+          606,
+          8,
+          "expand"
+        ],
+        [
+          1986,
+          2,
+          "drop"
+        ]
+      ]
+    },
+    {
+      "probes": 120,
+      "name": "guard8",
+      "early_scale_in_out_of_60": 0,
+      "late_at_stage3_out_of_60_by_boot": {
+        "300": 0,
+        "420": 0,
+        "600": 0
+      },
+      "first_example_actions": null
+    },
+    {
+      "probes": 180,
+      "name": "old8",
+      "early_scale_in_out_of_60": 60,
+      "late_at_stage3_out_of_60_by_boot": {
+        "300": 0,
+        "420": 60,
+        "600": 60
+      },
+      "first_example_actions": [
+        [
+          480,
+          2,
+          "low"
+        ],
+        [
+          600,
+          8,
+          "expand"
+        ],
+        [
+          1980,
+          2,
+          "drop"
+        ]
+      ]
+    },
+    {
+      "probes": 180,
+      "name": "guard8",
+      "early_scale_in_out_of_60": 0,
+      "late_at_stage3_out_of_60_by_boot": {
+        "300": 0,
+        "420": 0,
+        "600": 0
+      },
+      "first_example_actions": null
+    },
+    {
+      "probes": 240,
+      "name": "old8",
+      "early_scale_in_out_of_60": 60,
+      "late_at_stage3_out_of_60_by_boot": {
+        "300": 0,
+        "420": 26,
+        "600": 60
+      },
+      "first_example_actions": [
+        [
+          420,
+          2,
+          "low"
+        ],
+        [
+          540,
+          8,
+          "expand"
+        ],
+        [
+          1980,
+          2,
+          "drop"
+        ]
+      ]
+    },
+    {
+      "probes": 240,
+      "name": "guard8",
+      "early_scale_in_out_of_60": 0,
+      "late_at_stage3_out_of_60_by_boot": {
+        "300": 0,
+        "420": 0,
+        "600": 0
+      },
+      "first_example_actions": null
+    },
+    {
+      "probes": 300,
+      "name": "old8",
+      "early_scale_in_out_of_60": 60,
+      "late_at_stage3_out_of_60_by_boot": {
+        "300": 0,
+        "420": 26,
+        "600": 60
+      },
+      "first_example_actions": [
+        [
+          360,
+          2,
+          "low"
+        ],
+        [
+          540,
+          8,
+          "expand"
+        ],
+        [
+          1980,
+          2,
+          "drop"
+        ]
+      ]
+    },
+    {
+      "probes": 300,
+      "name": "guard8",
+      "early_scale_in_out_of_60": 0,
+      "late_at_stage3_out_of_60_by_boot": {
+        "300": 0,
+        "420": 0,
+        "600": 0
+      },
+      "first_example_actions": null
+    },
+    {
+      "probes": 600,
+      "name": "old8",
+      "early_scale_in_out_of_60": 60,
+      "late_at_stage3_out_of_60_by_boot": {
+        "300": 0,
+        "420": 26,
+        "600": 60
+      },
+      "first_example_actions": [
+        [
+          60,
+          2,
+          "low"
+        ],
+        [
+          540,
+          8,
+          "expand"
+        ],
+        [
+          1980,
+          2,
+          "drop"
+        ]
+      ]
+    },
+    {
+      "probes": 600,
+      "name": "guard8",
+      "early_scale_in_out_of_60": 0,
+      "late_at_stage3_out_of_60_by_boot": {
+        "300": 0,
+        "420": 0,
+        "600": 0
+      },
+      "first_example_actions": null
+    }
+  ],
+  "idle_gaps": [
+    {
+      "missing_minutes_from_first_low": -2,
+      "no_shrink_out_of_60": 0,
+      "last_180s_usd_per_min": [
+        0.033341666666666665,
+        0.04982499999999999
+      ]
+    },
+    {
+      "missing_minutes_from_first_low": -1,
+      "no_shrink_out_of_60": 60,
+      "last_180s_usd_per_min": [
+        0.13224166666666667,
+        0.13224166666666667
+      ]
+    },
+    {
+      "missing_minutes_from_first_low": 0,
+      "no_shrink_out_of_60": 60,
+      "last_180s_usd_per_min": [
+        0.13224166666666667,
+        0.13224166666666667
+      ]
+    },
+    {
+      "missing_minutes_from_first_low": 1,
+      "no_shrink_out_of_60": 0,
+      "last_180s_usd_per_min": [
+        0.033341666666666665,
+        0.04982499999999999
+      ]
+    }
+  ],
+  "notes": [
+    "명세 2.1의 잠정 수치다. 모든 후보는 GPU 최소 2대·최대 8대와 ALB 한 대를 유지한다.",
+    "old8은 변경 전 8대·분당 500건·저부하 10분 조건이다. guard8은 8대·분당 250건·저부하 20분 조건이다.",
+    "0초는 워밍업 시작이다. phase는 분 경계에서 지난 초이며, delay는 60초 집계 마감부터 명령까지의 추가 지연이다.",
+    "시작과 종료가 걸친 분은 실제 예정 요청 수를 더한다. 미수신, 과부하 및 장애로 ALB 지표 자체가 누락되면 신호가 달라진다.",
+    "idle_gaps는 첫 200건 미만 분을 0으로 잡고, 전후에 지표가 한 건 완전히 빠져 연속 비교가 끊기는 조건이다. 실측 누락률이 아니다.",
+    "probes는 워밍업 전 10초마다 한 번씩 외부 준비 확인이 ALB 요청 수에 잡힌다고 가정한 기간이다. 실제 여부는 미확인이다.",
+    "skew는 첫 호스트의 준비부터 나머지 초기 호스트의 투입까지 시간이다. 0이면 부하 시작 때 전부 준비됐다고 본다.",
+    "boot는 추가 인스턴스 시작부터 이미지 수신·컨테이너 실행·모델 예열·대상 등록까지 합산한 가정이다. AWS 기동 시간 실측은 없다.",
+    "local_cpu_ready_seconds는 저장된 맥 Docker CPU 기동 표본이다. GPU 호스트의 전체 기동 시간으로 사용하지 않았다.",
+    "목표 대수 변경 시 확장은 명령부터 과금하고 축소는 신규 요청만 중단한다. 축소 대상의 진행 중 요청은 끝내며 drain초 뒤 과금을 중단한다.",
+    "단순 확장 정책이 완료된 뒤 60초간 재변경을 차단하며 활성 경보가 매분 다시 명령한다고 가정했다.",
+    "공식 예제의 분당 120건 주석에서 reference 단건 500ms를 가정했다. fixed4와 dual8은 대만 L4 실측에서 추정한 별도 서버다.",
+    "발송 수와 지연은 가상 시계로 계산하며, 정확도는 10장 표의 5점과 자격을 모두 반영한다. 장애 단계가 끝날 때 회복 미확인은 0점이다.",
+    "한 구간이라도 장애 성공률·안정성·총점이 떨어지거나 마지막 미달 창이 늦어지면 no_regression은 거짓이다."
+  ]
+}

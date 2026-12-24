@@ -1,0 +1,9 @@
+# 기본 이미지의 빈 TF32 설정은 프로필 검증 후 서비스가 처리한다.
+FROM motiphysio-ort:local AS trt-tensor
+WORKDIR /app
+COPY local/tensor_runtime.py local/tensor_service.py local/trt_branches.py local/branch_runtime.py ./
+ENV ORT_BACKEND="" PORT=8080
+USER 10001:10001
+RUN python -B -c 'import os, sys, tensor_service as s, branch_runtime, trt_branches; assert os.environ.get(s.OVERRIDE) == ""; assert all(s.configure(dict(os.environ, TENSOR_PROFILE=n, TENSOR_POLICY=p)) == (n, c, policy) for study in (s.runtime, branch_runtime) for n, c in study.profiles().items() for p, policy in study.policies(n)); assert "torch" not in sys.modules'
+EXPOSE 8080
+CMD ["python", "-B", "tensor_service.py"]

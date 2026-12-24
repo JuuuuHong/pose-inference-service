@@ -1,0 +1,9 @@
+# 기준 가중치가 든 로컬 이미지에서 출발한다. 빌드·실행 중 추가 다운로드를 하지 않는다.
+FROM motiphysio-service:local
+WORKDIR /app
+COPY local/torch_math.py local/torch_math_service.py ./
+ENV NVIDIA_TF32_OVERRIDE="" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+USER 10001:10001
+RUN python -B -c 'import sys, torch_math_service as service; assert "torch" not in sys.modules; assert len(service.torch_math.profiles()) == 4'
+EXPOSE 8080
+CMD ["python", "-B", "torch_math_service.py"]

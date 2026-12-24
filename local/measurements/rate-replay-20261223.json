@@ -1,0 +1,283 @@
+{
+  "simulated": true,
+  "input_count": 1000,
+  "seed": 541,
+  "reverse": false,
+  "runs": [
+    {
+      "policy": "static4",
+      "sent": 5475,
+      "planned": 5475,
+      "batches": {
+        "1": 20,
+        "2": 89,
+        "3": 151,
+        "4": 78
+      },
+      "lanes": {},
+      "schedule_ok": true,
+      "expired": false,
+      "status_codes": {
+        "200": 963,
+        "503": 4512
+      },
+      "max_send_lag_ms": 38.173,
+      "elapsed_s": 50,
+      "segments": [
+        {
+          "rps": 2,
+          "seconds": 5,
+          "planned": 10,
+          "status_codes": {
+            "200": 10
+          },
+          "shape_200_p50_ms": 98.233,
+          "shape_200_p95_ms": 101.727,
+          "shape_200_p99_ms": 101.727
+        },
+        {
+          "rps": 21,
+          "seconds": 10,
+          "planned": 210,
+          "status_codes": {
+            "200": 210
+          },
+          "shape_200_p50_ms": 185.192,
+          "shape_200_p95_ms": 239.055,
+          "shape_200_p99_ms": 242.948
+        },
+        {
+          "rps": 24,
+          "seconds": 10,
+          "planned": 240,
+          "status_codes": {
+            "200": 240
+          },
+          "shape_200_p50_ms": 202.346,
+          "shape_200_p95_ms": 253.059,
+          "shape_200_p99_ms": 274.236
+        },
+        {
+          "rps": 21,
+          "seconds": 10,
+          "planned": 210,
+          "status_codes": {
+            "200": 210
+          },
+          "shape_200_p50_ms": 184.556,
+          "shape_200_p95_ms": 239.853,
+          "shape_200_p99_ms": 242.466
+        },
+        {
+          "rps": 209,
+          "seconds": 5,
+          "planned": 1045,
+          "status_codes": {
+            "200": 144,
+            "503": 901
+          },
+          "shape_200_p50_ms": 278.935,
+          "shape_200_p95_ms": 290.095,
+          "shape_200_p99_ms": 293.69
+        },
+        {
+          "rps": 750,
+          "seconds": 5,
+          "planned": 3750,
+          "status_codes": {
+            "503": 3610,
+            "200": 140
+          },
+          "shape_200_p50_ms": 284.034,
+          "shape_200_p95_ms": 291.535,
+          "shape_200_p99_ms": 292.565
+        },
+        {
+          "rps": 2,
+          "seconds": 5,
+          "planned": 10,
+          "status_codes": {
+            "503": 1,
+            "200": 9
+          },
+          "shape_200_p50_ms": 97.851,
+          "shape_200_p95_ms": 98.835,
+          "shape_200_p99_ms": 98.835
+        }
+      ]
+    },
+    {
+      "policy": "adaptive8",
+      "sent": 5475,
+      "planned": 5475,
+      "batches": {
+        "1": 20,
+        "2": 81,
+        "4": 8,
+        "3": 155,
+        "8": 38
+      },
+      "lanes": {
+        "fp32": 20,
+        "fp16": 963
+      },
+      "schedule_ok": true,
+      "expired": false,
+      "status_codes": {
+        "200": 983,
+        "503": 4492
+      },
+      "max_send_lag_ms": 45.397,
+      "elapsed_s": 50,
+      "segments": [
+        {
+          "rps": 2,
+          "seconds": 5,
+          "planned": 10,
+          "status_codes": {
+            "200": 10
+          },
+          "shape_200_p50_ms": 118.467,
+          "shape_200_p95_ms": 119.041,
+          "shape_200_p99_ms": 119.041
+        },
+        {
+          "rps": 21,
+          "seconds": 10,
+          "planned": 210,
+          "status_codes": {
+            "200": 210
+          },
+          "shape_200_p50_ms": 187.816,
+          "shape_200_p95_ms": 240.621,
+          "shape_200_p99_ms": 247.021
+        },
+        {
+          "rps": 24,
+          "seconds": 10,
+          "planned": 240,
+          "status_codes": {
+            "200": 240
+          },
+          "shape_200_p50_ms": 198.478,
+          "shape_200_p95_ms": 252.959,
+          "shape_200_p99_ms": 274.634
+        },
+        {
+          "rps": 21,
+          "seconds": 10,
+          "planned": 210,
+          "status_codes": {
+            "200": 210
+          },
+          "shape_200_p50_ms": 185.968,
+          "shape_200_p95_ms": 240.119,
+          "shape_200_p99_ms": 243.669
+        },
+        {
+          "rps": 209,
+          "seconds": 5,
+          "planned": 1045,
+          "status_codes": {
+            "200": 144,
+            "503": 901
+          },
+          "shape_200_p50_ms": 261.922,
+          "shape_200_p95_ms": 282.636,
+          "shape_200_p99_ms": 332.24
+        },
+        {
+          "rps": 750,
+          "seconds": 5,
+          "planned": 3750,
+          "status_codes": {
+            "503": 3590,
+            "200": 160
+          },
+          "shape_200_p50_ms": 250.055,
+          "shape_200_p95_ms": 255.991,
+          "shape_200_p99_ms": 257.17
+        },
+        {
+          "rps": 2,
+          "seconds": 5,
+          "planned": 10,
+          "status_codes": {
+            "503": 1,
+            "200": 9
+          },
+          "shape_200_p50_ms": 115.865,
+          "shape_200_p95_ms": 119.418,
+          "shape_200_p99_ms": 119.418
+        }
+      ]
+    },
+    {
+      "policy": "static4",
+      "sent": 1500,
+      "planned": 1500,
+      "batches": {
+        "1": 1,
+        "4": 15
+      },
+      "lanes": {},
+      "schedule_ok": true,
+      "expired": false,
+      "status_codes": {
+        "200": 61,
+        "503": 1439
+      },
+      "max_send_lag_ms": 4.692,
+      "elapsed_s": 2.231645,
+      "segments": [
+        {
+          "rps": 750,
+          "seconds": 2,
+          "planned": 1500,
+          "status_codes": {
+            "200": 61,
+            "503": 1439
+          },
+          "shape_200_p50_ms": 284.798,
+          "shape_200_p95_ms": 291.639,
+          "shape_200_p99_ms": 376.701
+        }
+      ]
+    },
+    {
+      "policy": "adaptive8",
+      "sent": 1500,
+      "planned": 1500,
+      "batches": {
+        "1": 1,
+        "8": 8
+      },
+      "lanes": {
+        "fp32": 1,
+        "fp16": 64
+      },
+      "schedule_ok": true,
+      "expired": false,
+      "status_codes": {
+        "200": 65,
+        "503": 1435
+      },
+      "max_send_lag_ms": 4.276,
+      "elapsed_s": 2.137579,
+      "segments": [
+        {
+          "rps": 750,
+          "seconds": 2,
+          "planned": 1500,
+          "status_codes": {
+            "200": 65,
+            "503": 1435
+          },
+          "shape_200_p50_ms": 250.322,
+          "shape_200_p95_ms": 355.591,
+          "shape_200_p99_ms": 358.605
+        }
+      ]
+    }
+  ]
+}

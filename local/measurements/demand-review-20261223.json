@@ -1,0 +1,1561 @@
+{
+  "mode": "offline",
+  "checked": {
+    "high": 5000,
+    "low_exclusive": 200,
+    "healthy_minimum": 2,
+    "long_periods": 20,
+    "expand": 250,
+    "gpu_max": 8,
+    "security": 10.0,
+    "operations": 5.0
+  },
+  "missing_requests": {
+    "normal": {
+      "current": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      }
+    },
+    "-2": {
+      "current": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      }
+    },
+    "-1": {
+      "current": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      }
+    },
+    "0": {
+      "current": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          270,
+          329
+        ],
+        "last_180s_usd_per_min": [
+          0.0827917,
+          0.1157583
+        ],
+        "mean_usd_per_min": 0.0990003,
+        "sustainability_range": [
+          1.17,
+          1.35
+        ],
+        "mean_sustainability": 1.2565
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          270,
+          329
+        ],
+        "last_180s_usd_per_min": [
+          0.0827917,
+          0.1157583
+        ],
+        "mean_usd_per_min": 0.0990003,
+        "sustainability_range": [
+          1.17,
+          1.35
+        ],
+        "mean_sustainability": 1.2565
+      }
+    },
+    "1": {
+      "current": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "confirm_only": {
+        "no_shrink": 30,
+        "release_after_idle_s": [
+          330,
+          359
+        ],
+        "last_180s_usd_per_min": [
+          0.1157583,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1279835,
+        "sustainability_range": [
+          1.1,
+          1.17
+        ],
+        "mean_sustainability": 1.1168
+      }
+    },
+    "2": {
+      "current": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      }
+    },
+    "-2,-1": {
+      "current": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      }
+    },
+    "-2,0": {
+      "current": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          270,
+          329
+        ],
+        "last_180s_usd_per_min": [
+          0.0827917,
+          0.1157583
+        ],
+        "mean_usd_per_min": 0.0990003,
+        "sustainability_range": [
+          1.17,
+          1.35
+        ],
+        "mean_sustainability": 1.2565
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          270,
+          329
+        ],
+        "last_180s_usd_per_min": [
+          0.0827917,
+          0.1157583
+        ],
+        "mean_usd_per_min": 0.0990003,
+        "sustainability_range": [
+          1.17,
+          1.35
+        ],
+        "mean_sustainability": 1.2565
+      }
+    },
+    "-2,1": {
+      "current": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "confirm_only": {
+        "no_shrink": 30,
+        "release_after_idle_s": [
+          330,
+          359
+        ],
+        "last_180s_usd_per_min": [
+          0.1157583,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1279835,
+        "sustainability_range": [
+          1.1,
+          1.17
+        ],
+        "mean_sustainability": 1.1168
+      }
+    },
+    "-2,2": {
+      "current": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      }
+    },
+    "-1,0": {
+      "current": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          270,
+          329
+        ],
+        "last_180s_usd_per_min": [
+          0.0827917,
+          0.1157583
+        ],
+        "mean_usd_per_min": 0.0990003,
+        "sustainability_range": [
+          1.17,
+          1.35
+        ],
+        "mean_sustainability": 1.2565
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          270,
+          329
+        ],
+        "last_180s_usd_per_min": [
+          0.0827917,
+          0.1157583
+        ],
+        "mean_usd_per_min": 0.0990003,
+        "sustainability_range": [
+          1.17,
+          1.35
+        ],
+        "mean_sustainability": 1.2565
+      }
+    },
+    "-1,1": {
+      "current": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "gap_confirm": {
+        "no_shrink": 30,
+        "release_after_idle_s": [
+          330,
+          359
+        ],
+        "last_180s_usd_per_min": [
+          0.1157583,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1279835,
+        "sustainability_range": [
+          1.1,
+          1.17
+        ],
+        "mean_sustainability": 1.1168
+      },
+      "confirm_only": {
+        "no_shrink": 30,
+        "release_after_idle_s": [
+          330,
+          359
+        ],
+        "last_180s_usd_per_min": [
+          0.1157583,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1279835,
+        "sustainability_range": [
+          1.1,
+          1.17
+        ],
+        "mean_sustainability": 1.1168
+      }
+    },
+    "-1,2": {
+      "current": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      }
+    },
+    "0,1": {
+      "current": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "gap_confirm": {
+        "no_shrink": 30,
+        "release_after_idle_s": [
+          330,
+          359
+        ],
+        "last_180s_usd_per_min": [
+          0.1157583,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1279835,
+        "sustainability_range": [
+          1.1,
+          1.17
+        ],
+        "mean_sustainability": 1.1168
+      },
+      "confirm_only": {
+        "no_shrink": 30,
+        "release_after_idle_s": [
+          330,
+          359
+        ],
+        "last_180s_usd_per_min": [
+          0.1157583,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1279835,
+        "sustainability_range": [
+          1.1,
+          1.17
+        ],
+        "mean_sustainability": 1.1168
+      }
+    },
+    "0,2": {
+      "current": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "gap_confirm": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "confirm_only": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      }
+    },
+    "1,2": {
+      "current": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "confirm_only": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      }
+    }
+  },
+  "visibility": {
+    "late_requests_90s": {
+      "current": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      }
+    },
+    "late_requests_130s": {
+      "current": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "gap_confirm": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          270,
+          329
+        ],
+        "last_180s_usd_per_min": [
+          0.0827917,
+          0.1157583
+        ],
+        "mean_usd_per_min": 0.0990003,
+        "sustainability_range": [
+          1.17,
+          1.35
+        ],
+        "mean_sustainability": 1.2565
+      }
+    },
+    "missing_health": {
+      "current": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          270,
+          329
+        ],
+        "last_180s_usd_per_min": [
+          0.0827917,
+          0.1157583
+        ],
+        "mean_usd_per_min": 0.0990003,
+        "sustainability_range": [
+          1.17,
+          1.35
+        ],
+        "mean_sustainability": 1.2565
+      }
+    },
+    "two_missing_health": {
+      "current": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "gap_confirm": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "confirm_only": {
+        "no_shrink": 30,
+        "release_after_idle_s": [
+          330,
+          359
+        ],
+        "last_180s_usd_per_min": [
+          0.1157583,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1279835,
+        "sustainability_range": [
+          1.1,
+          1.17
+        ],
+        "mean_sustainability": 1.1168
+      }
+    },
+    "one_healthy": {
+      "current": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          270,
+          329
+        ],
+        "last_180s_usd_per_min": [
+          0.0827917,
+          0.1157583
+        ],
+        "mean_usd_per_min": 0.0990003,
+        "sustainability_range": [
+          1.17,
+          1.35
+        ],
+        "mean_sustainability": 1.2565
+      }
+    },
+    "two_high_errors": {
+      "current": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "gap_confirm": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "confirm_only": {
+        "no_shrink": 30,
+        "release_after_idle_s": [
+          330,
+          359
+        ],
+        "last_180s_usd_per_min": [
+          0.1157583,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1279835,
+        "sustainability_range": [
+          1.1,
+          1.17
+        ],
+        "mean_sustainability": 1.1168
+      }
+    },
+    "two_late_errors": {
+      "current": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "confirm_only": {
+        "no_shrink": 30,
+        "release_after_idle_s": [
+          330,
+          359
+        ],
+        "last_180s_usd_per_min": [
+          0.1157583,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1279835,
+        "sustainability_range": [
+          1.1,
+          1.17
+        ],
+        "mean_sustainability": 1.1168
+      }
+    }
+  },
+  "timing_lag_drain_s": {
+    "0_15": {
+      "current": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          75,
+          134
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.0333417
+        ],
+        "mean_usd_per_min": 0.0333417,
+        "sustainability_range": [
+          1.85,
+          1.85
+        ],
+        "mean_sustainability": 1.85
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          75,
+          134
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.0333417
+        ],
+        "mean_usd_per_min": 0.0333417,
+        "sustainability_range": [
+          1.85,
+          1.85
+        ],
+        "mean_sustainability": 1.85
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          135,
+          194
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.0415833
+        ],
+        "mean_usd_per_min": 0.0343032,
+        "sustainability_range": [
+          1.73,
+          1.85
+        ],
+        "mean_sustainability": 1.836
+      }
+    },
+    "60_30": {
+      "current": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          150,
+          209
+        ],
+        "last_180s_usd_per_min": [
+          0.0333417,
+          0.049825
+        ],
+        "mean_usd_per_min": 0.0373251,
+        "sustainability_range": [
+          1.63,
+          1.85
+        ],
+        "mean_sustainability": 1.7943
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      }
+    },
+    "120_60": {
+      "current": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          240,
+          299
+        ],
+        "last_180s_usd_per_min": [
+          0.0663083,
+          0.099275
+        ],
+        "mean_usd_per_min": 0.0825169,
+        "sustainability_range": [
+          1.25,
+          1.47
+        ],
+        "mean_sustainability": 1.3568
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          240,
+          299
+        ],
+        "last_180s_usd_per_min": [
+          0.0663083,
+          0.099275
+        ],
+        "mean_usd_per_min": 0.0825169,
+        "sustainability_range": [
+          1.25,
+          1.47
+        ],
+        "mean_sustainability": 1.3568
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          300,
+          359
+        ],
+        "last_180s_usd_per_min": [
+          0.099275,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1154836,
+        "sustainability_range": [
+          1.1,
+          1.25
+        ],
+        "mean_sustainability": 1.1725
+      }
+    }
+  },
+  "lookback": {
+    "3": {
+      "current": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "gap_confirm": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "confirm_only": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      }
+    },
+    "4": {
+      "current": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      }
+    },
+    "6": {
+      "current": {
+        "no_shrink": 60,
+        "release_after_idle_s": null,
+        "last_180s_usd_per_min": [
+          0.1322417,
+          0.1322417
+        ],
+        "mean_usd_per_min": 0.1322417,
+        "sustainability_range": [
+          1.1,
+          1.1
+        ],
+        "mean_sustainability": 1.1
+      },
+      "gap_confirm": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      },
+      "confirm_only": {
+        "no_shrink": 0,
+        "release_after_idle_s": [
+          210,
+          269
+        ],
+        "last_180s_usd_per_min": [
+          0.049825,
+          0.0827917
+        ],
+        "mean_usd_per_min": 0.0660336,
+        "sustainability_range": [
+          1.35,
+          1.63
+        ],
+        "mean_sustainability": 1.4823
+      }
+    }
+  },
+  "false_alarms": {
+    "planned": {
+      "trials": 180,
+      "current": 0,
+      "gap_confirm": 0,
+      "confirm_only": 0
+    },
+    "loss_12s": {
+      "trials": 41760,
+      "current": 0,
+      "gap_confirm": 0,
+      "confirm_only": 0
+    }
+  },
+  "underreport_at_high_load": {
+    "single_underreport": {
+      "current": 120,
+      "gap_confirm": 120,
+      "confirm_only": null
+    },
+    "double_underreport": {
+      "current": 120,
+      "gap_confirm": 120,
+      "confirm_only": 180
+    },
+    "missing_then_two_underreports": {
+      "current": null,
+      "gap_confirm": 240,
+      "confirm_only": 240
+    },
+    "unrouted_errors": {
+      "current": null,
+      "gap_confirm": null,
+      "confirm_only": null
+    },
+    "delayed_errors": {
+      "current": 120,
+      "gap_confirm": 120,
+      "confirm_only": null
+    },
+    "one_healthy": {
+      "current": null,
+      "gap_confirm": null,
+      "confirm_only": null
+    },
+    "missing_health": {
+      "current": null,
+      "gap_confirm": null,
+      "confirm_only": null
+    },
+    "seven_healthy_underreport": {
+      "current": 120,
+      "gap_confirm": 120,
+      "confirm_only": null
+    },
+    "zero": {
+      "current": null,
+      "gap_confirm": null,
+      "confirm_only": null
+    }
+  },
+  "notes": [
+    "current는 현재 급감 경보와 20분 저부하 경보다. gap_confirm은 결측 뒤 연속 두 저부하 확인을 추가한다.",
+    "confirm_only는 모든 급감에 두 번의 확인을 요구한다. 후보 둘 다 실제 배포용 수식이 아닌 비교 모형이다.",
+    "첫 저부하 집계를 0, 그 전을 -1로 센다. 빈 지표는 미게시, 0은 실측 0이다. ALB 오류 미게시만 0으로 더한다.",
+    "기본 판정은 마감 후 60초다. 늦은 과거 값은 이후 판정에만 반영한다. 과거 명령을 소급 발령하지 않는다.",
+    "기본 유휴 비용은 명령 30초 뒤 6대 과금 종료를 가정한다. 60개 위상·15개 시차 평균은 발생 확률이 아니다.",
+    "장애는 12초간 모든 요청이 계량에서 빠진다고 가정한다. 오판을 보수적으로 보려고 최소 정상 대수는 8로 둔다.",
+    "장애 반례의 시각은 고부하 정상 집계 종료를 0초로 한 명령 시각이다. null은 발령하지 않았다는 뜻이다.",
+    "실제 CloudWatch의 조회 범위·누락 재평가·ASG 쿨다운·이미 실행한 명령의 취소와 재증설은 검증하지 않았다.",
+    "결측 뒤 두 분 연속 과소 집계로 보조 경보가 오발할 수 있다. 실제 지표 근거 없이 보조 경보를 추가하지 않는다."
+  ]
+}

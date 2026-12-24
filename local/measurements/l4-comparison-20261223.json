@@ -1,0 +1,5739 @@
+{
+  "mode": "local_comparison",
+  "sources": {
+    "focus": {
+      "bundle": "b48eadbd421444a52ebbdac8fea3197fa7c5ecf5a08dfa41763f88234bd2cfdb",
+      "records": 85,
+      "complete": false,
+      "included": 11,
+      "excluded": [
+        "levels-trt-main",
+        "levels-trt-split",
+        "ranked-q0",
+        "ranked-q1",
+        "ranked-q1-split",
+        "trt-graph-main",
+        "trt-graph-split",
+        "trt-hold",
+        "trt-main"
+      ]
+    },
+    "refine": {
+      "bundle": "7edc973ebf5366b55b8c1ff157a09b1b77c5970e4716cb0cf7cf0b0b48cefaa5",
+      "records": 166,
+      "complete": false,
+      "included": 21,
+      "excluded": [
+        "large-short",
+        "large-split",
+        "wide-retry-split"
+      ]
+    },
+    "finish": {
+      "bundle": "ac84d74cc2ffcd02a4cbfff58e4ca60f8768962f860a4a08034e5abef180adf9",
+      "records": 108,
+      "complete": true,
+      "included": 14,
+      "excluded": []
+    },
+    "mixed": {
+      "bundle": "0b768af2a4ce60577d70bbbf588cfd17ba6afcba0dc3bd494946a5db635b060b",
+      "records": 94,
+      "complete": true,
+      "included": 12,
+      "excluded": []
+    },
+    "kernels": {
+      "bundle": "59e2dd12bbb99454f8e5f46baf3e7342244379874dd8e75dc83986dde92f8c16",
+      "records": 75,
+      "complete": false,
+      "included": 6,
+      "excluded": [
+        "search-head-main",
+        "search-one-short",
+        "search-stem-main",
+        "search-three-main",
+        "search-two-split",
+        "search-wide-split"
+      ]
+    },
+    "peaks": {
+      "bundle": "2c44a55e4d863b9d7abb069489296067d2295c2c308453923a4d27d86d1c63a2",
+      "records": 106,
+      "complete": true,
+      "included": 14,
+      "excluded": []
+    },
+    "flow": {
+      "bundle": "f9818dad0270153fdf5a7a8813095a26dfc8c263bec12649aa3808a8966064f4",
+      "records": 131,
+      "complete": true,
+      "included": 18,
+      "excluded": []
+    },
+    "dual": {
+      "bundle": "78a825177c174a8d2b77274863cf968935226c9087188bc21c73daa4150e3e1a",
+      "records": 76,
+      "complete": true,
+      "included": 10,
+      "excluded": []
+    },
+    "surge": {
+      "bundle": "15b3102c099f70bc5a24073fa06ed323f8c601fa586ad603e3092f7f720eae05",
+      "records": 69,
+      "complete": true,
+      "included": 9,
+      "excluded": []
+    }
+  },
+  "by_peak_seconds": {
+    "2": {
+      "policies": 32,
+      "comparable": 17,
+      "most_peak_correct": "refine/scoped-split",
+      "most_transition_correct": "refine/scoped-retry-split",
+      "highest_worst_case": "refine/scoped-split",
+      "fastest_fully_correct_direct": "focus/levels-main",
+      "perfect": []
+    },
+    "10": {
+      "policies": 83,
+      "comparable": 71,
+      "most_peak_correct": "flow/flow-four-wait",
+      "most_transition_correct": "kernels/search-float-main",
+      "highest_worst_case": "surge/surge-fast-trim",
+      "fastest_fully_correct_direct": "dual/dual-head-main",
+      "perfect": []
+    }
+  },
+  "rows": [
+    {
+      "id": "focus/precise-main",
+      "name": "precise",
+      "simulated_mean": [
+        57.794,
+        58.273
+      ],
+      "simulated_worst": 50.36,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 18.5,
+      "batch": 4,
+      "validation_correct": 999,
+      "direct_rate": 15.2405,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 462,
+        "wrong": 1,
+        "failed": 197
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 37,
+        "wrong": 0,
+        "failed": 1463
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 37,
+        "wrong": 0,
+        "failed": 381
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 178,
+        "wrong": 0,
+        "failed": 1874
+      },
+      "http_accuracy": 0.9984399375975039,
+      "http_failed": 2071,
+      "http_wrong": 1,
+      "perfect": false
+    },
+    {
+      "id": "focus/cautious-main",
+      "name": "cautious",
+      "simulated_mean": [
+        60.486,
+        60.966
+      ],
+      "simulated_worst": 52.89,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 26.0,
+      "batch": 4,
+      "validation_correct": 999,
+      "direct_rate": 20.369,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 596,
+        "wrong": 0,
+        "failed": 64
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 52,
+        "wrong": 1,
+        "failed": 1447
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 53,
+        "wrong": 0,
+        "failed": 365
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 230,
+        "wrong": 1,
+        "failed": 1821
+      },
+      "http_accuracy": 0.9987908101571947,
+      "http_failed": 1885,
+      "http_wrong": 1,
+      "perfect": false
+    },
+    {
+      "id": "focus/cautious-hold",
+      "name": "cautious",
+      "simulated_mean": [
+        60.617,
+        61.096
+      ],
+      "simulated_worst": 53.34,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 25.0,
+      "batch": 4,
+      "validation_correct": 999,
+      "direct_rate": 20.369,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 600,
+        "wrong": 1,
+        "failed": 59
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 50,
+        "wrong": 0,
+        "failed": 1450
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 57,
+        "wrong": 0,
+        "failed": 361
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 234,
+        "wrong": 0,
+        "failed": 1818
+      },
+      "http_accuracy": 0.9988023952095808,
+      "http_failed": 1877,
+      "http_wrong": 1,
+      "perfect": false
+    },
+    {
+      "id": "focus/pose32-main",
+      "name": "pose32",
+      "simulated_mean": [
+        60.073,
+        60.553
+      ],
+      "simulated_worst": 54.13,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 25.5,
+      "batch": 4,
+      "validation_correct": 990,
+      "direct_rate": 25.8217,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 650,
+        "wrong": 9,
+        "failed": 1
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 51,
+        "wrong": 2,
+        "failed": 1447
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 60,
+        "wrong": 1,
+        "failed": 357
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 243,
+        "wrong": 5,
+        "failed": 1804
+      },
+      "http_accuracy": 0.9845644983461963,
+      "http_failed": 1805,
+      "http_wrong": 14,
+      "perfect": false
+    },
+    {
+      "id": "focus/detect32-main",
+      "name": "detect32",
+      "simulated_mean": [
+        59.659,
+        60.139
+      ],
+      "simulated_worst": 52.39,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 20.5,
+      "batch": 4,
+      "validation_correct": 999,
+      "direct_rate": 18.4879,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 578,
+        "wrong": 0,
+        "failed": 82
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 41,
+        "wrong": 0,
+        "failed": 1459
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 45,
+        "wrong": 0,
+        "failed": 373
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 209,
+        "wrong": 0,
+        "failed": 1843
+      },
+      "http_accuracy": 1.0,
+      "http_failed": 1925,
+      "http_wrong": 0,
+      "perfect": false
+    },
+    {
+      "id": "focus/weak-main",
+      "name": "weak",
+      "simulated_mean": [
+        62.173,
+        62.654
+      ],
+      "simulated_worst": 54.28,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 30.0,
+      "batch": 4,
+      "validation_correct": 998,
+      "direct_rate": 25.629,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 637,
+        "wrong": 0,
+        "failed": 23
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 60,
+        "wrong": 1,
+        "failed": 1439
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 65,
+        "wrong": 0,
+        "failed": 353
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 259,
+        "wrong": 1,
+        "failed": 1792
+      },
+      "http_accuracy": 0.9988851727982163,
+      "http_failed": 1815,
+      "http_wrong": 1,
+      "perfect": false
+    },
+    {
+      "id": "focus/strict-main",
+      "name": "strict",
+      "simulated_mean": [
+        58.618,
+        59.099
+      ],
+      "simulated_worst": 51.26,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 20.5,
+      "batch": 4,
+      "validation_correct": 999,
+      "direct_rate": 16.725,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 537,
+        "wrong": 1,
+        "failed": 122
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 41,
+        "wrong": 0,
+        "failed": 1459
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 38,
+        "wrong": 0,
+        "failed": 380
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 189,
+        "wrong": 0,
+        "failed": 1863
+      },
+      "http_accuracy": 0.9986244841815681,
+      "http_failed": 1985,
+      "http_wrong": 1,
+      "perfect": false
+    },
+    {
+      "id": "focus/half-main",
+      "name": "half",
+      "simulated_mean": [
+        63.163,
+        63.643
+      ],
+      "simulated_worst": 56.37,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 44.5,
+      "batch": 4,
+      "validation_correct": 989,
+      "direct_rate": 39.2125,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 650,
+        "wrong": 10,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 89,
+        "wrong": 0,
+        "failed": 1411
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 89,
+        "wrong": 0,
+        "failed": 329
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 310,
+        "wrong": 2,
+        "failed": 1740
+      },
+      "http_accuracy": 0.9876543209876543,
+      "http_failed": 1740,
+      "http_wrong": 12,
+      "perfect": false
+    },
+    {
+      "id": "focus/half-hold",
+      "name": "half",
+      "simulated_mean": [
+        62.66,
+        63.14
+      ],
+      "simulated_worst": 56.16,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 40.5,
+      "batch": 4,
+      "validation_correct": 989,
+      "direct_rate": 39.2125,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 650,
+        "wrong": 10,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 81,
+        "wrong": 1,
+        "failed": 1418
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 89,
+        "wrong": 1,
+        "failed": 328
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 302,
+        "wrong": 4,
+        "failed": 1746
+      },
+      "http_accuracy": 0.9855072463768116,
+      "http_failed": 1746,
+      "http_wrong": 14,
+      "perfect": false
+    },
+    {
+      "id": "focus/levels-main",
+      "name": "levels",
+      "simulated_mean": [
+        57.228,
+        57.708
+      ],
+      "simulated_worst": 50.05,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 16.5,
+      "batch": 4,
+      "validation_correct": 1000,
+      "direct_rate": 14.9341,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 454,
+        "wrong": 0,
+        "failed": 206
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 33,
+        "wrong": 0,
+        "failed": 1467
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 33,
+        "wrong": 0,
+        "failed": 385
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 165,
+        "wrong": 0,
+        "failed": 1887
+      },
+      "http_accuracy": 1.0,
+      "http_failed": 2093,
+      "http_wrong": 0,
+      "perfect": false
+    },
+    {
+      "id": "focus/levels-split",
+      "name": "levels",
+      "simulated_mean": [
+        58.615,
+        59.096
+      ],
+      "simulated_worst": 51.35,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 17.0,
+      "batch": 4,
+      "validation_correct": 1000,
+      "direct_rate": 14.9341,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 577,
+        "wrong": 1,
+        "failed": 82
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 34,
+        "wrong": 0,
+        "failed": 1466
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 34,
+        "wrong": 0,
+        "failed": 384
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 185,
+        "wrong": 0,
+        "failed": 1867
+      },
+      "http_accuracy": 0.9986893840104849,
+      "http_failed": 1949,
+      "http_wrong": 1,
+      "perfect": false
+    },
+    {
+      "id": "refine/plain-main",
+      "name": "plain",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 20.5,
+      "batch": 4,
+      "validation_correct": 915,
+      "direct_rate": 39.4804,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 567,
+        "wrong": 60,
+        "failed": 33
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 41,
+        "wrong": 4,
+        "failed": 1455
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 64,
+        "wrong": 5,
+        "failed": 349
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 203,
+        "wrong": 18,
+        "failed": 1831
+      },
+      "http_accuracy": 0.9080188679245284,
+      "http_failed": 1864,
+      "http_wrong": 78,
+      "perfect": false
+    },
+    {
+      "id": "refine/pinned-main",
+      "name": "pinned",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 43.0,
+      "batch": 4,
+      "validation_correct": 915,
+      "direct_rate": 39.8697,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 568,
+        "wrong": 60,
+        "failed": 32
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 86,
+        "wrong": 7,
+        "failed": 1407
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 52,
+        "wrong": 5,
+        "failed": 361
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 237,
+        "wrong": 21,
+        "failed": 1794
+      },
+      "http_accuracy": 0.9085778781038375,
+      "http_failed": 1826,
+      "http_wrong": 81,
+      "perfect": false
+    },
+    {
+      "id": "refine/graphs-main",
+      "name": "graphs",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 58.5,
+      "batch": 4,
+      "validation_correct": 915,
+      "direct_rate": 39.744,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 568,
+        "wrong": 61,
+        "failed": 31
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 117,
+        "wrong": 12,
+        "failed": 1371
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 63,
+        "wrong": 5,
+        "failed": 350
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 278,
+        "wrong": 26,
+        "failed": 1748
+      },
+      "http_accuracy": 0.9067524115755627,
+      "http_failed": 1779,
+      "http_wrong": 87,
+      "perfect": false
+    },
+    {
+      "id": "refine/graphs-split",
+      "name": "graphs",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 60.5,
+      "batch": 4,
+      "validation_correct": 915,
+      "direct_rate": 39.744,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 568,
+        "wrong": 60,
+        "failed": 32
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 121,
+        "wrong": 15,
+        "failed": 1364
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 68,
+        "wrong": 3,
+        "failed": 347
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 287,
+        "wrong": 27,
+        "failed": 1738
+      },
+      "http_accuracy": 0.9076433121019108,
+      "http_failed": 1770,
+      "http_wrong": 87,
+      "perfect": false
+    },
+    {
+      "id": "refine/graphs-short",
+      "name": "graphs",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 51.5,
+      "batch": 4,
+      "validation_correct": 915,
+      "direct_rate": 39.744,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 558,
+        "wrong": 59,
+        "failed": 43
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 103,
+        "wrong": 7,
+        "failed": 1390
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 62,
+        "wrong": 5,
+        "failed": 351
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 256,
+        "wrong": 21,
+        "failed": 1775
+      },
+      "http_accuracy": 0.9105145413870246,
+      "http_failed": 1818,
+      "http_wrong": 80,
+      "perfect": false
+    },
+    {
+      "id": "refine/cautious-main",
+      "name": "cautious",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 31.5,
+      "batch": 4,
+      "validation_correct": 954,
+      "direct_rate": 23.1835,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 589,
+        "wrong": 29,
+        "failed": 42
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 63,
+        "wrong": 2,
+        "failed": 1435
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 36,
+        "wrong": 1,
+        "failed": 381
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 199,
+        "wrong": 7,
+        "failed": 1846
+      },
+      "http_accuracy": 0.9563106796116505,
+      "http_failed": 1888,
+      "http_wrong": 36,
+      "perfect": false
+    },
+    {
+      "id": "refine/cautious-split",
+      "name": "cautious",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 14.0,
+      "batch": 4,
+      "validation_correct": 954,
+      "direct_rate": 23.1835,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 587,
+        "wrong": 29,
+        "failed": 44
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 28,
+        "wrong": 0,
+        "failed": 1472
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 35,
+        "wrong": 2,
+        "failed": 381
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 164,
+        "wrong": 6,
+        "failed": 1882
+      },
+      "http_accuracy": 0.955470737913486,
+      "http_failed": 1926,
+      "http_wrong": 35,
+      "perfect": false
+    },
+    {
+      "id": "refine/weak-main",
+      "name": "weak",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 37.0,
+      "batch": 4,
+      "validation_correct": 950,
+      "direct_rate": 28.6429,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 589,
+        "wrong": 33,
+        "failed": 38
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 74,
+        "wrong": 3,
+        "failed": 1423
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 78,
+        "wrong": 7,
+        "failed": 333
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 254,
+        "wrong": 14,
+        "failed": 1784
+      },
+      "http_accuracy": 0.9471910112359551,
+      "http_failed": 1822,
+      "http_wrong": 47,
+      "perfect": false
+    },
+    {
+      "id": "refine/strict-main",
+      "name": "strict",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 24.5,
+      "batch": 4,
+      "validation_correct": 960,
+      "direct_rate": 20.0231,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 578,
+        "wrong": 24,
+        "failed": 58
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 49,
+        "wrong": 4,
+        "failed": 1447
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 52,
+        "wrong": 1,
+        "failed": 365
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 201,
+        "wrong": 9,
+        "failed": 1842
+      },
+      "http_accuracy": 0.9593596059113301,
+      "http_failed": 1900,
+      "http_wrong": 33,
+      "perfect": false
+    },
+    {
+      "id": "refine/paired-main",
+      "name": "paired",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 12.0,
+      "batch": 4,
+      "validation_correct": 953,
+      "direct_rate": 20.1437,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 567,
+        "wrong": 29,
+        "failed": 64
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 24,
+        "wrong": 1,
+        "failed": 1475
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 28,
+        "wrong": 1,
+        "failed": 389
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 147,
+        "wrong": 6,
+        "failed": 1899
+      },
+      "http_accuracy": 0.9532710280373832,
+      "http_failed": 1963,
+      "http_wrong": 35,
+      "perfect": false
+    },
+    {
+      "id": "refine/wide-main",
+      "name": "wide",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 64.0,
+      "batch": 8,
+      "validation_correct": 916,
+      "direct_rate": 41.2181,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 578,
+        "wrong": 57,
+        "failed": 25
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 128,
+        "wrong": 9,
+        "failed": 1363
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 102,
+        "wrong": 7,
+        "failed": 309
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 342,
+        "wrong": 27,
+        "failed": 1683
+      },
+      "http_accuracy": 0.9163346613545816,
+      "http_failed": 1708,
+      "http_wrong": 84,
+      "perfect": false
+    },
+    {
+      "id": "refine/wide-split",
+      "name": "wide",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 50.0,
+      "batch": 8,
+      "validation_correct": 916,
+      "direct_rate": 41.2181,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 572,
+        "wrong": 58,
+        "failed": 30
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 100,
+        "wrong": 7,
+        "failed": 1393
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 118,
+        "wrong": 3,
+        "failed": 297
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 330,
+        "wrong": 21,
+        "failed": 1701
+      },
+      "http_accuracy": 0.9194699286442406,
+      "http_failed": 1731,
+      "http_wrong": 79,
+      "perfect": false
+    },
+    {
+      "id": "refine/wide-short",
+      "name": "wide",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 54.5,
+      "batch": 8,
+      "validation_correct": 916,
+      "direct_rate": 41.2181,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 563,
+        "wrong": 58,
+        "failed": 39
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 109,
+        "wrong": 7,
+        "failed": 1384
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 52,
+        "wrong": 2,
+        "failed": 364
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 260,
+        "wrong": 19,
+        "failed": 1773
+      },
+      "http_accuracy": 0.9144444444444444,
+      "http_failed": 1812,
+      "http_wrong": 77,
+      "perfect": false
+    },
+    {
+      "id": "refine/wide-retry-main",
+      "name": "wide-retry",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 30.5,
+      "batch": 8,
+      "validation_correct": 959,
+      "direct_rate": 20.7167,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 583,
+        "wrong": 27,
+        "failed": 50
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 61,
+        "wrong": 4,
+        "failed": 1435
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 38,
+        "wrong": 3,
+        "failed": 377
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 212,
+        "wrong": 11,
+        "failed": 1829
+      },
+      "http_accuracy": 0.9543817527010804,
+      "http_failed": 1879,
+      "http_wrong": 38,
+      "perfect": false
+    },
+    {
+      "id": "refine/scoped-main",
+      "name": "scoped",
+      "simulated_mean": [
+        64.355,
+        64.835
+      ],
+      "simulated_worst": 58.25,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 61.0,
+      "batch": 4,
+      "validation_correct": 967,
+      "direct_rate": 59.6482,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 633,
+        "wrong": 27,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 122,
+        "wrong": 3,
+        "failed": 1375
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 131,
+        "wrong": 6,
+        "failed": 281
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 385,
+        "wrong": 11,
+        "failed": 1656
+      },
+      "http_accuracy": 0.9640151515151515,
+      "http_failed": 1656,
+      "http_wrong": 38,
+      "perfect": false
+    },
+    {
+      "id": "refine/scoped-split",
+      "name": "scoped",
+      "simulated_mean": [
+        64.755,
+        65.236
+      ],
+      "simulated_worst": 58.3,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 67.0,
+      "batch": 4,
+      "validation_correct": 967,
+      "direct_rate": 59.6482,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 633,
+        "wrong": 27,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 134,
+        "wrong": 4,
+        "failed": 1362
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 139,
+        "wrong": 4,
+        "failed": 275
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 405,
+        "wrong": 10,
+        "failed": 1637
+      },
+      "http_accuracy": 0.9655813953488372,
+      "http_failed": 1637,
+      "http_wrong": 37,
+      "perfect": false
+    },
+    {
+      "id": "refine/scoped-retry-main",
+      "name": "scoped-retry",
+      "simulated_mean": [
+        60.474,
+        60.953
+      ],
+      "simulated_worst": 54.35,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 35.5,
+      "batch": 4,
+      "validation_correct": 986,
+      "direct_rate": 24.6268,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 632,
+        "wrong": 9,
+        "failed": 19
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 71,
+        "wrong": 2,
+        "failed": 1427
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 59,
+        "wrong": 2,
+        "failed": 357
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 261,
+        "wrong": 5,
+        "failed": 1786
+      },
+      "http_accuracy": 0.9845644983461963,
+      "http_failed": 1805,
+      "http_wrong": 14,
+      "perfect": false
+    },
+    {
+      "id": "refine/scoped-retry-split",
+      "name": "scoped-retry",
+      "simulated_mean": [
+        60.652,
+        61.133
+      ],
+      "simulated_worst": 54.16,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 26.0,
+      "batch": 4,
+      "validation_correct": 986,
+      "direct_rate": 24.6268,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 651,
+        "wrong": 9,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 52,
+        "wrong": 2,
+        "failed": 1446
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 72,
+        "wrong": 2,
+        "failed": 344
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 257,
+        "wrong": 5,
+        "failed": 1790
+      },
+      "http_accuracy": 0.9848156182212582,
+      "http_failed": 1790,
+      "http_wrong": 14,
+      "perfect": false
+    },
+    {
+      "id": "refine/head-main",
+      "name": "head",
+      "simulated_mean": [
+        63.861,
+        64.341
+      ],
+      "simulated_worst": 57.62,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 55.5,
+      "batch": 4,
+      "validation_correct": 979,
+      "direct_rate": 51.9444,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 643,
+        "wrong": 17,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 111,
+        "wrong": 2,
+        "failed": 1387
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 113,
+        "wrong": 4,
+        "failed": 301
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 355,
+        "wrong": 9,
+        "failed": 1688
+      },
+      "http_accuracy": 0.974609375,
+      "http_failed": 1688,
+      "http_wrong": 26,
+      "perfect": false
+    },
+    {
+      "id": "refine/head-split",
+      "name": "head",
+      "simulated_mean": [
+        64.222,
+        64.701
+      ],
+      "simulated_worst": 57.8,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 58.0,
+      "batch": 4,
+      "validation_correct": 979,
+      "direct_rate": 51.9444,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 643,
+        "wrong": 17,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 116,
+        "wrong": 2,
+        "failed": 1382
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 125,
+        "wrong": 1,
+        "failed": 292
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 372,
+        "wrong": 6,
+        "failed": 1674
+      },
+      "http_accuracy": 0.9778420038535646,
+      "http_failed": 1674,
+      "http_wrong": 23,
+      "perfect": false
+    },
+    {
+      "id": "refine/large-main",
+      "name": "large",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 27.0,
+      "batch": 16,
+      "validation_correct": 943,
+      "direct_rate": 35.9345,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 581,
+        "wrong": 38,
+        "failed": 41
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 2,
+        "sent": 1500,
+        "correct": 54,
+        "wrong": 4,
+        "failed": 1442
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 2,
+        "sent": 418,
+        "correct": 80,
+        "wrong": 5,
+        "failed": 333
+      },
+      "independent": {
+        "sent": 2052,
+        "correct": 262,
+        "wrong": 15,
+        "failed": 1775
+      },
+      "http_accuracy": 0.9408482142857143,
+      "http_failed": 1816,
+      "http_wrong": 53,
+      "perfect": false
+    },
+    {
+      "id": "finish/float-main",
+      "name": "float",
+      "simulated_mean": [
+        56.599,
+        57.078
+      ],
+      "simulated_worst": 49.62,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 14.2,
+      "batch": 4,
+      "validation_correct": 1000,
+      "direct_rate": 13.4565,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 423,
+        "wrong": 0,
+        "failed": 237
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 142,
+        "wrong": 0,
+        "failed": 7358
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 143,
+        "wrong": 0,
+        "failed": 1947
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 634,
+        "wrong": 0,
+        "failed": 9488
+      },
+      "http_accuracy": 1.0,
+      "http_failed": 9725,
+      "http_wrong": 0,
+      "perfect": false
+    },
+    {
+      "id": "finish/float-split",
+      "name": "float",
+      "simulated_mean": [
+        56.816,
+        57.296
+      ],
+      "simulated_worst": 49.88,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 14.5,
+      "batch": 4,
+      "validation_correct": 1000,
+      "direct_rate": 13.4565,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 437,
+        "wrong": 0,
+        "failed": 223
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 145,
+        "wrong": 0,
+        "failed": 7355
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 146,
+        "wrong": 0,
+        "failed": 1944
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 651,
+        "wrong": 0,
+        "failed": 9471
+      },
+      "http_accuracy": 1.0,
+      "http_failed": 9694,
+      "http_wrong": 0,
+      "perfect": false
+    },
+    {
+      "id": "finish/float-det-main",
+      "name": "float-det",
+      "simulated_mean": [
+        58.544,
+        59.023
+      ],
+      "simulated_worst": 51.69,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 18.1,
+      "batch": 4,
+      "validation_correct": 995,
+      "direct_rate": 17.3293,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 541,
+        "wrong": 2,
+        "failed": 117
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 181,
+        "wrong": 0,
+        "failed": 7319
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 183,
+        "wrong": 2,
+        "failed": 1905
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 807,
+        "wrong": 3,
+        "failed": 9312
+      },
+      "http_accuracy": 0.9963045084996305,
+      "http_failed": 9429,
+      "http_wrong": 5,
+      "perfect": false
+    },
+    {
+      "id": "finish/float-det-split",
+      "name": "float-det",
+      "simulated_mean": [
+        58.162,
+        58.642
+      ],
+      "simulated_worst": 51.29,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 17.6,
+      "batch": 4,
+      "validation_correct": 995,
+      "direct_rate": 17.3293,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 516,
+        "wrong": 3,
+        "failed": 141
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 176,
+        "wrong": 1,
+        "failed": 7323
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 177,
+        "wrong": 1,
+        "failed": 1912
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 778,
+        "wrong": 3,
+        "failed": 9341
+      },
+      "http_accuracy": 0.9953846153846154,
+      "http_failed": 9482,
+      "http_wrong": 6,
+      "perfect": false
+    },
+    {
+      "id": "finish/float-head-main",
+      "name": "float-head",
+      "simulated_mean": [
+        58.258,
+        58.737
+      ],
+      "simulated_worst": 51.26,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 17.3,
+      "batch": 4,
+      "validation_correct": 997,
+      "direct_rate": 16.5903,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 510,
+        "wrong": 2,
+        "failed": 148
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 173,
+        "wrong": 0,
+        "failed": 7327
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 177,
+        "wrong": 0,
+        "failed": 1913
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 772,
+        "wrong": 1,
+        "failed": 9349
+      },
+      "http_accuracy": 0.9976653696498055,
+      "http_failed": 9497,
+      "http_wrong": 3,
+      "perfect": false
+    },
+    {
+      "id": "finish/float-pose-main",
+      "name": "float-pose",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 28.3,
+      "batch": 4,
+      "validation_correct": 918,
+      "direct_rate": 29.7779,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 599,
+        "wrong": 61,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 283,
+        "wrong": 22,
+        "failed": 7195
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 289,
+        "wrong": 24,
+        "failed": 1777
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1066,
+        "wrong": 84,
+        "failed": 8972
+      },
+      "http_accuracy": 0.919889502762431,
+      "http_failed": 8972,
+      "http_wrong": 145,
+      "perfect": false
+    },
+    {
+      "id": "finish/serial-main",
+      "name": "serial",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 56.2,
+      "batch": 4,
+      "validation_correct": 917,
+      "direct_rate": 59.7516,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 598,
+        "wrong": 62,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 562,
+        "wrong": 48,
+        "failed": 6890
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 569,
+        "wrong": 60,
+        "failed": 1461
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1623,
+        "wrong": 148,
+        "failed": 8351
+      },
+      "http_accuracy": 0.9136157959687371,
+      "http_failed": 8351,
+      "http_wrong": 210,
+      "perfect": false
+    },
+    {
+      "id": "finish/parallel-main",
+      "name": "parallel",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 55.2,
+      "batch": 4,
+      "validation_correct": 917,
+      "direct_rate": 60.5564,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 598,
+        "wrong": 62,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 552,
+        "wrong": 53,
+        "failed": 6895
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 576,
+        "wrong": 61,
+        "failed": 1453
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1620,
+        "wrong": 154,
+        "failed": 8348
+      },
+      "http_accuracy": 0.9112571898110107,
+      "http_failed": 8348,
+      "http_wrong": 216,
+      "perfect": false
+    },
+    {
+      "id": "finish/tf-main",
+      "name": "tf",
+      "simulated_mean": [
+        56.431,
+        56.911
+      ],
+      "simulated_worst": 49.91,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 21.5,
+      "batch": 4,
+      "validation_correct": 993,
+      "direct_rate": 23.0242,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 456,
+        "wrong": 6,
+        "failed": 198
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 215,
+        "wrong": 2,
+        "failed": 7283
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 224,
+        "wrong": 1,
+        "failed": 1865
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 805,
+        "wrong": 5,
+        "failed": 9312
+      },
+      "http_accuracy": 0.9913522012578616,
+      "http_failed": 9510,
+      "http_wrong": 11,
+      "perfect": false
+    },
+    {
+      "id": "finish/tf-split",
+      "name": "tf",
+      "simulated_mean": [
+        53.291,
+        53.772
+      ],
+      "simulated_worst": 47.61,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 9.3,
+      "batch": 4,
+      "validation_correct": 993,
+      "direct_rate": 23.0242,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 352,
+        "wrong": 6,
+        "failed": 302
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 93,
+        "wrong": 0,
+        "failed": 7407
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 118,
+        "wrong": 0,
+        "failed": 1972
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 506,
+        "wrong": 1,
+        "failed": 9615
+      },
+      "http_accuracy": 0.991907514450867,
+      "http_failed": 9917,
+      "http_wrong": 7,
+      "perfect": false
+    },
+    {
+      "id": "finish/control-main",
+      "name": "control",
+      "simulated_mean": [
+        57.308,
+        57.788
+      ],
+      "simulated_worst": 50.36,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 15.3,
+      "batch": 4,
+      "validation_correct": 1000,
+      "direct_rate": 14.9591,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 460,
+        "wrong": 0,
+        "failed": 200
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 153,
+        "wrong": 0,
+        "failed": 7347
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 157,
+        "wrong": 0,
+        "failed": 1933
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 688,
+        "wrong": 0,
+        "failed": 9434
+      },
+      "http_accuracy": 1.0,
+      "http_failed": 9634,
+      "http_wrong": 0,
+      "perfect": false
+    },
+    {
+      "id": "finish/control-split",
+      "name": "control",
+      "simulated_mean": [
+        57.934,
+        58.413
+      ],
+      "simulated_worst": 50.93,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 16.1,
+      "batch": 4,
+      "validation_correct": 1000,
+      "direct_rate": 14.9591,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 496,
+        "wrong": 1,
+        "failed": 163
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 161,
+        "wrong": 0,
+        "failed": 7339
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 162,
+        "wrong": 0,
+        "failed": 1928
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 736,
+        "wrong": 0,
+        "failed": 9386
+      },
+      "http_accuracy": 0.9991889699918897,
+      "http_failed": 9549,
+      "http_wrong": 1,
+      "perfect": false
+    },
+    {
+      "id": "finish/ranked-zero-main",
+      "name": "ranked-zero",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 57.0,
+      "batch": 4,
+      "validation_correct": 921,
+      "direct_rate": 59.6308,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 604,
+        "wrong": 56,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 570,
+        "wrong": 47,
+        "failed": 6883
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 580,
+        "wrong": 48,
+        "failed": 1462
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1648,
+        "wrong": 129,
+        "failed": 8345
+      },
+      "http_accuracy": 0.924086992203529,
+      "http_failed": 8345,
+      "http_wrong": 185,
+      "perfect": false
+    },
+    {
+      "id": "finish/levels-zero-main",
+      "name": "levels-zero",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 57.4,
+      "batch": 4,
+      "validation_correct": 917,
+      "direct_rate": 59.3202,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 598,
+        "wrong": 62,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 574,
+        "wrong": 47,
+        "failed": 6879
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 573,
+        "wrong": 67,
+        "failed": 1450
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1639,
+        "wrong": 154,
+        "failed": 8329
+      },
+      "http_accuracy": 0.911944557684468,
+      "http_failed": 8329,
+      "http_wrong": 216,
+      "perfect": false
+    },
+    {
+      "id": "mixed/math-spatial-main",
+      "name": "math-spatial",
+      "simulated_mean": [
+        61.176,
+        61.656
+      ],
+      "simulated_worst": 53.94,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 21.7,
+      "batch": 4,
+      "validation_correct": 999,
+      "direct_rate": 21.9067,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 639,
+        "wrong": 1,
+        "failed": 20
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 217,
+        "wrong": 0,
+        "failed": 7283
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 229,
+        "wrong": 0,
+        "failed": 1861
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 965,
+        "wrong": 0,
+        "failed": 9157
+      },
+      "http_accuracy": 0.9993769470404984,
+      "http_failed": 9177,
+      "http_wrong": 1,
+      "perfect": false
+    },
+    {
+      "id": "mixed/math-features-main",
+      "name": "math-features",
+      "simulated_mean": [
+        61.194,
+        61.674
+      ],
+      "simulated_worst": 54.08,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 24.8,
+      "batch": 4,
+      "validation_correct": 994,
+      "direct_rate": 24.2157,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 652,
+        "wrong": 6,
+        "failed": 2
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 248,
+        "wrong": 1,
+        "failed": 7251
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 256,
+        "wrong": 1,
+        "failed": 1833
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1033,
+        "wrong": 4,
+        "failed": 9085
+      },
+      "http_accuracy": 0.9941002949852508,
+      "http_failed": 9087,
+      "http_wrong": 10,
+      "perfect": false
+    },
+    {
+      "id": "mixed/math-late-main",
+      "name": "math-late",
+      "simulated_mean": [
+        59.73,
+        60.211
+      ],
+      "simulated_worst": 53.3,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 22.5,
+      "batch": 4,
+      "validation_correct": 993,
+      "direct_rate": 21.5363,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 636,
+        "wrong": 5,
+        "failed": 19
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 225,
+        "wrong": 0,
+        "failed": 7275
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 226,
+        "wrong": 7,
+        "failed": 1857
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 970,
+        "wrong": 9,
+        "failed": 9143
+      },
+      "http_accuracy": 0.991358024691358,
+      "http_failed": 9162,
+      "http_wrong": 14,
+      "perfect": false
+    },
+    {
+      "id": "mixed/math-tuned-main",
+      "name": "math-tuned",
+      "simulated_mean": [
+        57.673,
+        58.153
+      ],
+      "simulated_worst": 50.66,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 16.1,
+      "batch": 4,
+      "validation_correct": 999,
+      "direct_rate": 15.4658,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 480,
+        "wrong": 0,
+        "failed": 180
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 161,
+        "wrong": 0,
+        "failed": 7339
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 161,
+        "wrong": 0,
+        "failed": 1929
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 718,
+        "wrong": 0,
+        "failed": 9404
+      },
+      "http_accuracy": 1.0,
+      "http_failed": 9584,
+      "http_wrong": 0,
+      "perfect": false
+    },
+    {
+      "id": "mixed/stem-det-main",
+      "name": "stem-det",
+      "simulated_mean": [
+        63.041,
+        63.522
+      ],
+      "simulated_worst": 56.82,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 48.4,
+      "batch": 4,
+      "validation_correct": 975,
+      "direct_rate": 48.9304,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 640,
+        "wrong": 20,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 484,
+        "wrong": 9,
+        "failed": 7007
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 500,
+        "wrong": 9,
+        "failed": 1581
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1506,
+        "wrong": 28,
+        "failed": 8588
+      },
+      "http_accuracy": 0.9781221513217867,
+      "http_failed": 8588,
+      "http_wrong": 48,
+      "perfect": false
+    },
+    {
+      "id": "mixed/norm-det-main",
+      "name": "norm-det",
+      "simulated_mean": [
+        63.369,
+        63.849
+      ],
+      "simulated_worst": 57.22,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 51.1,
+      "batch": 4,
+      "validation_correct": 980,
+      "direct_rate": 51.3171,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 644,
+        "wrong": 16,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 511,
+        "wrong": 6,
+        "failed": 6983
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 536,
+        "wrong": 9,
+        "failed": 1545
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1569,
+        "wrong": 25,
+        "failed": 8528
+      },
+      "http_accuracy": 0.981810115350488,
+      "http_failed": 8528,
+      "http_wrong": 41,
+      "perfect": false
+    },
+    {
+      "id": "mixed/stem-both-main",
+      "name": "stem-both",
+      "simulated_mean": [
+        62.805,
+        63.285
+      ],
+      "simulated_worst": 56.69,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 47.4,
+      "batch": 4,
+      "validation_correct": 976,
+      "direct_rate": 48.3299,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 641,
+        "wrong": 19,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 474,
+        "wrong": 11,
+        "failed": 7015
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 485,
+        "wrong": 13,
+        "failed": 1592
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1480,
+        "wrong": 35,
+        "failed": 8607
+      },
+      "http_accuracy": 0.9751724137931035,
+      "http_failed": 8607,
+      "http_wrong": 54,
+      "perfect": false
+    },
+    {
+      "id": "mixed/norm-both-main",
+      "name": "norm-both",
+      "simulated_mean": [
+        63.258,
+        63.739
+      ],
+      "simulated_worst": 57.08,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 50.6,
+      "batch": 4,
+      "validation_correct": 976,
+      "direct_rate": 51.2002,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 642,
+        "wrong": 18,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 506,
+        "wrong": 7,
+        "failed": 6987
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 534,
+        "wrong": 11,
+        "failed": 1545
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1559,
+        "wrong": 31,
+        "failed": 8532
+      },
+      "http_accuracy": 0.9782222222222222,
+      "http_failed": 8532,
+      "http_wrong": 49,
+      "perfect": false
+    },
+    {
+      "id": "mixed/stem-accurate-main",
+      "name": "stem-accurate",
+      "simulated_mean": [
+        62.225,
+        62.705
+      ],
+      "simulated_worst": 56.08,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 41.1,
+      "batch": 4,
+      "validation_correct": 980,
+      "direct_rate": 41.3809,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 643,
+        "wrong": 17,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 411,
+        "wrong": 10,
+        "failed": 7079
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 430,
+        "wrong": 10,
+        "failed": 1650
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1367,
+        "wrong": 26,
+        "failed": 8729
+      },
+      "http_accuracy": 0.9790550414028252,
+      "http_failed": 8729,
+      "http_wrong": 43,
+      "perfect": false
+    },
+    {
+      "id": "mixed/stem-accurate-split",
+      "name": "stem-accurate",
+      "simulated_mean": [
+        62.343,
+        62.823
+      ],
+      "simulated_worst": 56.26,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 42.6,
+      "batch": 4,
+      "validation_correct": 980,
+      "direct_rate": 41.3809,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 643,
+        "wrong": 17,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 426,
+        "wrong": 10,
+        "failed": 7064
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 447,
+        "wrong": 11,
+        "failed": 1632
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1399,
+        "wrong": 27,
+        "failed": 8696
+      },
+      "http_accuracy": 0.9789069990412272,
+      "http_failed": 8696,
+      "http_wrong": 44,
+      "perfect": false
+    },
+    {
+      "id": "mixed/stem-retry-main",
+      "name": "stem-retry",
+      "simulated_mean": [
+        59.344,
+        59.824
+      ],
+      "simulated_worst": 52.64,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 22.3,
+      "batch": 4,
+      "validation_correct": 994,
+      "direct_rate": 20.2791,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 595,
+        "wrong": 4,
+        "failed": 61
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 223,
+        "wrong": 3,
+        "failed": 7274
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 202,
+        "wrong": 3,
+        "failed": 1885
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 925,
+        "wrong": 10,
+        "failed": 9187
+      },
+      "http_accuracy": 0.9908735332464146,
+      "http_failed": 9248,
+      "http_wrong": 14,
+      "perfect": false
+    },
+    {
+      "id": "mixed/stem-retry-split",
+      "name": "stem-retry",
+      "simulated_mean": [
+        60.056,
+        60.535
+      ],
+      "simulated_worst": 53.0,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 20.9,
+      "batch": 4,
+      "validation_correct": 994,
+      "direct_rate": 20.2791,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 618,
+        "wrong": 2,
+        "failed": 40
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 209,
+        "wrong": 0,
+        "failed": 7291
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 233,
+        "wrong": 1,
+        "failed": 1856
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 947,
+        "wrong": 5,
+        "failed": 9170
+      },
+      "http_accuracy": 0.9955470737913485,
+      "http_failed": 9210,
+      "http_wrong": 7,
+      "perfect": false
+    },
+    {
+      "id": "kernels/search-one-main",
+      "name": "search-one",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 17,
+      "comparable": false,
+      "peak_correct_per_s": 63.8,
+      "batch": 4,
+      "validation_correct": 959,
+      "direct_rate": 65.9589,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 631,
+        "wrong": 29,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 638,
+        "wrong": 28,
+        "failed": 6834
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 688,
+        "wrong": 34,
+        "failed": 1368
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1841,
+        "wrong": 79,
+        "failed": 8202
+      },
+      "http_accuracy": 0.958139534883721,
+      "http_failed": 8202,
+      "http_wrong": 108,
+      "perfect": false
+    },
+    {
+      "id": "kernels/search-one-split",
+      "name": "search-one",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 4,
+      "comparable": false,
+      "peak_correct_per_s": 67.6,
+      "batch": 4,
+      "validation_correct": 959,
+      "direct_rate": 65.9589,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 631,
+        "wrong": 29,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 676,
+        "wrong": 39,
+        "failed": 6785
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 749,
+        "wrong": 32,
+        "failed": 1309
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1940,
+        "wrong": 88,
+        "failed": 8094
+      },
+      "http_accuracy": 0.9564732142857143,
+      "http_failed": 8094,
+      "http_wrong": 117,
+      "perfect": false
+    },
+    {
+      "id": "kernels/search-two-main",
+      "name": "search-two",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 65.4,
+      "batch": 4,
+      "validation_correct": 953,
+      "direct_rate": 65.6095,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 625,
+        "wrong": 35,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 654,
+        "wrong": 27,
+        "failed": 6819
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 689,
+        "wrong": 43,
+        "failed": 1358
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1852,
+        "wrong": 93,
+        "failed": 8177
+      },
+      "http_accuracy": 0.9508637236084453,
+      "http_failed": 8177,
+      "http_wrong": 128,
+      "perfect": false
+    },
+    {
+      "id": "kernels/search-wide-main",
+      "name": "search-wide",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 64.2,
+      "batch": 8,
+      "validation_correct": 956,
+      "direct_rate": 64.0084,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 627,
+        "wrong": 33,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 642,
+        "wrong": 31,
+        "failed": 6827
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 681,
+        "wrong": 39,
+        "failed": 1370
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1838,
+        "wrong": 87,
+        "failed": 8197
+      },
+      "http_accuracy": 0.9535783365570599,
+      "http_failed": 8197,
+      "http_wrong": 120,
+      "perfect": false
+    },
+    {
+      "id": "kernels/search-small-main",
+      "name": "search-small",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 0,
+      "comparable": false,
+      "peak_correct_per_s": 61.6,
+      "batch": 4,
+      "validation_correct": 947,
+      "direct_rate": 64.6101,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 622,
+        "wrong": 38,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 616,
+        "wrong": 42,
+        "failed": 6842
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 655,
+        "wrong": 36,
+        "failed": 1399
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1778,
+        "wrong": 103,
+        "failed": 8241
+      },
+      "http_accuracy": 0.9445100354191264,
+      "http_failed": 8241,
+      "http_wrong": 141,
+      "perfect": false
+    },
+    {
+      "id": "kernels/search-float-main",
+      "name": "search-float",
+      "simulated_mean": [
+        63.087,
+        63.407
+      ],
+      "simulated_worst": 54.21,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 25.0,
+      "batch": 4,
+      "validation_correct": 1000,
+      "direct_rate": 23.9979,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 250,
+        "wrong": 0,
+        "failed": 7250
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 253,
+        "wrong": 0,
+        "failed": 1837
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1035,
+        "wrong": 0,
+        "failed": 9087
+      },
+      "http_accuracy": 1.0,
+      "http_failed": 9087,
+      "http_wrong": 0,
+      "perfect": false
+    },
+    {
+      "id": "peaks/peak-off-main",
+      "name": "peak-off",
+      "simulated_mean": [
+        62.685,
+        63.166
+      ],
+      "simulated_worst": 56.03,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 39.8,
+      "batch": 4,
+      "validation_correct": 989,
+      "direct_rate": 40.8808,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 650,
+        "wrong": 10,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 398,
+        "wrong": 3,
+        "failed": 7099
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 423,
+        "wrong": 4,
+        "failed": 1663
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1349,
+        "wrong": 11,
+        "failed": 8762
+      },
+      "http_accuracy": 0.9896039603960396,
+      "http_failed": 8762,
+      "http_wrong": 21,
+      "perfect": false
+    },
+    {
+      "id": "peaks/peak-off-short",
+      "name": "peak-off",
+      "simulated_mean": [
+        62.663,
+        63.144
+      ],
+      "simulated_worst": 56.7,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 36.7,
+      "batch": 4,
+      "validation_correct": 989,
+      "direct_rate": 40.8808,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 648,
+        "wrong": 10,
+        "failed": 2
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 367,
+        "wrong": 3,
+        "failed": 7130
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 360,
+        "wrong": 4,
+        "failed": 1726
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1255,
+        "wrong": 11,
+        "failed": 8856
+      },
+      "http_accuracy": 0.989085239085239,
+      "http_failed": 8858,
+      "http_wrong": 21,
+      "perfect": false
+    },
+    {
+      "id": "peaks/peak-low-main",
+      "name": "peak-low",
+      "simulated_mean": [
+        63.996,
+        64.317
+      ],
+      "simulated_worst": 55.3,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 34.7,
+      "batch": 4,
+      "validation_correct": 998,
+      "direct_rate": 34.0558,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 347,
+        "wrong": 2,
+        "failed": 7151
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 353,
+        "wrong": 0,
+        "failed": 1737
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1231,
+        "wrong": 3,
+        "failed": 8888
+      },
+      "http_accuracy": 0.9984160506863781,
+      "http_failed": 8888,
+      "http_wrong": 3,
+      "perfect": false
+    },
+    {
+      "id": "peaks/peak-near-main",
+      "name": "peak-near",
+      "simulated_mean": [
+        63.41,
+        63.73
+      ],
+      "simulated_worst": 54.97,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 34.8,
+      "batch": 4,
+      "validation_correct": 998,
+      "direct_rate": 33.7232,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 656,
+        "wrong": 1,
+        "failed": 3
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 348,
+        "wrong": 1,
+        "failed": 7151
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 333,
+        "wrong": 0,
+        "failed": 1757
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1211,
+        "wrong": 3,
+        "failed": 8908
+      },
+      "http_accuracy": 0.9978621058257616,
+      "http_failed": 8911,
+      "http_wrong": 4,
+      "perfect": false
+    },
+    {
+      "id": "peaks/peak-balanced-main",
+      "name": "peak-balanced",
+      "simulated_mean": [
+        63.605,
+        63.925
+      ],
+      "simulated_worst": 54.94,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 31.2,
+      "batch": 4,
+      "validation_correct": 998,
+      "direct_rate": 31.8342,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 656,
+        "wrong": 0,
+        "failed": 4
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 312,
+        "wrong": 1,
+        "failed": 7187
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 329,
+        "wrong": 0,
+        "failed": 1761
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1172,
+        "wrong": 2,
+        "failed": 8948
+      },
+      "http_accuracy": 0.9989071038251366,
+      "http_failed": 8952,
+      "http_wrong": 2,
+      "perfect": false
+    },
+    {
+      "id": "peaks/peak-balanced-short",
+      "name": "peak-balanced",
+      "simulated_mean": [
+        62.709,
+        63.188
+      ],
+      "simulated_worst": 55.6,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 30.4,
+      "batch": 4,
+      "validation_correct": 998,
+      "direct_rate": 31.8342,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 638,
+        "wrong": 0,
+        "failed": 22
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 304,
+        "wrong": 1,
+        "failed": 7195
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 306,
+        "wrong": 0,
+        "failed": 1784
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1136,
+        "wrong": 2,
+        "failed": 8984
+      },
+      "http_accuracy": 0.9988738738738738,
+      "http_failed": 9006,
+      "http_wrong": 2,
+      "perfect": false
+    },
+    {
+      "id": "peaks/peak-margin-main",
+      "name": "peak-margin",
+      "simulated_mean": [
+        62.291,
+        62.771
+      ],
+      "simulated_worst": 54.58,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 29.2,
+      "batch": 4,
+      "validation_correct": 999,
+      "direct_rate": 28.9259,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 652,
+        "wrong": 0,
+        "failed": 8
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 292,
+        "wrong": 1,
+        "failed": 7207
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 299,
+        "wrong": 0,
+        "failed": 1791
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1123,
+        "wrong": 1,
+        "failed": 8998
+      },
+      "http_accuracy": 0.9994369369369369,
+      "http_failed": 9006,
+      "http_wrong": 1,
+      "perfect": false
+    },
+    {
+      "id": "peaks/peak-margin-short",
+      "name": "peak-margin",
+      "simulated_mean": [
+        62.203,
+        62.683
+      ],
+      "simulated_worst": 55.03,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 25.7,
+      "batch": 4,
+      "validation_correct": 999,
+      "direct_rate": 28.9259,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 626,
+        "wrong": 0,
+        "failed": 34
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 257,
+        "wrong": 0,
+        "failed": 7243
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 267,
+        "wrong": 0,
+        "failed": 1823
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1046,
+        "wrong": 0,
+        "failed": 9076
+      },
+      "http_accuracy": 1.0,
+      "http_failed": 9110,
+      "http_wrong": 0,
+      "perfect": false
+    },
+    {
+      "id": "peaks/peak-margin-buffer",
+      "name": "peak-margin",
+      "simulated_mean": [
+        62.543,
+        62.863
+      ],
+      "simulated_worst": 53.53,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 30.5,
+      "batch": 4,
+      "validation_correct": 999,
+      "direct_rate": 28.9259,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 305,
+        "wrong": 0,
+        "failed": 7195
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 305,
+        "wrong": 0,
+        "failed": 1785
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1142,
+        "wrong": 0,
+        "failed": 8980
+      },
+      "http_accuracy": 1.0,
+      "http_failed": 8980,
+      "http_wrong": 0,
+      "perfect": false
+    },
+    {
+      "id": "peaks/peak-motion-main",
+      "name": "peak-motion",
+      "simulated_mean": [
+        62.63,
+        63.11
+      ],
+      "simulated_worst": 54.62,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 29.7,
+      "batch": 4,
+      "validation_correct": 998,
+      "direct_rate": 31.0031,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 656,
+        "wrong": 0,
+        "failed": 4
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 297,
+        "wrong": 2,
+        "failed": 7201
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 329,
+        "wrong": 0,
+        "failed": 1761
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1157,
+        "wrong": 3,
+        "failed": 8962
+      },
+      "http_accuracy": 0.9983480176211453,
+      "http_failed": 8966,
+      "http_wrong": 3,
+      "perfect": false
+    },
+    {
+      "id": "peaks/peak-guard-main",
+      "name": "peak-guard",
+      "simulated_mean": [
+        61.87,
+        62.35
+      ],
+      "simulated_worst": 54.21,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 26.9,
+      "batch": 4,
+      "validation_correct": 999,
+      "direct_rate": 26.0539,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 644,
+        "wrong": 0,
+        "failed": 16
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 269,
+        "wrong": 0,
+        "failed": 7231
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 273,
+        "wrong": 0,
+        "failed": 1817
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1074,
+        "wrong": 0,
+        "failed": 9048
+      },
+      "http_accuracy": 1.0,
+      "http_failed": 9064,
+      "http_wrong": 0,
+      "perfect": false
+    },
+    {
+      "id": "peaks/peak-guard-short",
+      "name": "peak-guard",
+      "simulated_mean": [
+        61.567,
+        62.047
+      ],
+      "simulated_worst": 54.18,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 23.8,
+      "batch": 4,
+      "validation_correct": 999,
+      "direct_rate": 26.0539,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 609,
+        "wrong": 0,
+        "failed": 51
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 238,
+        "wrong": 1,
+        "failed": 7261
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 239,
+        "wrong": 1,
+        "failed": 1850
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 982,
+        "wrong": 2,
+        "failed": 9138
+      },
+      "http_accuracy": 0.9987445072190835,
+      "http_failed": 9189,
+      "http_wrong": 2,
+      "perfect": false
+    },
+    {
+      "id": "peaks/peak-guard-buffer",
+      "name": "peak-guard",
+      "simulated_mean": [
+        62.078,
+        62.398
+      ],
+      "simulated_worst": 53.11,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 26.0,
+      "batch": 4,
+      "validation_correct": 999,
+      "direct_rate": 26.0539,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 260,
+        "wrong": 1,
+        "failed": 7239
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 277,
+        "wrong": 0,
+        "failed": 1813
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1069,
+        "wrong": 1,
+        "failed": 9052
+      },
+      "http_accuracy": 0.999421965317919,
+      "http_failed": 9052,
+      "http_wrong": 1,
+      "perfect": false
+    },
+    {
+      "id": "peaks/peak-broad-main",
+      "name": "peak-broad",
+      "simulated_mean": [
+        57.252,
+        57.733
+      ],
+      "simulated_worst": 50.38,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 14.1,
+      "batch": 4,
+      "validation_correct": 1000,
+      "direct_rate": 15.3539,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 480,
+        "wrong": 0,
+        "failed": 180
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 141,
+        "wrong": 0,
+        "failed": 7359
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 157,
+        "wrong": 0,
+        "failed": 1933
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 688,
+        "wrong": 0,
+        "failed": 9434
+      },
+      "http_accuracy": 1.0,
+      "http_failed": 9614,
+      "http_wrong": 0,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-four-main",
+      "name": "flow-four",
+      "simulated_mean": [
+        60.068,
+        60.707
+      ],
+      "simulated_worst": 56.53,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 66.1,
+      "batch": 4,
+      "validation_correct": 958,
+      "direct_rate": 68.0989,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 629,
+        "wrong": 31,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 661,
+        "wrong": 24,
+        "failed": 6815
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 724,
+        "wrong": 32,
+        "failed": 1334
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1897,
+        "wrong": 76,
+        "failed": 8149
+      },
+      "http_accuracy": 0.9593619445499431,
+      "http_failed": 8149,
+      "http_wrong": 107,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-four-split",
+      "name": "flow-four",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 2,
+      "comparable": false,
+      "peak_correct_per_s": 68.4,
+      "batch": 4,
+      "validation_correct": 958,
+      "direct_rate": 68.0989,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 629,
+        "wrong": 31,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 684,
+        "wrong": 33,
+        "failed": 6783
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 785,
+        "wrong": 38,
+        "failed": 1267
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1981,
+        "wrong": 91,
+        "failed": 8050
+      },
+      "http_accuracy": 0.9553440702781845,
+      "http_failed": 8050,
+      "http_wrong": 122,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-four-wait",
+      "name": "flow-four",
+      "simulated_mean": [
+        60.325,
+        60.965
+      ],
+      "simulated_worst": 56.76,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 70.1,
+      "batch": 4,
+      "validation_correct": 958,
+      "direct_rate": 68.0989,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 629,
+        "wrong": 31,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 701,
+        "wrong": 24,
+        "failed": 6775
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 765,
+        "wrong": 32,
+        "failed": 1293
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1978,
+        "wrong": 76,
+        "failed": 8068
+      },
+      "http_accuracy": 0.9605747973470892,
+      "http_failed": 8068,
+      "http_wrong": 107,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-four-buffer",
+      "name": "flow-four",
+      "simulated_mean": null,
+      "simulated_worst": null,
+      "cases": 20,
+      "eligible": 1,
+      "comparable": false,
+      "peak_correct_per_s": 72.1,
+      "batch": 4,
+      "validation_correct": 958,
+      "direct_rate": 68.0989,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 629,
+        "wrong": 31,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 721,
+        "wrong": 34,
+        "failed": 6745
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 794,
+        "wrong": 41,
+        "failed": 1255
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 2027,
+        "wrong": 95,
+        "failed": 8000
+      },
+      "http_accuracy": 0.9547088425593099,
+      "http_failed": 8000,
+      "http_wrong": 126,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-head-main",
+      "name": "flow-head",
+      "simulated_mean": [
+        63.691,
+        64.171
+      ],
+      "simulated_worst": 57.55,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 52.2,
+      "batch": 4,
+      "validation_correct": 981,
+      "direct_rate": 52.268,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 644,
+        "wrong": 16,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 522,
+        "wrong": 11,
+        "failed": 6967
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 552,
+        "wrong": 9,
+        "failed": 1529
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1599,
+        "wrong": 27,
+        "failed": 8496
+      },
+      "http_accuracy": 0.9811898512685914,
+      "http_failed": 8496,
+      "http_wrong": 43,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-head-split",
+      "name": "flow-head",
+      "simulated_mean": [
+        64.1,
+        64.58
+      ],
+      "simulated_worst": 57.91,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 56.0,
+      "batch": 4,
+      "validation_correct": 981,
+      "direct_rate": 52.268,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 644,
+        "wrong": 16,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 560,
+        "wrong": 7,
+        "failed": 6933
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 599,
+        "wrong": 9,
+        "failed": 1482
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1684,
+        "wrong": 23,
+        "failed": 8415
+      },
+      "http_accuracy": 0.9835234474017744,
+      "http_failed": 8415,
+      "http_wrong": 39,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-head-wait",
+      "name": "flow-head",
+      "simulated_mean": [
+        63.976,
+        64.456
+      ],
+      "simulated_worst": 57.85,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 56.2,
+      "batch": 4,
+      "validation_correct": 981,
+      "direct_rate": 52.268,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 644,
+        "wrong": 16,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 562,
+        "wrong": 10,
+        "failed": 6928
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 589,
+        "wrong": 15,
+        "failed": 1486
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1676,
+        "wrong": 32,
+        "failed": 8414
+      },
+      "http_accuracy": 0.9797297297297297,
+      "http_failed": 8414,
+      "http_wrong": 48,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-pair-main",
+      "name": "flow-pair",
+      "simulated_mean": [
+        64.203,
+        64.683
+      ],
+      "simulated_worst": 58.28,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 47.6,
+      "batch": 2,
+      "validation_correct": 979,
+      "direct_rate": 49.4659,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 645,
+        "wrong": 15,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 476,
+        "wrong": 16,
+        "failed": 7008
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 513,
+        "wrong": 10,
+        "failed": 1567
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1511,
+        "wrong": 36,
+        "failed": 8575
+      },
+      "http_accuracy": 0.9768917082011781,
+      "http_failed": 8575,
+      "http_wrong": 51,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-pair-split",
+      "name": "flow-pair",
+      "simulated_mean": [
+        64.541,
+        65.022
+      ],
+      "simulated_worst": 58.66,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 50.1,
+      "batch": 2,
+      "validation_correct": 979,
+      "direct_rate": 49.4659,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 645,
+        "wrong": 15,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 501,
+        "wrong": 12,
+        "failed": 6987
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 548,
+        "wrong": 12,
+        "failed": 1530
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1571,
+        "wrong": 34,
+        "failed": 8517
+      },
+      "http_accuracy": 0.9783664459161148,
+      "http_failed": 8517,
+      "http_wrong": 49,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-pair-wait",
+      "name": "flow-pair",
+      "simulated_mean": [
+        64.831,
+        65.311
+      ],
+      "simulated_worst": 58.86,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 53.1,
+      "batch": 2,
+      "validation_correct": 979,
+      "direct_rate": 49.4659,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 645,
+        "wrong": 15,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 531,
+        "wrong": 13,
+        "failed": 6956
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 580,
+        "wrong": 6,
+        "failed": 1504
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1633,
+        "wrong": 29,
+        "failed": 8460
+      },
+      "http_accuracy": 0.9810508182601206,
+      "http_failed": 8460,
+      "http_wrong": 44,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-wide-main",
+      "name": "flow-wide",
+      "simulated_mean": [
+        62.265,
+        62.905
+      ],
+      "simulated_worst": 56.22,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 52.7,
+      "batch": 8,
+      "validation_correct": 974,
+      "direct_rate": 50.1417,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 638,
+        "wrong": 22,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 527,
+        "wrong": 10,
+        "failed": 6963
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 548,
+        "wrong": 17,
+        "failed": 1525
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1597,
+        "wrong": 37,
+        "failed": 8488
+      },
+      "http_accuracy": 0.9742807323452485,
+      "http_failed": 8488,
+      "http_wrong": 59,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-wide-split",
+      "name": "flow-wide",
+      "simulated_mean": [
+        62.386,
+        63.026
+      ],
+      "simulated_worst": 56.28,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 56.5,
+      "batch": 8,
+      "validation_correct": 974,
+      "direct_rate": 50.1417,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 638,
+        "wrong": 22,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 565,
+        "wrong": 15,
+        "failed": 6920
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 559,
+        "wrong": 22,
+        "failed": 1509
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1646,
+        "wrong": 47,
+        "failed": 8429
+      },
+      "http_accuracy": 0.9706757331066723,
+      "http_failed": 8429,
+      "http_wrong": 69,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-wide-wait",
+      "name": "flow-wide",
+      "simulated_mean": [
+        62.275,
+        62.914
+      ],
+      "simulated_worst": 56.22,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 53.9,
+      "batch": 8,
+      "validation_correct": 974,
+      "direct_rate": 50.1417,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 638,
+        "wrong": 22,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 539,
+        "wrong": 15,
+        "failed": 6946
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 563,
+        "wrong": 13,
+        "failed": 1514
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1624,
+        "wrong": 38,
+        "failed": 8460
+      },
+      "http_accuracy": 0.9741602067183462,
+      "http_failed": 8460,
+      "http_wrong": 60,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-wide-buffer",
+      "name": "flow-wide",
+      "simulated_mean": [
+        61.505,
+        62.145
+      ],
+      "simulated_worst": 55.39,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 52.2,
+      "batch": 8,
+      "validation_correct": 974,
+      "direct_rate": 50.1417,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 638,
+        "wrong": 22,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 522,
+        "wrong": 10,
+        "failed": 6968
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 536,
+        "wrong": 12,
+        "failed": 1542
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1580,
+        "wrong": 32,
+        "failed": 8510
+      },
+      "http_accuracy": 0.9762323943661971,
+      "http_failed": 8510,
+      "http_wrong": 54,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-large-main",
+      "name": "flow-large",
+      "simulated_mean": [
+        61.242,
+        61.722
+      ],
+      "simulated_worst": 54.96,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 50.6,
+      "batch": 16,
+      "validation_correct": 975,
+      "direct_rate": 47.9239,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 638,
+        "wrong": 22,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 506,
+        "wrong": 19,
+        "failed": 6975
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 537,
+        "wrong": 11,
+        "failed": 1542
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1568,
+        "wrong": 37,
+        "failed": 8517
+      },
+      "http_accuracy": 0.9739514348785872,
+      "http_failed": 8517,
+      "http_wrong": 59,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-large-split",
+      "name": "flow-large",
+      "simulated_mean": [
+        61.504,
+        61.984
+      ],
+      "simulated_worst": 55.2,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 55.2,
+      "batch": 16,
+      "validation_correct": 975,
+      "direct_rate": 47.9239,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 638,
+        "wrong": 22,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 552,
+        "wrong": 8,
+        "failed": 6940
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 545,
+        "wrong": 10,
+        "failed": 1535
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1622,
+        "wrong": 25,
+        "failed": 8475
+      },
+      "http_accuracy": 0.9796272214997833,
+      "http_failed": 8475,
+      "http_wrong": 47,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-large-wait",
+      "name": "flow-large",
+      "simulated_mean": [
+        61.266,
+        61.746
+      ],
+      "simulated_worst": 55.02,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 51.9,
+      "batch": 16,
+      "validation_correct": 975,
+      "direct_rate": 47.9239,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 638,
+        "wrong": 22,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 519,
+        "wrong": 14,
+        "failed": 6967
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 553,
+        "wrong": 10,
+        "failed": 1527
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1597,
+        "wrong": 31,
+        "failed": 8494
+      },
+      "http_accuracy": 0.9768356643356644,
+      "http_failed": 8494,
+      "http_wrong": 53,
+      "perfect": false
+    },
+    {
+      "id": "flow/flow-large-buffer",
+      "name": "flow-large",
+      "simulated_mean": [
+        60.441,
+        60.92
+      ],
+      "simulated_worst": 54.01,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 50.1,
+      "batch": 16,
+      "validation_correct": 975,
+      "direct_rate": 47.9239,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 638,
+        "wrong": 22,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 501,
+        "wrong": 11,
+        "failed": 6988
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 526,
+        "wrong": 8,
+        "failed": 1556
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1552,
+        "wrong": 26,
+        "failed": 8544
+      },
+      "http_accuracy": 0.9785522788203753,
+      "http_failed": 8544,
+      "http_wrong": 48,
+      "perfect": false
+    },
+    {
+      "id": "dual/dual-head-split",
+      "name": "dual-head",
+      "simulated_mean": [
+        66.951,
+        67.27
+      ],
+      "simulated_worst": 57.96,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 55.7,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 974,
+      "busy_rate": 50.509,
+      "busy_timeouts": 0,
+      "direct_rate": 24.5727,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 557,
+        "wrong": 13,
+        "failed": 6930
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 562,
+        "wrong": 17,
+        "failed": 1511
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1651,
+        "wrong": 30,
+        "failed": 8441
+      },
+      "http_accuracy": 0.9871849636907305,
+      "http_failed": 8441,
+      "http_wrong": 30,
+      "perfect": false
+    },
+    {
+      "id": "dual/dual-head-buffer",
+      "name": "dual-head",
+      "simulated_mean": [
+        66.394,
+        66.715
+      ],
+      "simulated_worst": 57.49,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 56.9,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 974,
+      "busy_rate": 50.509,
+      "busy_timeouts": 0,
+      "direct_rate": 24.5727,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 569,
+        "wrong": 16,
+        "failed": 6915
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 578,
+        "wrong": 16,
+        "failed": 1496
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1679,
+        "wrong": 32,
+        "failed": 8411
+      },
+      "http_accuracy": 0.9865035849852383,
+      "http_failed": 8411,
+      "http_wrong": 32,
+      "perfect": false
+    },
+    {
+      "id": "dual/dual-head-main",
+      "name": "dual-head",
+      "simulated_mean": [
+        66.536,
+        66.856
+      ],
+      "simulated_worst": 57.59,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 50.8,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 974,
+      "busy_rate": 50.509,
+      "busy_timeouts": 0,
+      "direct_rate": 24.5727,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 508,
+        "wrong": 11,
+        "failed": 6981
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 537,
+        "wrong": 12,
+        "failed": 1541
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1577,
+        "wrong": 23,
+        "failed": 8522
+      },
+      "http_accuracy": 0.9898230088495575,
+      "http_failed": 8522,
+      "http_wrong": 23,
+      "perfect": false
+    },
+    {
+      "id": "dual/dual-head-short",
+      "name": "dual-head",
+      "simulated_mean": [
+        66.631,
+        66.951
+      ],
+      "simulated_worst": 57.6,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 46.0,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 974,
+      "busy_rate": 50.509,
+      "busy_timeouts": 0,
+      "direct_rate": 24.5727,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 655,
+        "wrong": 0,
+        "failed": 5
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 460,
+        "wrong": 10,
+        "failed": 7030
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 462,
+        "wrong": 13,
+        "failed": 1615
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1453,
+        "wrong": 23,
+        "failed": 8646
+      },
+      "http_accuracy": 0.989206945096199,
+      "http_failed": 8651,
+      "http_wrong": 23,
+      "perfect": false
+    },
+    {
+      "id": "dual/dual-scoped-split",
+      "name": "dual-scoped",
+      "simulated_mean": [
+        67.746,
+        68.066
+      ],
+      "simulated_worst": 58.86,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 62.1,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 962,
+      "busy_rate": 58.517,
+      "busy_timeouts": 0,
+      "direct_rate": 23.9533,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 621,
+        "wrong": 19,
+        "failed": 6860
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 669,
+        "wrong": 24,
+        "failed": 1397
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1822,
+        "wrong": 43,
+        "failed": 8257
+      },
+      "http_accuracy": 0.982970297029703,
+      "http_failed": 8257,
+      "http_wrong": 43,
+      "perfect": false
+    },
+    {
+      "id": "dual/dual-scoped-buffer",
+      "name": "dual-scoped",
+      "simulated_mean": [
+        67.151,
+        67.472
+      ],
+      "simulated_worst": 58.14,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 64.0,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 962,
+      "busy_rate": 58.517,
+      "busy_timeouts": 0,
+      "direct_rate": 23.9533,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 640,
+        "wrong": 23,
+        "failed": 6837
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 671,
+        "wrong": 25,
+        "failed": 1394
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1843,
+        "wrong": 48,
+        "failed": 8231
+      },
+      "http_accuracy": 0.9811838494707957,
+      "http_failed": 8231,
+      "http_wrong": 48,
+      "perfect": false
+    },
+    {
+      "id": "dual/dual-scoped-main",
+      "name": "dual-scoped",
+      "simulated_mean": [
+        67.365,
+        67.684
+      ],
+      "simulated_worst": 58.39,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 59.2,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 962,
+      "busy_rate": 58.517,
+      "busy_timeouts": 0,
+      "direct_rate": 23.9533,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 592,
+        "wrong": 14,
+        "failed": 6894
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 618,
+        "wrong": 31,
+        "failed": 1441
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1742,
+        "wrong": 45,
+        "failed": 8335
+      },
+      "http_accuracy": 0.981610134859011,
+      "http_failed": 8335,
+      "http_wrong": 45,
+      "perfect": false
+    },
+    {
+      "id": "dual/dual-scoped-short",
+      "name": "dual-scoped",
+      "simulated_mean": [
+        66.977,
+        67.297
+      ],
+      "simulated_worst": 58.19,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 49.4,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 962,
+      "busy_rate": 58.517,
+      "busy_timeouts": 0,
+      "direct_rate": 23.9533,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 658,
+        "wrong": 0,
+        "failed": 2
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 494,
+        "wrong": 22,
+        "failed": 6984
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 512,
+        "wrong": 23,
+        "failed": 1555
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1536,
+        "wrong": 45,
+        "failed": 8541
+      },
+      "http_accuracy": 0.9799017418490398,
+      "http_failed": 8543,
+      "http_wrong": 45,
+      "perfect": false
+    },
+    {
+      "id": "dual/dual-norm-split",
+      "name": "dual-norm",
+      "simulated_mean": [
+        66.95,
+        67.27
+      ],
+      "simulated_worst": 57.98,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 55.8,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 980,
+      "busy_rate": 50.7801,
+      "busy_timeouts": 0,
+      "direct_rate": 24.0569,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 558,
+        "wrong": 4,
+        "failed": 6938
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 569,
+        "wrong": 14,
+        "failed": 1507
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1659,
+        "wrong": 18,
+        "failed": 8445
+      },
+      "http_accuracy": 0.9922978177150192,
+      "http_failed": 8445,
+      "http_wrong": 18,
+      "perfect": false
+    },
+    {
+      "id": "dual/dual-norm-buffer",
+      "name": "dual-norm",
+      "simulated_mean": [
+        66.498,
+        66.818
+      ],
+      "simulated_worst": 57.57,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 56.5,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 980,
+      "busy_rate": 50.7801,
+      "busy_timeouts": 0,
+      "direct_rate": 24.0569,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 565,
+        "wrong": 11,
+        "failed": 6924
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 589,
+        "wrong": 8,
+        "failed": 1493
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1686,
+        "wrong": 19,
+        "failed": 8417
+      },
+      "http_accuracy": 0.9919661733615222,
+      "http_failed": 8417,
+      "http_wrong": 19,
+      "perfect": false
+    },
+    {
+      "id": "surge/surge-fast-split",
+      "name": "surge-fast",
+      "simulated_mean": [
+        68.442,
+        68.761
+      ],
+      "simulated_worst": 59.55,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 69.0,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 952,
+      "busy_rate": 67.1072,
+      "busy_timeouts": 0,
+      "direct_rate": 24.2638,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 690,
+        "wrong": 36,
+        "failed": 6774
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 759,
+        "wrong": 42,
+        "failed": 1289
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1981,
+        "wrong": 78,
+        "failed": 8063
+      },
+      "http_accuracy": 0.9713129827142332,
+      "http_failed": 8063,
+      "http_wrong": 78,
+      "perfect": false
+    },
+    {
+      "id": "surge/surge-fast-trim",
+      "name": "surge-fast",
+      "simulated_mean": [
+        68.502,
+        68.822
+      ],
+      "simulated_worst": 59.6,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 69.1,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 952,
+      "busy_rate": 67.1072,
+      "busy_timeouts": 0,
+      "direct_rate": 24.2638,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 691,
+        "wrong": 40,
+        "failed": 6769
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 773,
+        "wrong": 36,
+        "failed": 1281
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1996,
+        "wrong": 76,
+        "failed": 8050
+      },
+      "http_accuracy": 0.972181551976574,
+      "http_failed": 8050,
+      "http_wrong": 76,
+      "perfect": false
+    },
+    {
+      "id": "surge/surge-fast-fill",
+      "name": "surge-fast",
+      "simulated_mean": [
+        68.27,
+        68.591
+      ],
+      "simulated_worst": 59.36,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 67.9,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 952,
+      "busy_rate": 67.1072,
+      "busy_timeouts": 0,
+      "direct_rate": 24.2638,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 679,
+        "wrong": 42,
+        "failed": 6779
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 742,
+        "wrong": 35,
+        "failed": 1313
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1953,
+        "wrong": 77,
+        "failed": 8092
+      },
+      "http_accuracy": 0.9713754646840149,
+      "http_failed": 8092,
+      "http_wrong": 77,
+      "perfect": false
+    },
+    {
+      "id": "surge/surge-head-split",
+      "name": "surge-head",
+      "simulated_mean": [
+        67.775,
+        68.094
+      ],
+      "simulated_worst": 58.89,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 62.5,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 978,
+      "busy_rate": 58.2948,
+      "busy_timeouts": 0,
+      "direct_rate": 24.3218,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 625,
+        "wrong": 11,
+        "failed": 6864
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 665,
+        "wrong": 17,
+        "failed": 1408
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1822,
+        "wrong": 28,
+        "failed": 8272
+      },
+      "http_accuracy": 0.9888446215139443,
+      "http_failed": 8272,
+      "http_wrong": 28,
+      "perfect": false
+    },
+    {
+      "id": "surge/surge-head-trim",
+      "name": "surge-head",
+      "simulated_mean": [
+        67.638,
+        67.958
+      ],
+      "simulated_worst": 58.79,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 61.8,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 978,
+      "busy_rate": 58.2948,
+      "busy_timeouts": 0,
+      "direct_rate": 24.3218,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 618,
+        "wrong": 12,
+        "failed": 6870
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 659,
+        "wrong": 23,
+        "failed": 1408
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1809,
+        "wrong": 35,
+        "failed": 8278
+      },
+      "http_accuracy": 0.9860223642172524,
+      "http_failed": 8278,
+      "http_wrong": 35,
+      "perfect": false
+    },
+    {
+      "id": "surge/surge-head-fill",
+      "name": "surge-head",
+      "simulated_mean": [
+        67.647,
+        67.966
+      ],
+      "simulated_worst": 58.79,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 60.5,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 978,
+      "busy_rate": 58.2948,
+      "busy_timeouts": 0,
+      "direct_rate": 24.3218,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 605,
+        "wrong": 10,
+        "failed": 6885
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 666,
+        "wrong": 16,
+        "failed": 1408
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1803,
+        "wrong": 26,
+        "failed": 8293
+      },
+      "http_accuracy": 0.9895540377661711,
+      "http_failed": 8293,
+      "http_wrong": 26,
+      "perfect": false
+    },
+    {
+      "id": "surge/surge-reg-split",
+      "name": "surge-reg",
+      "simulated_mean": [
+        68.166,
+        68.486
+      ],
+      "simulated_worst": 59.31,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 64.9,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 977,
+      "busy_rate": 62.6522,
+      "busy_timeouts": 0,
+      "direct_rate": 24.2322,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 649,
+        "wrong": 16,
+        "failed": 6835
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 722,
+        "wrong": 16,
+        "failed": 1352
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1903,
+        "wrong": 32,
+        "failed": 8187
+      },
+      "http_accuracy": 0.9876685934489403,
+      "http_failed": 8187,
+      "http_wrong": 32,
+      "perfect": false
+    },
+    {
+      "id": "surge/surge-reg-trim",
+      "name": "surge-reg",
+      "simulated_mean": [
+        68.267,
+        68.587
+      ],
+      "simulated_worst": 59.39,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 66.3,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 977,
+      "busy_rate": 62.6522,
+      "busy_timeouts": 0,
+      "direct_rate": 24.2322,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 663,
+        "wrong": 13,
+        "failed": 6824
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 729,
+        "wrong": 25,
+        "failed": 1336
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1924,
+        "wrong": 38,
+        "failed": 8160
+      },
+      "http_accuracy": 0.9855072463768116,
+      "http_failed": 8160,
+      "http_wrong": 38,
+      "perfect": false
+    },
+    {
+      "id": "surge/surge-reg-fill",
+      "name": "surge-reg",
+      "simulated_mean": [
+        68.058,
+        68.377
+      ],
+      "simulated_worst": 59.15,
+      "cases": 20,
+      "eligible": 20,
+      "comparable": true,
+      "peak_correct_per_s": 65.2,
+      "batch": 4,
+      "validation_correct": 1000,
+      "busy_correct": 977,
+      "busy_rate": 62.6522,
+      "busy_timeouts": 0,
+      "direct_rate": 24.2322,
+      "timeouts": 0,
+      "transition": {
+        "sent": 660,
+        "correct": 660,
+        "wrong": 0,
+        "failed": 0
+      },
+      "peak": {
+        "rps": 750,
+        "seconds": 10,
+        "sent": 7500,
+        "correct": 652,
+        "wrong": 11,
+        "failed": 6837
+      },
+      "high": {
+        "rps": 209,
+        "seconds": 10,
+        "sent": 2090,
+        "correct": 709,
+        "wrong": 23,
+        "failed": 1358
+      },
+      "independent": {
+        "sent": 10122,
+        "correct": 1893,
+        "wrong": 34,
+        "failed": 8195
+      },
+      "http_accuracy": 0.9868573637417859,
+      "http_failed": 8195,
+      "http_wrong": 34,
+      "perfect": false
+    }
+  ],
+  "notes": [
+    "같은 연습 사진이 여러 번 나타날 수 있어 서로 다른 표본으로 합산하지 않는다.",
+    "직접·HTTP 정확도 각 95%와 모의 20조건을 모두 통과한 정책끼리만 비교한다.",
+    "독립 최고 부하의 시간별로 구분한다. 서버는 8대로 시작한다. 추정 점수는 공식 채점이 아니다.",
+    "한 건이라도 오답 또는 실패가 있으면 전수 통과 목록에 포함하지 않는다."
+  ],
+  "sha256": {
+    "focus": "5d1047851d8f08bce656a962fc08757e4472dfd56d0f7e04c94bf192ac9eea57",
+    "refine": "a85e7faa9206d8842f64ad38c2cf23eb8096a6878e1faa8ea24c52b6a99ffde4",
+    "finish": "600d5676cb6fad84a37bc43f82b4c54410df53d54884d375d45ffd42ccd8e8be",
+    "mixed": "4f1fc5feef5cd3a249b6af38fe9a43758d60d6eec4149c7002561bd3685f2f4e",
+    "kernels": "f2d2b602b7caaa92512d7ca0cc026c9b4af029377359bfc4341eefd57011650d",
+    "peaks": "824030733bb9cd64b9c5cac1383f0eab16049011d680982683cc39099cea8f10",
+    "flow": "c955224e6b41b89597fe1088140344bd153bbda3cd1847c420ca3c96eb687de7",
+    "dual": "96a7751457967732eade4f19911a5c7ed132d416685b0533d9751a19442a1eb7",
+    "surge": "b716d8c76623b807ac70ebb0698ee7d49a4b0b0121a05165cf401a527520da2d"
+  }
+}

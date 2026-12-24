@@ -1,0 +1,185 @@
+{
+  "conditions": "macOS ARM64 HTTP 루프백. 각 방식에 같은 연습 8장. 측정 당시 소스만 해당.",
+  "trials": {
+    "cpu-levels-http": {
+      "backend": "cpu-levels",
+      "seed": 233,
+      "threads": 6,
+      "startup_seconds": 36.552,
+      "sent": 8,
+      "correct": 8,
+      "ok": true,
+      "responses": [
+        {
+          "ms": 2245.09,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.02px 0.1mm"
+        },
+        {
+          "ms": 2297.86,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.02px 0.1mm"
+        },
+        {
+          "ms": 2256.81,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.01px 0.0mm"
+        },
+        {
+          "ms": 2171.44,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.00px 0.0mm"
+        },
+        {
+          "ms": 2247.2,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.01px 0.0mm"
+        },
+        {
+          "ms": 2077.92,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.01px 0.0mm"
+        },
+        {
+          "ms": 2635.19,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.00px 0.0mm"
+        },
+        {
+          "ms": 2937.55,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.00px 0.0mm"
+        }
+      ],
+      "separate_stages": false
+    },
+    "cpu-levels-separate-http": {
+      "backend": "cpu-levels",
+      "seed": 233,
+      "threads": 6,
+      "startup_seconds": 38.715,
+      "sent": 8,
+      "correct": 8,
+      "ok": true,
+      "responses": [
+        {
+          "ms": 2173.16,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.02px 0.1mm"
+        },
+        {
+          "ms": 2177.71,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.02px 0.1mm"
+        },
+        {
+          "ms": 2250.47,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.01px 0.0mm"
+        },
+        {
+          "ms": 2243.6,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.00px 0.0mm"
+        },
+        {
+          "ms": 2152.27,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.01px 0.0mm"
+        },
+        {
+          "ms": 2318.46,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.01px 0.0mm"
+        },
+        {
+          "ms": 2469.63,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.00px 0.0mm"
+        },
+        {
+          "ms": 2420.51,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.00px 0.0mm"
+        }
+      ],
+      "separate_stages": true
+    },
+    "cpu-ranked-http": {
+      "backend": "cpu-ranked",
+      "seed": 233,
+      "threads": 6,
+      "startup_seconds": 34.517,
+      "sent": 8,
+      "correct": 8,
+      "ok": true,
+      "responses": [
+        {
+          "ms": 2243.12,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.02px 0.1mm"
+        },
+        {
+          "ms": 2602.25,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.02px 0.1mm"
+        },
+        {
+          "ms": 2672.76,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.01px 0.0mm"
+        },
+        {
+          "ms": 2471.0,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.00px 0.0mm"
+        },
+        {
+          "ms": 2622.98,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.01px 0.0mm"
+        },
+        {
+          "ms": 2518.77,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.01px 0.0mm"
+        },
+        {
+          "ms": 2518.88,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.00px 0.0mm"
+        },
+        {
+          "ms": 2641.57,
+          "outcome": "ok",
+          "http": 200,
+          "error": "0.00px 0.0mm"
+        }
+      ],
+      "separate_stages": false
+    }
+  }
+}

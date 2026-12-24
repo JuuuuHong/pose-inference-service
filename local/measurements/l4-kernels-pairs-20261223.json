@@ -1,0 +1,526 @@
+{
+  "state": {
+    "mode": "L4",
+    "bundle": "59e2dd12bbb99454f8e5f46baf3e7342244379874dd8e75dc83986dde92f8c16",
+    "suite": "kernels",
+    "plan": "d8836e1b227835344ebe65a4ed74f01514916bf9a5163340524539a59962d72c"
+  },
+  "complete": false,
+  "cases": {
+    "http-search-one-main-high": {
+      "sent": 2090,
+      "correct": 688,
+      "wrong": 34,
+      "failed": 1368,
+      "unique_judged": 664,
+      "unique_wrong": 30,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-one-main-peak": {
+      "sent": 7500,
+      "correct": 638,
+      "wrong": 28,
+      "failed": 6834,
+      "unique_judged": 535,
+      "unique_wrong": 22,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "transition-search-one-main": {
+      "sent": 660,
+      "correct": 631,
+      "wrong": 29,
+      "failed": 0,
+      "unique_judged": 660,
+      "unique_wrong": 29,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-one-split-high": {
+      "sent": 2090,
+      "correct": 749,
+      "wrong": 32,
+      "failed": 1309,
+      "unique_judged": 612,
+      "unique_wrong": 27,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-one-split-peak": {
+      "sent": 7500,
+      "correct": 676,
+      "wrong": 39,
+      "failed": 6785,
+      "unique_judged": 480,
+      "unique_wrong": 23,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "transition-search-one-split": {
+      "sent": 660,
+      "correct": 631,
+      "wrong": 29,
+      "failed": 0,
+      "unique_judged": 660,
+      "unique_wrong": 29,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-one-short-high": {
+      "sent": 2090,
+      "correct": 574,
+      "wrong": 31,
+      "failed": 1485,
+      "unique_judged": 487,
+      "unique_wrong": 25,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-one-short-peak": {
+      "sent": 7500,
+      "correct": 570,
+      "wrong": 18,
+      "failed": 6912,
+      "unique_judged": 466,
+      "unique_wrong": 16,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "transition-search-one-short": {
+      "sent": 660,
+      "correct": 631,
+      "wrong": 29,
+      "failed": 0,
+      "unique_judged": 660,
+      "unique_wrong": 29,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-two-main-high": {
+      "sent": 2090,
+      "correct": 689,
+      "wrong": 43,
+      "failed": 1358,
+      "unique_judged": 553,
+      "unique_wrong": 31,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-two-main-peak": {
+      "sent": 7500,
+      "correct": 654,
+      "wrong": 27,
+      "failed": 6819,
+      "unique_judged": 496,
+      "unique_wrong": 23,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "transition-search-two-main": {
+      "sent": 660,
+      "correct": 625,
+      "wrong": 35,
+      "failed": 0,
+      "unique_judged": 660,
+      "unique_wrong": 35,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-two-split-high": {
+      "sent": 2090,
+      "correct": 756,
+      "wrong": 30,
+      "failed": 1304,
+      "unique_judged": 636,
+      "unique_wrong": 28,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-two-split-peak": {
+      "sent": 7500,
+      "correct": 681,
+      "wrong": 38,
+      "failed": 6781,
+      "unique_judged": 520,
+      "unique_wrong": 28,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "transition-search-two-split": {
+      "sent": 660,
+      "correct": 625,
+      "wrong": 35,
+      "failed": 0,
+      "unique_judged": 660,
+      "unique_wrong": 35,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-wide-main-high": {
+      "sent": 2090,
+      "correct": 681,
+      "wrong": 39,
+      "failed": 1370,
+      "unique_judged": 479,
+      "unique_wrong": 23,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-wide-main-peak": {
+      "sent": 7500,
+      "correct": 642,
+      "wrong": 31,
+      "failed": 6827,
+      "unique_judged": 514,
+      "unique_wrong": 21,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "transition-search-wide-main": {
+      "sent": 660,
+      "correct": 627,
+      "wrong": 33,
+      "failed": 0,
+      "unique_judged": 660,
+      "unique_wrong": 33,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-wide-split-high": {
+      "sent": 2090,
+      "correct": 719,
+      "wrong": 40,
+      "failed": 1331,
+      "unique_judged": 571,
+      "unique_wrong": 25,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-wide-split-peak": {
+      "sent": 7500,
+      "correct": 689,
+      "wrong": 30,
+      "failed": 6781,
+      "unique_judged": 554,
+      "unique_wrong": 25,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "transition-search-wide-split": {
+      "sent": 660,
+      "correct": 627,
+      "wrong": 33,
+      "failed": 0,
+      "unique_judged": 660,
+      "unique_wrong": 33,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-small-main-high": {
+      "sent": 2090,
+      "correct": 655,
+      "wrong": 36,
+      "failed": 1399,
+      "unique_judged": 557,
+      "unique_wrong": 28,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-small-main-peak": {
+      "sent": 7500,
+      "correct": 616,
+      "wrong": 42,
+      "failed": 6842,
+      "unique_judged": 529,
+      "unique_wrong": 35,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "transition-search-small-main": {
+      "sent": 660,
+      "correct": 622,
+      "wrong": 38,
+      "failed": 0,
+      "unique_judged": 660,
+      "unique_wrong": 38,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-head-main-high": {
+      "sent": 2090,
+      "correct": 599,
+      "wrong": 18,
+      "failed": 1473,
+      "unique_judged": 537,
+      "unique_wrong": 15,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-head-main-peak": {
+      "sent": 7500,
+      "correct": 575,
+      "wrong": 14,
+      "failed": 6911,
+      "unique_judged": 458,
+      "unique_wrong": 11,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-float-main-high": {
+      "sent": 2090,
+      "correct": 253,
+      "wrong": 0,
+      "failed": 1837,
+      "unique_judged": 212,
+      "unique_wrong": 0,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "http-search-float-main-peak": {
+      "sent": 7500,
+      "correct": 250,
+      "wrong": 0,
+      "failed": 7250,
+      "unique_judged": 234,
+      "unique_wrong": 0,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    },
+    "transition-search-float-main": {
+      "sent": 660,
+      "correct": 660,
+      "wrong": 0,
+      "failed": 0,
+      "unique_judged": 660,
+      "unique_wrong": 0,
+      "changed_on_repeat": 0,
+      "changed_same_batch": 0
+    }
+  },
+  "comparisons": [
+    {
+      "model": "search-one",
+      "stage": "high",
+      "first": "main",
+      "second": "split",
+      "before": {
+        "sent": 2090,
+        "correct": 688,
+        "wrong": 34,
+        "failed": 1368,
+        "unique_judged": 664,
+        "unique_wrong": 30,
+        "changed_on_repeat": 0,
+        "changed_same_batch": 0
+      },
+      "after": {
+        "sent": 2090,
+        "correct": 749,
+        "wrong": 32,
+        "failed": 1309,
+        "unique_judged": 612,
+        "unique_wrong": 27,
+        "changed_on_repeat": 0,
+        "changed_same_batch": 0
+      },
+      "common_photos": 413,
+      "common_photos_outcomes_differ": 0,
+      "before_only_photos": 251,
+      "after_only_photos": 199,
+      "both_judged": 278,
+      "both_same_batch": 20,
+      "changed_same_batch": 0,
+      "changed_different_batch": 0,
+      "delta_correct_from_service": 61,
+      "delta_correct_from_judged": 0,
+      "delta_wrong_from_service": -2,
+      "matrix": {
+        "correct_to_correct": 264,
+        "correct_to_wrong": 0,
+        "correct_to_failed": 424,
+        "wrong_to_correct": 0,
+        "wrong_to_wrong": 14,
+        "wrong_to_failed": 20,
+        "failed_to_correct": 485,
+        "failed_to_wrong": 18,
+        "failed_to_failed": 865
+      }
+    },
+    {
+      "model": "search-one",
+      "stage": "peak",
+      "first": "main",
+      "second": "split",
+      "before": {
+        "sent": 7500,
+        "correct": 638,
+        "wrong": 28,
+        "failed": 6834,
+        "unique_judged": 535,
+        "unique_wrong": 22,
+        "changed_on_repeat": 0,
+        "changed_same_batch": 0
+      },
+      "after": {
+        "sent": 7500,
+        "correct": 676,
+        "wrong": 39,
+        "failed": 6785,
+        "unique_judged": 480,
+        "unique_wrong": 23,
+        "changed_on_repeat": 0,
+        "changed_same_batch": 0
+      },
+      "common_photos": 248,
+      "common_photos_outcomes_differ": 0,
+      "before_only_photos": 287,
+      "after_only_photos": 232,
+      "both_judged": 72,
+      "both_same_batch": 9,
+      "changed_same_batch": 0,
+      "changed_different_batch": 0,
+      "delta_correct_from_service": 38,
+      "delta_correct_from_judged": 0,
+      "delta_wrong_from_service": 11,
+      "matrix": {
+        "correct_to_correct": 71,
+        "correct_to_wrong": 0,
+        "correct_to_failed": 567,
+        "wrong_to_correct": 0,
+        "wrong_to_wrong": 1,
+        "wrong_to_failed": 27,
+        "failed_to_correct": 605,
+        "failed_to_wrong": 38,
+        "failed_to_failed": 6191
+      }
+    },
+    {
+      "model": "search-one",
+      "stage": "transition",
+      "first": "main",
+      "second": "split",
+      "before": {
+        "sent": 660,
+        "correct": 631,
+        "wrong": 29,
+        "failed": 0,
+        "unique_judged": 660,
+        "unique_wrong": 29,
+        "changed_on_repeat": 0,
+        "changed_same_batch": 0
+      },
+      "after": {
+        "sent": 660,
+        "correct": 631,
+        "wrong": 29,
+        "failed": 0,
+        "unique_judged": 660,
+        "unique_wrong": 29,
+        "changed_on_repeat": 0,
+        "changed_same_batch": 0
+      },
+      "common_photos": 660,
+      "common_photos_outcomes_differ": 0,
+      "before_only_photos": 0,
+      "after_only_photos": 0,
+      "both_judged": 660,
+      "both_same_batch": 654,
+      "changed_same_batch": 0,
+      "changed_different_batch": 0,
+      "delta_correct_from_service": 0,
+      "delta_correct_from_judged": 0,
+      "delta_wrong_from_service": 0,
+      "matrix": {
+        "correct_to_correct": 631,
+        "correct_to_wrong": 0,
+        "correct_to_failed": 0,
+        "wrong_to_correct": 0,
+        "wrong_to_wrong": 29,
+        "wrong_to_failed": 0,
+        "failed_to_correct": 0,
+        "failed_to_wrong": 0,
+        "failed_to_failed": 0
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "model": "search-one",
+      "stage": "high",
+      "first": "main",
+      "second": "short"
+    },
+    {
+      "model": "search-one",
+      "stage": "high",
+      "first": "split",
+      "second": "short"
+    },
+    {
+      "model": "search-one",
+      "stage": "peak",
+      "first": "main",
+      "second": "short"
+    },
+    {
+      "model": "search-one",
+      "stage": "peak",
+      "first": "split",
+      "second": "short"
+    },
+    {
+      "model": "search-one",
+      "stage": "transition",
+      "first": "main",
+      "second": "short"
+    },
+    {
+      "model": "search-one",
+      "stage": "transition",
+      "first": "split",
+      "second": "short"
+    },
+    {
+      "model": "search-two",
+      "stage": "high",
+      "first": "main",
+      "second": "split"
+    },
+    {
+      "model": "search-two",
+      "stage": "peak",
+      "first": "main",
+      "second": "split"
+    },
+    {
+      "model": "search-two",
+      "stage": "transition",
+      "first": "main",
+      "second": "split"
+    },
+    {
+      "model": "search-wide",
+      "stage": "high",
+      "first": "main",
+      "second": "split"
+    },
+    {
+      "model": "search-wide",
+      "stage": "peak",
+      "first": "main",
+      "second": "split"
+    },
+    {
+      "model": "search-wide",
+      "stage": "transition",
+      "first": "main",
+      "second": "split"
+    }
+  ],
+  "notes": [
+    "같은 실행 환경·엔진·예열 기록과 입력 순서가 있는 정책만 대조했다.",
+    "각 요청 순번에서 한쪽만 응답한 차이와 양쪽이 응답했을 때의 정답 변화를 따로 센다.",
+    "사진별 비교는 반복 요청을 한 장으로 묶는다. 서로 다른 요청이 독립 표본이라는 가정은 쓰지 않는다."
+  ]
+}

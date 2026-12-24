@@ -1,0 +1,77 @@
+{
+  "host": {
+    "backend": "cpu",
+    "seed": 233,
+    "threads": 6,
+    "startup_seconds": 44.397,
+    "sent": 4,
+    "correct": 4,
+    "ok": true,
+    "responses": [
+      {
+        "ms": 3821.54,
+        "outcome": "ok",
+        "http": 200,
+        "error": "0.02px 0.1mm"
+      },
+      {
+        "ms": 4696.94,
+        "outcome": "ok",
+        "http": 200,
+        "error": "0.02px 0.1mm"
+      },
+      {
+        "ms": 4558.8,
+        "outcome": "ok",
+        "http": 200,
+        "error": "0.01px 0.0mm"
+      },
+      {
+        "ms": 4928.82,
+        "outcome": "ok",
+        "http": 200,
+        "error": "0.00px 0.0mm"
+      }
+    ],
+    "separate_stages": false
+  },
+  "linux_amd64_cpu": {
+    "torch": {
+      "image": "motiphysio-service:local",
+      "seed": 233,
+      "ok": false,
+      "separate_stages": false,
+      "health_status": 200,
+      "health_seconds": 18.778,
+      "status": 504,
+      "latency_ms": 9519.621671000095,
+      "cleaned": true,
+      "elapsed_s": 31.499
+    },
+    "ort": {
+      "image": "motiphysio-ort:local",
+      "seed": 233,
+      "ok": false,
+      "separate_stages": false,
+      "health_status": 200,
+      "health_seconds": 121.826,
+      "status": 504,
+      "latency_ms": 9543.673630000285,
+      "cleaned": true,
+      "elapsed_s": 144.754
+    },
+    "ort_cuda": {
+      "image": "motiphysio-ort-cuda:local",
+      "seed": 233,
+      "ok": false,
+      "separate_stages": true,
+      "health_status": 200,
+      "health_seconds": 139.726,
+      "status": 504,
+      "latency_ms": 9507.487421000405,
+      "cleaned": true,
+      "elapsed_s": 162.89
+    }
+  },
+  "note": "로컬 맥의 호스트와 리눅스 컨테이너에서 CPU를 사용한 별도 실행이다. 이전 이미지의 비교 기록이고 L4 실행 여부를 검증하지 않는다."
+}

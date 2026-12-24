@@ -1,0 +1,2078 @@
+{
+  "suite": "finish",
+  "complete": true,
+  "checked": 28,
+  "missing": [],
+  "rows": [
+    {
+      "name": "float",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.473319,
+      "tail_s": 0.473319,
+      "max_send_lag_ms": 74.704,
+      "sent": 2090,
+      "status_codes": {
+        "200": 143,
+        "503": 1947
+      },
+      "http_200": 143,
+      "http_503": 1947,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1947,
+      "unsuccessful": 1947,
+      "success_rate": 0.06842105263157895,
+      "correct": 143,
+      "wrong": 0,
+      "bad_format": 0,
+      "judged": 143,
+      "accuracy": 1.0,
+      "p50_ms": 571.888,
+      "p95_ms": 648.46,
+      "p99_ms": 683.003,
+      "http_503_p95_ms": 0.769,
+      "correct_per_send_s": 14.3,
+      "correct_per_elapsed_s": 13.653742428737251,
+      "http_200_per_send_s": 14.3,
+      "http_200_per_elapsed_s": 13.653742428737251,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 133,
+        "max": 137
+      },
+      "correct_after_window": {
+        "min": 6,
+        "max": 10
+      },
+      "correct_in_window_per_s": {
+        "min": 13.3,
+        "max": 13.7
+      },
+      "http_200_in_window_per_s": {
+        "min": 13.3,
+        "max": 13.7
+      },
+      "batches": {
+        "1": 1,
+        "2": 1,
+        "4": 35
+      },
+      "batch_count": 37,
+      "executed": 143,
+      "mean_batch": 3.864864864864865,
+      "batch_fill": 0.9662162162162162,
+      "full_batch_fraction": 0.9459459459459459,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "float",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.449674,
+      "tail_s": 0.449674,
+      "max_send_lag_ms": 82.003,
+      "sent": 7500,
+      "status_codes": {
+        "200": 142,
+        "503": 7358
+      },
+      "http_200": 142,
+      "http_503": 7358,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 7358,
+      "unsuccessful": 7358,
+      "success_rate": 0.018933333333333333,
+      "correct": 142,
+      "wrong": 0,
+      "bad_format": 0,
+      "judged": 142,
+      "accuracy": 1.0,
+      "p50_ms": 584.841,
+      "p95_ms": 593.935,
+      "p99_ms": 714.601,
+      "http_503_p95_ms": 2.959,
+      "correct_per_send_s": 14.2,
+      "correct_per_elapsed_s": 13.588940669345282,
+      "http_200_per_send_s": 14.2,
+      "http_200_per_elapsed_s": 13.588940669345282,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 133,
+        "max": 133
+      },
+      "correct_after_window": {
+        "min": 9,
+        "max": 9
+      },
+      "correct_in_window_per_s": {
+        "min": 13.3,
+        "max": 13.3
+      },
+      "http_200_in_window_per_s": {
+        "min": 13.3,
+        "max": 13.3
+      },
+      "batches": {
+        "1": 2,
+        "4": 35
+      },
+      "batch_count": 37,
+      "executed": 142,
+      "mean_batch": 3.8378378378378377,
+      "batch_fill": 0.9594594594594594,
+      "full_batch_fraction": 0.9459459459459459,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "float",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.344571,
+      "tail_s": 0.344571,
+      "max_send_lag_ms": 75.177,
+      "sent": 2090,
+      "status_codes": {
+        "200": 146,
+        "503": 1944
+      },
+      "http_200": 146,
+      "http_503": 1944,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1944,
+      "unsuccessful": 1944,
+      "success_rate": 0.06985645933014355,
+      "correct": 146,
+      "wrong": 0,
+      "bad_format": 0,
+      "judged": 146,
+      "accuracy": 1.0,
+      "p50_ms": 557.285,
+      "p95_ms": 605.069,
+      "p99_ms": 693.518,
+      "http_503_p95_ms": 1.014,
+      "correct_per_send_s": 14.6,
+      "correct_per_elapsed_s": 14.113683399727257,
+      "http_200_per_send_s": 14.6,
+      "http_200_per_elapsed_s": 14.113683399727257,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 138,
+        "max": 138
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 8
+      },
+      "correct_in_window_per_s": {
+        "min": 13.8,
+        "max": 13.8
+      },
+      "http_200_in_window_per_s": {
+        "min": 13.8,
+        "max": 13.8
+      },
+      "batches": {
+        "1": 20,
+        "3": 18,
+        "4": 18
+      },
+      "batch_count": 56,
+      "executed": 146,
+      "mean_batch": 2.607142857142857,
+      "batch_fill": 0.6517857142857143,
+      "full_batch_fraction": 0.32142857142857145,
+      "by_batch": null,
+      "suffix": "split"
+    },
+    {
+      "name": "float",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.483848,
+      "tail_s": 0.483848,
+      "max_send_lag_ms": 91.498,
+      "sent": 7500,
+      "status_codes": {
+        "200": 145,
+        "503": 7355
+      },
+      "http_200": 145,
+      "http_503": 7355,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 7355,
+      "unsuccessful": 7355,
+      "success_rate": 0.019333333333333334,
+      "correct": 145,
+      "wrong": 0,
+      "bad_format": 0,
+      "judged": 145,
+      "accuracy": 1.0,
+      "p50_ms": 570.284,
+      "p95_ms": 656.107,
+      "p99_ms": 661.526,
+      "http_503_p95_ms": 5.085,
+      "correct_per_send_s": 14.5,
+      "correct_per_elapsed_s": 13.830799530859279,
+      "http_200_per_send_s": 14.5,
+      "http_200_per_elapsed_s": 13.830799530859279,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 136,
+        "max": 137
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 9
+      },
+      "correct_in_window_per_s": {
+        "min": 13.6,
+        "max": 13.7
+      },
+      "http_200_in_window_per_s": {
+        "min": 13.6,
+        "max": 13.7
+      },
+      "batches": {
+        "1": 19,
+        "3": 18,
+        "4": 18
+      },
+      "batch_count": 55,
+      "executed": 145,
+      "mean_batch": 2.6363636363636362,
+      "batch_fill": 0.6590909090909091,
+      "full_batch_fraction": 0.32727272727272727,
+      "by_batch": null,
+      "suffix": "split"
+    },
+    {
+      "name": "float-det",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.328154,
+      "tail_s": 0.328154,
+      "max_send_lag_ms": 75.114,
+      "sent": 2090,
+      "status_codes": {
+        "200": 185,
+        "503": 1905
+      },
+      "http_200": 185,
+      "http_503": 1905,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1905,
+      "unsuccessful": 1907,
+      "success_rate": 0.08755980861244018,
+      "correct": 183,
+      "wrong": 2,
+      "bad_format": 0,
+      "judged": 185,
+      "accuracy": 0.9891891891891892,
+      "p50_ms": 438.169,
+      "p95_ms": 451.652,
+      "p99_ms": 519.645,
+      "http_503_p95_ms": 0.832,
+      "correct_per_send_s": 18.3,
+      "correct_per_elapsed_s": 17.718558418087106,
+      "http_200_per_send_s": 18.5,
+      "http_200_per_elapsed_s": 17.912203865279313,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 175,
+        "max": 175
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 8
+      },
+      "correct_in_window_per_s": {
+        "min": 17.5,
+        "max": 17.5
+      },
+      "http_200_in_window_per_s": {
+        "min": 17.7,
+        "max": 17.7
+      },
+      "batches": {
+        "1": 1,
+        "4": 46
+      },
+      "batch_count": 47,
+      "executed": 185,
+      "mean_batch": 3.9361702127659575,
+      "batch_fill": 0.9840425531914894,
+      "full_batch_fraction": 0.9787234042553191,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "float-det",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.35798,
+      "tail_s": 0.35798,
+      "max_send_lag_ms": 99.021,
+      "sent": 7500,
+      "status_codes": {
+        "200": 181,
+        "503": 7319
+      },
+      "http_200": 181,
+      "http_503": 7319,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 7319,
+      "unsuccessful": 7319,
+      "success_rate": 0.024133333333333333,
+      "correct": 181,
+      "wrong": 0,
+      "bad_format": 0,
+      "judged": 181,
+      "accuracy": 1.0,
+      "p50_ms": 455.733,
+      "p95_ms": 536.117,
+      "p99_ms": 552.722,
+      "http_503_p95_ms": 4.211,
+      "correct_per_send_s": 18.1,
+      "correct_per_elapsed_s": 17.474449651379903,
+      "http_200_per_send_s": 18.1,
+      "http_200_per_elapsed_s": 17.474449651379903,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 169,
+        "max": 173
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 12
+      },
+      "correct_in_window_per_s": {
+        "min": 16.9,
+        "max": 17.3
+      },
+      "http_200_in_window_per_s": {
+        "min": 16.9,
+        "max": 17.3
+      },
+      "batches": {
+        "1": 1,
+        "4": 45
+      },
+      "batch_count": 46,
+      "executed": 181,
+      "mean_batch": 3.9347826086956523,
+      "batch_fill": 0.9836956521739131,
+      "full_batch_fraction": 0.9782608695652174,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "float-det",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.407962,
+      "tail_s": 0.407962,
+      "max_send_lag_ms": 75.816,
+      "sent": 2090,
+      "status_codes": {
+        "200": 178,
+        "503": 1912
+      },
+      "http_200": 178,
+      "http_503": 1912,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1912,
+      "unsuccessful": 1913,
+      "success_rate": 0.08468899521531101,
+      "correct": 177,
+      "wrong": 1,
+      "bad_format": 0,
+      "judged": 178,
+      "accuracy": 0.9943820224719101,
+      "p50_ms": 461.309,
+      "p95_ms": 477.74,
+      "p99_ms": 549.515,
+      "http_503_p95_ms": 0.973,
+      "correct_per_send_s": 17.7,
+      "correct_per_elapsed_s": 17.00621120638219,
+      "http_200_per_send_s": 17.8,
+      "http_200_per_elapsed_s": 17.102291495683787,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 167,
+        "max": 169
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 10
+      },
+      "correct_in_window_per_s": {
+        "min": 16.7,
+        "max": 16.9
+      },
+      "http_200_in_window_per_s": {
+        "min": 16.8,
+        "max": 17.0
+      },
+      "batches": {
+        "1": 21,
+        "2": 6,
+        "3": 19,
+        "4": 22
+      },
+      "batch_count": 68,
+      "executed": 178,
+      "mean_batch": 2.6176470588235294,
+      "batch_fill": 0.6544117647058824,
+      "full_batch_fraction": 0.3235294117647059,
+      "by_batch": null,
+      "suffix": "split"
+    },
+    {
+      "name": "float-det",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.389717,
+      "tail_s": 0.389717,
+      "max_send_lag_ms": 83.332,
+      "sent": 7500,
+      "status_codes": {
+        "200": 177,
+        "503": 7323
+      },
+      "http_200": 177,
+      "http_503": 7323,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 7323,
+      "unsuccessful": 7324,
+      "success_rate": 0.023466666666666667,
+      "correct": 176,
+      "wrong": 1,
+      "bad_format": 0,
+      "judged": 177,
+      "accuracy": 0.9943502824858758,
+      "p50_ms": 469.06,
+      "p95_ms": 505.474,
+      "p99_ms": 515.662,
+      "http_503_p95_ms": 2.783,
+      "correct_per_send_s": 17.6,
+      "correct_per_elapsed_s": 16.93982617620865,
+      "http_200_per_send_s": 17.7,
+      "http_200_per_elapsed_s": 17.036075188573474,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 166,
+        "max": 168
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 10
+      },
+      "correct_in_window_per_s": {
+        "min": 16.6,
+        "max": 16.8
+      },
+      "http_200_in_window_per_s": {
+        "min": 16.7,
+        "max": 16.9
+      },
+      "batches": {
+        "1": 1,
+        "2": 44,
+        "4": 22
+      },
+      "batch_count": 67,
+      "executed": 177,
+      "mean_batch": 2.6417910447761193,
+      "batch_fill": 0.6604477611940298,
+      "full_batch_fraction": 0.3283582089552239,
+      "by_batch": null,
+      "suffix": "split"
+    },
+    {
+      "name": "float-head",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.447586,
+      "tail_s": 0.447586,
+      "max_send_lag_ms": 73.1,
+      "sent": 2090,
+      "status_codes": {
+        "200": 177,
+        "503": 1913
+      },
+      "http_200": 177,
+      "http_503": 1913,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1913,
+      "unsuccessful": 1913,
+      "success_rate": 0.08468899521531101,
+      "correct": 177,
+      "wrong": 0,
+      "bad_format": 0,
+      "judged": 177,
+      "accuracy": 1.0,
+      "p50_ms": 464.073,
+      "p95_ms": 499.733,
+      "p99_ms": 533.861,
+      "http_503_p95_ms": 0.853,
+      "correct_per_send_s": 17.7,
+      "correct_per_elapsed_s": 16.94171265974743,
+      "http_200_per_send_s": 17.7,
+      "http_200_per_elapsed_s": 16.94171265974743,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 165,
+        "max": 169
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 12
+      },
+      "correct_in_window_per_s": {
+        "min": 16.5,
+        "max": 16.9
+      },
+      "http_200_in_window_per_s": {
+        "min": 16.5,
+        "max": 16.9
+      },
+      "batches": {
+        "1": 1,
+        "4": 44
+      },
+      "batch_count": 45,
+      "executed": 177,
+      "mean_batch": 3.933333333333333,
+      "batch_fill": 0.9833333333333333,
+      "full_batch_fraction": 0.9777777777777777,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "float-head",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.397328,
+      "tail_s": 0.397328,
+      "max_send_lag_ms": 125.26,
+      "sent": 7500,
+      "status_codes": {
+        "200": 173,
+        "503": 7327
+      },
+      "http_200": 173,
+      "http_503": 7327,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 7327,
+      "unsuccessful": 7327,
+      "success_rate": 0.023066666666666666,
+      "correct": 173,
+      "wrong": 0,
+      "bad_format": 0,
+      "judged": 173,
+      "accuracy": 1.0,
+      "p50_ms": 482.036,
+      "p95_ms": 504.091,
+      "p99_ms": 572.012,
+      "http_503_p95_ms": 3.584,
+      "correct_per_send_s": 17.3,
+      "correct_per_elapsed_s": 16.638890299507718,
+      "http_200_per_send_s": 17.3,
+      "http_200_per_elapsed_s": 16.638890299507718,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 161,
+        "max": 165
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 12
+      },
+      "correct_in_window_per_s": {
+        "min": 16.1,
+        "max": 16.5
+      },
+      "http_200_in_window_per_s": {
+        "min": 16.1,
+        "max": 16.5
+      },
+      "batches": {
+        "1": 1,
+        "4": 43
+      },
+      "batch_count": 44,
+      "executed": 173,
+      "mean_batch": 3.9318181818181817,
+      "batch_fill": 0.9829545454545454,
+      "full_batch_fraction": 0.9772727272727273,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "float-pose",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.135725,
+      "tail_s": 0.135725,
+      "max_send_lag_ms": 92.373,
+      "sent": 2090,
+      "status_codes": {
+        "200": 313,
+        "503": 1777
+      },
+      "http_200": 313,
+      "http_503": 1777,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1777,
+      "unsuccessful": 1801,
+      "success_rate": 0.1382775119617225,
+      "correct": 289,
+      "wrong": 24,
+      "bad_format": 0,
+      "judged": 313,
+      "accuracy": 0.9233226837060703,
+      "p50_ms": 248.563,
+      "p95_ms": 296.699,
+      "p99_ms": 341.303,
+      "http_503_p95_ms": 0.982,
+      "correct_per_send_s": 28.9,
+      "correct_per_elapsed_s": 28.513007209647064,
+      "http_200_per_send_s": 31.3,
+      "http_200_per_elapsed_s": 30.88086940006758,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 281,
+        "max": 281
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 8
+      },
+      "correct_in_window_per_s": {
+        "min": 28.1,
+        "max": 28.1
+      },
+      "http_200_in_window_per_s": {
+        "min": 30.5,
+        "max": 30.5
+      },
+      "batches": {
+        "1": 1,
+        "4": 78
+      },
+      "batch_count": 79,
+      "executed": 313,
+      "mean_batch": 3.962025316455696,
+      "batch_fill": 0.990506329113924,
+      "full_batch_fraction": 0.9873417721518988,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "float-pose",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.20231,
+      "tail_s": 0.20231,
+      "max_send_lag_ms": 109.94,
+      "sent": 7500,
+      "status_codes": {
+        "200": 305,
+        "503": 7195
+      },
+      "http_200": 305,
+      "http_503": 7195,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 7195,
+      "unsuccessful": 7217,
+      "success_rate": 0.037733333333333334,
+      "correct": 283,
+      "wrong": 22,
+      "bad_format": 0,
+      "judged": 305,
+      "accuracy": 0.9278688524590164,
+      "p50_ms": 262.424,
+      "p95_ms": 310.726,
+      "p99_ms": 424.344,
+      "http_503_p95_ms": 4.744,
+      "correct_per_send_s": 28.3,
+      "correct_per_elapsed_s": 27.738816013236217,
+      "http_200_per_send_s": 30.5,
+      "http_200_per_elapsed_s": 29.89519040295776,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 271,
+        "max": 275
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 12
+      },
+      "correct_in_window_per_s": {
+        "min": 27.1,
+        "max": 27.5
+      },
+      "http_200_in_window_per_s": {
+        "min": 29.3,
+        "max": 29.7
+      },
+      "batches": {
+        "1": 1,
+        "4": 76
+      },
+      "batch_count": 77,
+      "executed": 305,
+      "mean_batch": 3.961038961038961,
+      "batch_fill": 0.9902597402597403,
+      "full_batch_fraction": 0.987012987012987,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "serial",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.088981,
+      "tail_s": 0.088981,
+      "max_send_lag_ms": 109.383,
+      "sent": 2090,
+      "status_codes": {
+        "200": 629,
+        "503": 1461
+      },
+      "http_200": 629,
+      "http_503": 1461,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1461,
+      "unsuccessful": 1521,
+      "success_rate": 0.2722488038277512,
+      "correct": 569,
+      "wrong": 60,
+      "bad_format": 0,
+      "judged": 629,
+      "accuracy": 0.904610492845787,
+      "p50_ms": 116.892,
+      "p95_ms": 187.947,
+      "p99_ms": 215.848,
+      "http_503_p95_ms": 3.787,
+      "correct_per_send_s": 56.9,
+      "correct_per_elapsed_s": 56.39816350134865,
+      "http_200_per_send_s": 62.9,
+      "http_200_per_elapsed_s": 62.345245768626185,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 553,
+        "max": 561
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 16
+      },
+      "correct_in_window_per_s": {
+        "min": 55.3,
+        "max": 56.1
+      },
+      "http_200_in_window_per_s": {
+        "min": 61.3,
+        "max": 62.1
+      },
+      "batches": {
+        "1": 1,
+        "4": 157
+      },
+      "batch_count": 158,
+      "executed": 629,
+      "mean_batch": 3.981012658227848,
+      "batch_fill": 0.995253164556962,
+      "full_batch_fraction": 0.9936708860759493,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "serial",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.096875,
+      "tail_s": 0.096875,
+      "max_send_lag_ms": 132.355,
+      "sent": 7500,
+      "status_codes": {
+        "200": 610,
+        "503": 6890
+      },
+      "http_200": 610,
+      "http_503": 6890,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 6890,
+      "unsuccessful": 6938,
+      "success_rate": 0.07493333333333334,
+      "correct": 562,
+      "wrong": 48,
+      "bad_format": 0,
+      "judged": 610,
+      "accuracy": 0.921311475409836,
+      "p50_ms": 131.905,
+      "p95_ms": 177.638,
+      "p99_ms": 260.662,
+      "http_503_p95_ms": 6.148,
+      "correct_per_send_s": 56.2,
+      "correct_per_elapsed_s": 55.660786134323736,
+      "http_200_per_send_s": 61.0,
+      "http_200_per_elapsed_s": 60.41473228102754,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 548,
+        "max": 554
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 14
+      },
+      "correct_in_window_per_s": {
+        "min": 54.8,
+        "max": 55.4
+      },
+      "http_200_in_window_per_s": {
+        "min": 59.4,
+        "max": 60.2
+      },
+      "batches": {
+        "2": 1,
+        "4": 152
+      },
+      "batch_count": 153,
+      "executed": 610,
+      "mean_batch": 3.9869281045751634,
+      "batch_fill": 0.9967320261437909,
+      "full_batch_fraction": 0.9934640522875817,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "parallel",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.09037,
+      "tail_s": 0.09037,
+      "max_send_lag_ms": 98.969,
+      "sent": 2090,
+      "status_codes": {
+        "200": 637,
+        "503": 1453
+      },
+      "http_200": 637,
+      "http_503": 1453,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1453,
+      "unsuccessful": 1514,
+      "success_rate": 0.2755980861244019,
+      "correct": 576,
+      "wrong": 61,
+      "bad_format": 0,
+      "judged": 637,
+      "accuracy": 0.9042386185243328,
+      "p50_ms": 116.413,
+      "p95_ms": 182.386,
+      "p99_ms": 220.161,
+      "http_503_p95_ms": 3.778,
+      "correct_per_send_s": 57.6,
+      "correct_per_elapsed_s": 57.0841307107668,
+      "http_200_per_send_s": 63.7,
+      "http_200_per_elapsed_s": 63.129498720066756,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 562,
+        "max": 569
+      },
+      "correct_after_window": {
+        "min": 7,
+        "max": 14
+      },
+      "correct_in_window_per_s": {
+        "min": 56.2,
+        "max": 56.9
+      },
+      "http_200_in_window_per_s": {
+        "min": 62.1,
+        "max": 62.9
+      },
+      "batches": {
+        "1": 1,
+        "4": 159
+      },
+      "batch_count": 160,
+      "executed": 637,
+      "mean_batch": 3.98125,
+      "batch_fill": 0.9953125,
+      "full_batch_fraction": 0.99375,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "parallel",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.0946,
+      "tail_s": 0.0946,
+      "max_send_lag_ms": 131.056,
+      "sent": 7500,
+      "status_codes": {
+        "200": 605,
+        "503": 6895
+      },
+      "http_200": 605,
+      "http_503": 6895,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 6895,
+      "unsuccessful": 6948,
+      "success_rate": 0.0736,
+      "correct": 552,
+      "wrong": 53,
+      "bad_format": 0,
+      "judged": 605,
+      "accuracy": 0.912396694214876,
+      "p50_ms": 132.706,
+      "p95_ms": 185.281,
+      "p99_ms": 261.33,
+      "http_503_p95_ms": 6.566,
+      "correct_per_send_s": 55.2,
+      "correct_per_elapsed_s": 54.682701642462305,
+      "http_200_per_send_s": 60.5,
+      "http_200_per_elapsed_s": 59.93303350306105,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 538,
+        "max": 544
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 14
+      },
+      "correct_in_window_per_s": {
+        "min": 53.8,
+        "max": 54.4
+      },
+      "http_200_in_window_per_s": {
+        "min": 58.9,
+        "max": 59.7
+      },
+      "batches": {
+        "1": 1,
+        "4": 151
+      },
+      "batch_count": 152,
+      "executed": 605,
+      "mean_batch": 3.9802631578947367,
+      "batch_fill": 0.9950657894736842,
+      "full_batch_fraction": 0.993421052631579,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "tf",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.290717,
+      "tail_s": 0.290717,
+      "max_send_lag_ms": 77.655,
+      "sent": 2090,
+      "status_codes": {
+        "200": 225,
+        "503": 1865
+      },
+      "http_200": 225,
+      "http_503": 1865,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1865,
+      "unsuccessful": 1866,
+      "success_rate": 0.10717703349282297,
+      "correct": 224,
+      "wrong": 1,
+      "bad_format": 0,
+      "judged": 225,
+      "accuracy": 0.9955555555555555,
+      "p50_ms": 338.766,
+      "p95_ms": 415.491,
+      "p99_ms": 936.434,
+      "http_503_p95_ms": 0.904,
+      "correct_per_send_s": 22.4,
+      "correct_per_elapsed_s": 21.7671907603717,
+      "http_200_per_send_s": 22.5,
+      "http_200_per_elapsed_s": 21.86436571912336,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 213,
+        "max": 216
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 11
+      },
+      "correct_in_window_per_s": {
+        "min": 21.3,
+        "max": 21.6
+      },
+      "http_200_in_window_per_s": {
+        "min": 21.3,
+        "max": 21.7
+      },
+      "batches": {
+        "1": 1,
+        "4": 56
+      },
+      "batch_count": 57,
+      "executed": 225,
+      "mean_batch": 3.9473684210526314,
+      "batch_fill": 0.9868421052631579,
+      "full_batch_fraction": 0.9824561403508771,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "tf",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.203727,
+      "tail_s": 0.203727,
+      "max_send_lag_ms": 106.022,
+      "sent": 7500,
+      "status_codes": {
+        "200": 217,
+        "503": 7283
+      },
+      "http_200": 217,
+      "http_503": 7283,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 7283,
+      "unsuccessful": 7285,
+      "success_rate": 0.028666666666666667,
+      "correct": 215,
+      "wrong": 2,
+      "bad_format": 0,
+      "judged": 217,
+      "accuracy": 0.9907834101382489,
+      "p50_ms": 355.334,
+      "p95_ms": 442.659,
+      "p99_ms": 986.074,
+      "http_503_p95_ms": 4.678,
+      "correct_per_send_s": 21.5,
+      "correct_per_elapsed_s": 21.070732292230083,
+      "http_200_per_send_s": 21.7,
+      "http_200_per_elapsed_s": 21.266739104250828,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 207,
+        "max": 207
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 8
+      },
+      "correct_in_window_per_s": {
+        "min": 20.7,
+        "max": 20.7
+      },
+      "http_200_in_window_per_s": {
+        "min": 20.9,
+        "max": 20.9
+      },
+      "batches": {
+        "1": 1,
+        "4": 54
+      },
+      "batch_count": 55,
+      "executed": 217,
+      "mean_batch": 3.9454545454545453,
+      "batch_fill": 0.9863636363636363,
+      "full_batch_fraction": 0.9818181818181818,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "tf",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.529995,
+      "tail_s": 0.529995,
+      "max_send_lag_ms": 11.075,
+      "sent": 2090,
+      "status_codes": {
+        "200": 118,
+        "503": 1972
+      },
+      "http_200": 118,
+      "http_503": 1972,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1972,
+      "unsuccessful": 1972,
+      "success_rate": 0.05645933014354067,
+      "correct": 118,
+      "wrong": 0,
+      "bad_format": 0,
+      "judged": 118,
+      "accuracy": 1.0,
+      "p50_ms": 676.692,
+      "p95_ms": 826.189,
+      "p99_ms": 1024.253,
+      "http_503_p95_ms": 1.094,
+      "correct_per_send_s": 11.8,
+      "correct_per_elapsed_s": 11.206083193771697,
+      "http_200_per_send_s": 11.8,
+      "http_200_per_elapsed_s": 11.206083193771697,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 110,
+        "max": 110
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 8
+      },
+      "correct_in_window_per_s": {
+        "min": 11.0,
+        "max": 11.0
+      },
+      "http_200_in_window_per_s": {
+        "min": 11.0,
+        "max": 11.0
+      },
+      "batches": {
+        "1": 16,
+        "3": 14,
+        "4": 15
+      },
+      "batch_count": 45,
+      "executed": 118,
+      "mean_batch": 2.6222222222222222,
+      "batch_fill": 0.6555555555555556,
+      "full_batch_fraction": 0.3333333333333333,
+      "by_batch": null,
+      "suffix": "split"
+    },
+    {
+      "name": "tf",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.742175,
+      "tail_s": 0.742175,
+      "max_send_lag_ms": 132.683,
+      "sent": 7500,
+      "status_codes": {
+        "200": 93,
+        "503": 7407
+      },
+      "http_200": 93,
+      "http_503": 7407,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 7407,
+      "unsuccessful": 7407,
+      "success_rate": 0.0124,
+      "correct": 93,
+      "wrong": 0,
+      "bad_format": 0,
+      "judged": 93,
+      "accuracy": 1.0,
+      "p50_ms": 916.498,
+      "p95_ms": 1029.146,
+      "p99_ms": 1034.626,
+      "http_503_p95_ms": 4.611,
+      "correct_per_send_s": 9.3,
+      "correct_per_elapsed_s": 8.657464619595194,
+      "http_200_per_send_s": 9.3,
+      "http_200_per_elapsed_s": 8.657464619595194,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 84,
+        "max": 84
+      },
+      "correct_after_window": {
+        "min": 9,
+        "max": 9
+      },
+      "correct_in_window_per_s": {
+        "min": 8.4,
+        "max": 8.4
+      },
+      "http_200_in_window_per_s": {
+        "min": 8.4,
+        "max": 8.4
+      },
+      "batches": {
+        "1": 13,
+        "3": 12,
+        "4": 11
+      },
+      "batch_count": 36,
+      "executed": 93,
+      "mean_batch": 2.5833333333333335,
+      "batch_fill": 0.6458333333333334,
+      "full_batch_fraction": 0.3055555555555556,
+      "by_batch": null,
+      "suffix": "split"
+    },
+    {
+      "name": "control",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.449653,
+      "tail_s": 0.449653,
+      "max_send_lag_ms": 74.635,
+      "sent": 2090,
+      "status_codes": {
+        "200": 157,
+        "503": 1933
+      },
+      "http_200": 157,
+      "http_503": 1933,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1933,
+      "unsuccessful": 1933,
+      "success_rate": 0.07511961722488038,
+      "correct": 157,
+      "wrong": 0,
+      "bad_format": 0,
+      "judged": 157,
+      "accuracy": 1.0,
+      "p50_ms": 517.675,
+      "p95_ms": 595.116,
+      "p99_ms": 703.846,
+      "http_503_p95_ms": 0.817,
+      "correct_per_send_s": 15.7,
+      "correct_per_elapsed_s": 15.02442234206246,
+      "http_200_per_send_s": 15.7,
+      "http_200_per_elapsed_s": 15.02442234206246,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 145,
+        "max": 149
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 12
+      },
+      "correct_in_window_per_s": {
+        "min": 14.5,
+        "max": 14.9
+      },
+      "http_200_in_window_per_s": {
+        "min": 14.5,
+        "max": 14.9
+      },
+      "batches": {
+        "1": 1,
+        "4": 39
+      },
+      "batch_count": 40,
+      "executed": 157,
+      "mean_batch": 3.925,
+      "batch_fill": 0.98125,
+      "full_batch_fraction": 0.975,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "control",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.344611,
+      "tail_s": 0.344611,
+      "max_send_lag_ms": 93.685,
+      "sent": 7500,
+      "status_codes": {
+        "200": 153,
+        "503": 7347
+      },
+      "http_200": 153,
+      "http_503": 7347,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 7347,
+      "unsuccessful": 7347,
+      "success_rate": 0.0204,
+      "correct": 153,
+      "wrong": 0,
+      "bad_format": 0,
+      "judged": 153,
+      "accuracy": 1.0,
+      "p50_ms": 534.02,
+      "p95_ms": 594.118,
+      "p99_ms": 737.275,
+      "http_503_p95_ms": 4.121,
+      "correct_per_send_s": 15.3,
+      "correct_per_elapsed_s": 14.790309659783244,
+      "http_200_per_send_s": 15.3,
+      "http_200_per_elapsed_s": 14.790309659783244,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 145,
+        "max": 145
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 8
+      },
+      "correct_in_window_per_s": {
+        "min": 14.5,
+        "max": 14.5
+      },
+      "http_200_in_window_per_s": {
+        "min": 14.5,
+        "max": 14.5
+      },
+      "batches": {
+        "1": 1,
+        "4": 38
+      },
+      "batch_count": 39,
+      "executed": 153,
+      "mean_batch": 3.923076923076923,
+      "batch_fill": 0.9807692307692307,
+      "full_batch_fraction": 0.9743589743589743,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "control",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.356426,
+      "tail_s": 0.356426,
+      "max_send_lag_ms": 85.125,
+      "sent": 2090,
+      "status_codes": {
+        "200": 162,
+        "503": 1928
+      },
+      "http_200": 162,
+      "http_503": 1928,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1928,
+      "unsuccessful": 1928,
+      "success_rate": 0.07751196172248803,
+      "correct": 162,
+      "wrong": 0,
+      "bad_format": 0,
+      "judged": 162,
+      "accuracy": 1.0,
+      "p50_ms": 499.732,
+      "p95_ms": 581.802,
+      "p99_ms": 666.447,
+      "http_503_p95_ms": 7.416,
+      "correct_per_send_s": 16.2,
+      "correct_per_elapsed_s": 15.642461984472249,
+      "http_200_per_send_s": 16.2,
+      "http_200_per_elapsed_s": 15.642461984472249,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 153,
+        "max": 153
+      },
+      "correct_after_window": {
+        "min": 9,
+        "max": 9
+      },
+      "correct_in_window_per_s": {
+        "min": 15.3,
+        "max": 15.3
+      },
+      "http_200_in_window_per_s": {
+        "min": 15.3,
+        "max": 15.3
+      },
+      "batches": {
+        "1": 22,
+        "3": 20,
+        "4": 20
+      },
+      "batch_count": 62,
+      "executed": 162,
+      "mean_batch": 2.6129032258064515,
+      "batch_fill": 0.6532258064516129,
+      "full_batch_fraction": 0.3225806451612903,
+      "by_batch": null,
+      "suffix": "split"
+    },
+    {
+      "name": "control",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.308276,
+      "tail_s": 0.308276,
+      "max_send_lag_ms": 103.857,
+      "sent": 7500,
+      "status_codes": {
+        "200": 161,
+        "503": 7339
+      },
+      "http_200": 161,
+      "http_503": 7339,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 7339,
+      "unsuccessful": 7339,
+      "success_rate": 0.021466666666666665,
+      "correct": 161,
+      "wrong": 0,
+      "bad_format": 0,
+      "judged": 161,
+      "accuracy": 1.0,
+      "p50_ms": 512.644,
+      "p95_ms": 593.293,
+      "p99_ms": 645.643,
+      "http_503_p95_ms": 6.746,
+      "correct_per_send_s": 16.1,
+      "correct_per_elapsed_s": 15.618518557322293,
+      "http_200_per_send_s": 16.1,
+      "http_200_per_elapsed_s": 15.618518557322293,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 153,
+        "max": 153
+      },
+      "correct_after_window": {
+        "min": 8,
+        "max": 8
+      },
+      "correct_in_window_per_s": {
+        "min": 15.3,
+        "max": 15.3
+      },
+      "http_200_in_window_per_s": {
+        "min": 15.3,
+        "max": 15.3
+      },
+      "batches": {
+        "1": 13,
+        "2": 8,
+        "3": 28,
+        "4": 12
+      },
+      "batch_count": 61,
+      "executed": 161,
+      "mean_batch": 2.639344262295082,
+      "batch_fill": 0.6598360655737705,
+      "full_batch_fraction": 0.19672131147540983,
+      "by_batch": null,
+      "suffix": "split"
+    },
+    {
+      "name": "ranked-zero",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.097932,
+      "tail_s": 0.097932,
+      "max_send_lag_ms": 98.047,
+      "sent": 2090,
+      "status_codes": {
+        "200": 628,
+        "503": 1462
+      },
+      "http_200": 628,
+      "http_503": 1462,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1462,
+      "unsuccessful": 1510,
+      "success_rate": 0.27751196172248804,
+      "correct": 580,
+      "wrong": 48,
+      "bad_format": 0,
+      "judged": 628,
+      "accuracy": 0.9235668789808917,
+      "p50_ms": 117.576,
+      "p95_ms": 158.903,
+      "p99_ms": 211.403,
+      "http_503_p95_ms": 3.253,
+      "correct_per_send_s": 58.0,
+      "correct_per_elapsed_s": 57.43750304517796,
+      "http_200_per_send_s": 62.8,
+      "http_200_per_elapsed_s": 62.19095157305476,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 569,
+        "max": 573
+      },
+      "correct_after_window": {
+        "min": 7,
+        "max": 11
+      },
+      "correct_in_window_per_s": {
+        "min": 56.9,
+        "max": 57.3
+      },
+      "http_200_in_window_per_s": {
+        "min": 61.6,
+        "max": 62.0
+      },
+      "batches": {
+        "1": 1,
+        "3": 1,
+        "4": 156
+      },
+      "batch_count": 158,
+      "executed": 628,
+      "mean_batch": 3.9746835443037973,
+      "batch_fill": 0.9936708860759493,
+      "full_batch_fraction": 0.9873417721518988,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "ranked-zero",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.10667,
+      "tail_s": 0.10667,
+      "max_send_lag_ms": 122.727,
+      "sent": 7500,
+      "status_codes": {
+        "200": 617,
+        "503": 6883
+      },
+      "http_200": 617,
+      "http_503": 6883,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 6883,
+      "unsuccessful": 6930,
+      "success_rate": 0.076,
+      "correct": 570,
+      "wrong": 47,
+      "bad_format": 0,
+      "judged": 617,
+      "accuracy": 0.9238249594813615,
+      "p50_ms": 127.955,
+      "p95_ms": 169.655,
+      "p99_ms": 252.152,
+      "http_503_p95_ms": 5.576,
+      "correct_per_send_s": 57.0,
+      "correct_per_elapsed_s": 56.398398285488696,
+      "http_200_per_send_s": 61.7,
+      "http_200_per_elapsed_s": 61.04879253008162,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 556,
+        "max": 563
+      },
+      "correct_after_window": {
+        "min": 7,
+        "max": 14
+      },
+      "correct_in_window_per_s": {
+        "min": 55.6,
+        "max": 56.3
+      },
+      "http_200_in_window_per_s": {
+        "min": 60.1,
+        "max": 60.9
+      },
+      "batches": {
+        "1": 1,
+        "4": 154
+      },
+      "batch_count": 155,
+      "executed": 617,
+      "mean_batch": 3.9806451612903224,
+      "batch_fill": 0.9951612903225806,
+      "full_batch_fraction": 0.9935483870967742,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "levels-zero",
+      "stage": "high",
+      "rps": 209,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.168689,
+      "tail_s": 0.168689,
+      "max_send_lag_ms": 95.443,
+      "sent": 2090,
+      "status_codes": {
+        "200": 640,
+        "503": 1450
+      },
+      "http_200": 640,
+      "http_503": 1450,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 1450,
+      "unsuccessful": 1517,
+      "success_rate": 0.27416267942583733,
+      "correct": 573,
+      "wrong": 67,
+      "bad_format": 0,
+      "judged": 640,
+      "accuracy": 0.8953125,
+      "p50_ms": 116.752,
+      "p95_ms": 166.758,
+      "p99_ms": 216.55,
+      "http_503_p95_ms": 2.159,
+      "correct_per_send_s": 57.3,
+      "correct_per_elapsed_s": 56.34944681659553,
+      "http_200_per_send_s": 64.0,
+      "http_200_per_elapsed_s": 62.93830010928645,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 564,
+        "max": 564
+      },
+      "correct_after_window": {
+        "min": 9,
+        "max": 9
+      },
+      "correct_in_window_per_s": {
+        "min": 56.4,
+        "max": 56.4
+      },
+      "http_200_in_window_per_s": {
+        "min": 62.8,
+        "max": 62.8
+      },
+      "batches": {
+        "1": 1,
+        "3": 1,
+        "4": 159
+      },
+      "batch_count": 161,
+      "executed": 640,
+      "mean_batch": 3.9751552795031055,
+      "batch_fill": 0.9937888198757764,
+      "full_batch_fraction": 0.9875776397515528,
+      "by_batch": null,
+      "suffix": "main"
+    },
+    {
+      "name": "levels-zero",
+      "stage": "peak",
+      "rps": 750,
+      "seconds": 10,
+      "batch": 4,
+      "elapsed_s": 10.124706,
+      "tail_s": 0.124706,
+      "max_send_lag_ms": 124.894,
+      "sent": 7500,
+      "status_codes": {
+        "200": 621,
+        "503": 6879
+      },
+      "http_200": 621,
+      "http_503": 6879,
+      "http_504": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "failed": 6879,
+      "unsuccessful": 6926,
+      "success_rate": 0.07653333333333333,
+      "correct": 574,
+      "wrong": 47,
+      "bad_format": 0,
+      "judged": 621,
+      "accuracy": 0.9243156199677939,
+      "p50_ms": 129.374,
+      "p95_ms": 181.636,
+      "p99_ms": 253.002,
+      "http_503_p95_ms": 5.623,
+      "correct_per_send_s": 57.4,
+      "correct_per_elapsed_s": 56.69300422155468,
+      "http_200_per_send_s": 62.1,
+      "http_200_per_elapsed_s": 61.335114323319615,
+      "timing": "scheduled_bounds",
+      "correct_in_window": {
+        "min": 561,
+        "max": 567
+      },
+      "correct_after_window": {
+        "min": 7,
+        "max": 13
+      },
+      "correct_in_window_per_s": {
+        "min": 56.1,
+        "max": 56.7
+      },
+      "http_200_in_window_per_s": {
+        "min": 60.5,
+        "max": 61.1
+      },
+      "batches": {
+        "1": 1,
+        "4": 155
+      },
+      "batch_count": 156,
+      "executed": 621,
+      "mean_batch": 3.980769230769231,
+      "batch_fill": 0.9951923076923077,
+      "full_batch_fraction": 0.9935897435897436,
+      "by_batch": null,
+      "suffix": "main"
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "float",
+      "stage": "high",
+      "suffix": "split",
+      "delta": {
+        "batch_fill": -0.3144305019305019,
+        "correct": 3,
+        "wrong": 0,
+        "failed": -3,
+        "http_503": -3,
+        "p50_ms": -14.603000000000065,
+        "p95_ms": -43.391000000000076,
+        "p99_ms": 10.514999999999986,
+        "http_503_p95_ms": 0.245,
+        "correct_per_send_s": 0.29999999999999893,
+        "correct_per_elapsed_s": 0.4599409709900062,
+        "http_200_per_send_s": 0.29999999999999893,
+        "http_200_per_elapsed_s": 0.4599409709900062,
+        "correct_in_window_per_s": {
+          "min": 0.10000000000000142,
+          "max": 0.5
+        },
+        "http_200_in_window_per_s": {
+          "min": 0.10000000000000142,
+          "max": 0.5
+        },
+        "correct_after_window": {
+          "min": -2,
+          "max": 2
+        }
+      }
+    },
+    {
+      "name": "float",
+      "stage": "peak",
+      "suffix": "split",
+      "delta": {
+        "batch_fill": -0.30036855036855037,
+        "correct": 3,
+        "wrong": 0,
+        "failed": -3,
+        "http_503": -3,
+        "p50_ms": -14.557000000000016,
+        "p95_ms": 62.172000000000025,
+        "p99_ms": -53.075000000000045,
+        "http_503_p95_ms": 2.126,
+        "correct_per_send_s": 0.3000000000000007,
+        "correct_per_elapsed_s": 0.24185886151399671,
+        "http_200_per_send_s": 0.3000000000000007,
+        "http_200_per_elapsed_s": 0.24185886151399671,
+        "correct_in_window_per_s": {
+          "min": 0.29999999999999893,
+          "max": 0.3999999999999986
+        },
+        "http_200_in_window_per_s": {
+          "min": 0.29999999999999893,
+          "max": 0.3999999999999986
+        },
+        "correct_after_window": {
+          "min": -1,
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "float-det",
+      "stage": "high",
+      "suffix": "split",
+      "delta": {
+        "batch_fill": -0.329630788485607,
+        "correct": -6,
+        "wrong": -1,
+        "failed": 7,
+        "http_503": 7,
+        "p50_ms": 23.140000000000043,
+        "p95_ms": 26.088000000000022,
+        "p99_ms": 29.870000000000005,
+        "http_503_p95_ms": 0.14100000000000001,
+        "correct_per_send_s": -0.6000000000000014,
+        "correct_per_elapsed_s": -0.7123472117049161,
+        "http_200_per_send_s": -0.6999999999999993,
+        "http_200_per_elapsed_s": -0.8099123695955264,
+        "correct_in_window_per_s": {
+          "min": -0.8000000000000007,
+          "max": -0.6000000000000014
+        },
+        "http_200_in_window_per_s": {
+          "min": -0.8999999999999986,
+          "max": -0.6999999999999993
+        },
+        "correct_after_window": {
+          "min": 0,
+          "max": 2
+        }
+      }
+    },
+    {
+      "name": "float-det",
+      "stage": "peak",
+      "suffix": "split",
+      "delta": {
+        "batch_fill": -0.32324789097988327,
+        "correct": -5,
+        "wrong": 1,
+        "failed": 4,
+        "http_503": 4,
+        "p50_ms": 13.326999999999998,
+        "p95_ms": -30.642999999999972,
+        "p99_ms": -37.059999999999945,
+        "http_503_p95_ms": -1.4280000000000004,
+        "correct_per_send_s": -0.5,
+        "correct_per_elapsed_s": -0.5346234751712515,
+        "http_200_per_send_s": -0.40000000000000213,
+        "http_200_per_elapsed_s": -0.4383744628064292,
+        "correct_in_window_per_s": {
+          "min": -0.6999999999999993,
+          "max": -0.09999999999999787
+        },
+        "http_200_in_window_per_s": {
+          "min": -0.6000000000000014,
+          "max": 0.0
+        },
+        "correct_after_window": {
+          "min": -4,
+          "max": 2
+        }
+      }
+    },
+    {
+      "name": "tf",
+      "stage": "high",
+      "suffix": "split",
+      "delta": {
+        "batch_fill": -0.3312865497076023,
+        "correct": -106,
+        "wrong": -1,
+        "failed": 107,
+        "http_503": 107,
+        "p50_ms": 337.926,
+        "p95_ms": 410.698,
+        "p99_ms": 87.81899999999996,
+        "http_503_p95_ms": 0.19000000000000006,
+        "correct_per_send_s": -10.599999999999998,
+        "correct_per_elapsed_s": -10.561107566600004,
+        "http_200_per_send_s": -10.7,
+        "http_200_per_elapsed_s": -10.658282525351662,
+        "correct_in_window_per_s": {
+          "min": -10.600000000000001,
+          "max": -10.3
+        },
+        "http_200_in_window_per_s": {
+          "min": -10.7,
+          "max": -10.3
+        },
+        "correct_after_window": {
+          "min": -3,
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "tf",
+      "stage": "peak",
+      "suffix": "split",
+      "delta": {
+        "batch_fill": -0.34053030303030296,
+        "correct": -122,
+        "wrong": -2,
+        "failed": 124,
+        "http_503": 124,
+        "p50_ms": 561.164,
+        "p95_ms": 586.487,
+        "p99_ms": 48.55200000000002,
+        "http_503_p95_ms": -0.06700000000000017,
+        "correct_per_send_s": -12.2,
+        "correct_per_elapsed_s": -12.41326767263489,
+        "http_200_per_send_s": -12.399999999999999,
+        "http_200_per_elapsed_s": -12.609274484655634,
+        "correct_in_window_per_s": {
+          "min": -12.299999999999999,
+          "max": -12.299999999999999
+        },
+        "http_200_in_window_per_s": {
+          "min": -12.499999999999998,
+          "max": -12.499999999999998
+        },
+        "correct_after_window": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    },
+    {
+      "name": "control",
+      "stage": "high",
+      "suffix": "split",
+      "delta": {
+        "batch_fill": -0.3280241935483871,
+        "correct": 5,
+        "wrong": 0,
+        "failed": -5,
+        "http_503": -5,
+        "p50_ms": -17.942999999999927,
+        "p95_ms": -13.313999999999965,
+        "p99_ms": -37.399,
+        "http_503_p95_ms": 6.599,
+        "correct_per_send_s": 0.5,
+        "correct_per_elapsed_s": 0.6180396424097889,
+        "http_200_per_send_s": 0.5,
+        "http_200_per_elapsed_s": 0.6180396424097889,
+        "correct_in_window_per_s": {
+          "min": 0.40000000000000036,
+          "max": 0.8000000000000007
+        },
+        "http_200_in_window_per_s": {
+          "min": 0.40000000000000036,
+          "max": 0.8000000000000007
+        },
+        "correct_after_window": {
+          "min": -3,
+          "max": 1
+        }
+      }
+    },
+    {
+      "name": "control",
+      "stage": "peak",
+      "suffix": "split",
+      "delta": {
+        "batch_fill": -0.3209331651954602,
+        "correct": 8,
+        "wrong": 0,
+        "failed": -8,
+        "http_503": -8,
+        "p50_ms": -21.375999999999976,
+        "p95_ms": -0.8250000000000455,
+        "p99_ms": -91.63199999999995,
+        "http_503_p95_ms": 2.625,
+        "correct_per_send_s": 0.8000000000000007,
+        "correct_per_elapsed_s": 0.8282088975390494,
+        "http_200_per_send_s": 0.8000000000000007,
+        "http_200_per_elapsed_s": 0.8282088975390494,
+        "correct_in_window_per_s": {
+          "min": 0.8000000000000007,
+          "max": 0.8000000000000007
+        },
+        "http_200_in_window_per_s": {
+          "min": 0.8000000000000007,
+          "max": 0.8000000000000007
+        },
+        "correct_after_window": {
+          "min": 0,
+          "max": 0
+        }
+      }
+    }
+  ],
+  "notes": [
+    "발송 시간 기준 처리량에는 구간 종료 뒤 도착한 결과도 포함된다.",
+    "전체 경과 시간은 발송 시작부터 마지막 응답 수집까지이며 최소 10초로 기록된다.",
+    "배치 채움률은 실행 장수를 최대 배치 크기와 배치 실행 수의 곱으로 나눈 값이다.",
+    "구간 내 정답 처리량은 완료 시각의 범위로 계산하며 경계 1μs 이내는 미확정이다.",
+    "차이는 같은 후보와 단계에서 비교 정책 값에서 main 값을 뺀 결과다."
+  ]
+}
