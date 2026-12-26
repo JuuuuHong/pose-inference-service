@@ -8,6 +8,7 @@ import json
 import math
 
 from balance_review import SHAPES, arrivals
+import elastic
 import scaling_review as sr
 from simulate import TIMEOUT
 
@@ -165,10 +166,10 @@ def templates():
     resources = source["Resources"]
     host = resources["HostGroup"]["Properties"]
     alarm = resources["ScaleOutAlarm"]["Properties"]
-    if (int(host["DesiredCapacity"]) != 8 or alarm["Threshold"] != 250
+    if (int(host["DesiredCapacity"]) != elastic.START or alarm["Threshold"] != 250
             or host.get("HealthCheckType", "EC2") != "EC2"
             or resources["HostTemplate"]["Properties"]["LaunchTemplateData"]["InstanceType"] != "g6.xlarge"):
-        raise ValueError("현재 기본 배포 정책과 분석의 guard8 가정이 다릅니다.")
+        raise ValueError("현재 기본 배포 정책과 분석의 가정이 다릅니다.")
     checked = {}
     rules = {"guard8": sr.GUARD_RULE, **{f"early{n}": sr.RULES[f"early{n}"] for n in INITIAL},
              "early4-201": sr.Rule(4, 201, 20)}

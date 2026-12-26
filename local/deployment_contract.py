@@ -24,6 +24,22 @@ HOSTS = {"g6.xlarge": (4, 16), "g6.2xlarge": (8, 32),
          "g4dn.xlarge": (4, 16), "g4dn.2xlarge": (8, 32)}
 ENDPOINT = "http://${Alb.DNSName}"
 PROBE = 'python -c "import urllib.request as u; u.urlopen(\'http://127.0.0.1:8080/health\', timeout=3)"'
+# 호스트가 종료될 때 Docker가 멈추기 전에 서비스 컨테이너부터 멈추는 설정이다. Docker는 자신이 멈출 때
+# 컨테이너를 기본 10초 뒤 강제로 끝내므로, 그 전에 서비스가 스스로 끝날 때까지 기다리게 한다.
+# 기다리는 시간은 서비스가 종료 신호 뒤 요청을 받는 시간보다 길어야 하고, 명령 전체의 제한은 그보다 길어야 한다.
+DRAIN_STOP_S, DRAIN_LIMIT_S = 30, 40
+DRAIN_HOOK = """cat > /usr/local/bin/drain-inference <<'DRAIN'
+#!/bin/sh
+ids=$(docker ps -q --filter label=com.amazonaws.ecs.container-name={name})
+[ -z "$ids" ] || timeout {limit} docker stop -t {stop} $ids
+DRAIN
+chmod 755 /usr/local/bin/drain-inference
+mkdir -p /etc/systemd/system/docker.service.d
+cat > /etc/systemd/system/docker.service.d/drain.conf <<'UNIT'
+[Service]
+ExecStop=-/usr/local/bin/drain-inference
+UNIT
+systemctl daemon-reload"""
 
 
 def _require(condition, message):
@@ -88,10 +104,18 @@ def _hosts(resources, props):
              "시뮬레이션에 가정한 EC2 상태 검사와 최신 호스트 우선 종료 정책을 확인하세요.")
     for key, size in (("ScaleIn", low), ("ScaleOut", high)):
         policy = props[key]
+        if key == "ScaleIn":
+            style, change = "SimpleScaling", policy["ScalingAdjustment"]
+        else:
+            # 단순 조정은 죽은 호스트를 교체하는 동안과 그 뒤 쿨다운 동안 새 확대를 미룬다. 확대는 단계 조정이어야 한다.
+            step, = policy["StepAdjustments"]
+            _require(set(step) == {"MetricIntervalLowerBound", "ScalingAdjustment"}
+                     and _int(step["MetricIntervalLowerBound"], "확대 단계의 하한", 0, 0) == 0,
+                     "확대는 경보 기준 이상 전체를 한 단계로 받아야 합니다.")
+            style, change = "StepScaling", step["ScalingAdjustment"]
         _require(policy["AutoScalingGroupName"] == _ref("HostGroup")
-                 and policy.get("PolicyType", "SimpleScaling") == "SimpleScaling"
-                 and policy["AdjustmentType"] == "ExactCapacity"
-                 and _int(policy["ScalingAdjustment"], key, 2, 8) == size, f"{key}의 ASG 연결과 대수를 확인하세요.")
+                 and policy.get("PolicyType", "SimpleScaling") == style and policy["AdjustmentType"] == "ExactCapacity"
+                 and _int(change, key, 2, 8) == size, f"{key}의 정책 종류, ASG 연결과 대수를 확인하세요.")
     for name in ("ScaleInAlarm", "ScaleOutAlarm", "DemandDropAlarm"):
         if name == "DemandDropAlarm" and name not in resources:
             continue
@@ -119,14 +143,23 @@ def _hosts(resources, props):
     # gp2의 처리량 버스트 상한은 170GiB를 넘어야 초당 250MiB가 된다. 그보다 작으면 gp3보다 느리다.
     _int(disk["Ebs"]["VolumeSize"], "루트 볼륨", 171, kit.EBS_MAX_GB)
     lines = launch["UserData"]["Fn::Base64"]["Fn::Sub"].splitlines()
-    _require(lines[:2] == ["#!/bin/bash", "cat >> /etc/ecs/ecs.config <<EOF"] and lines[-1] == "EOF",
+    _require(lines[:2] == ["#!/bin/bash", "cat >> /etc/ecs/ecs.config <<EOF"] and lines.count("EOF") == 1,
              "호스트의 ECS 설정 기록 방식을 확인하세요.")
-    _require("EOF" not in lines[2:-1], "호스트 설정 파일의 끝 표시가 중복됩니다.")
+    # ECS 설정을 먼저 기록한다. 그 뒤의 종료 설정이 실패해도 호스트는 클러스터에 등록된다.
+    end = lines.index("EOF")
+    config, hook = lines[2:end], lines[end + 1:]
     for key in ("ECS_CLUSTER", "ECS_ENABLE_GPU_SUPPORT", "ECS_ENABLE_AWSLOGS_EXECUTIONROLE_OVERRIDE",
                 "ECS_AWSVPC_BLOCK_IMDS", "ECS_DISABLE_PRIVILEGED"):
         expected = props["Cluster"]["ClusterName"]["Fn::Sub"] if key == "ECS_CLUSTER" else "true"
-        _require([s for s in lines[2:-1] if s.startswith(key + "=")] == [f"{key}={expected}"],
+        _require([s for s in config if s.startswith(key + "=")] == [f"{key}={expected}"],
                  f"호스트의 {key} 설정이 중복되거나 다릅니다.")
+    names = [c.get("Name") for c in task["ContainerDefinitions"]]
+    _require(len(names) == 1 and isinstance(names[0], str) and re.fullmatch(r"[a-z][a-z0-9-]*", names[0]),
+             "호스트 종료 설정이 가리킬 서비스 컨테이너 이름을 확인하세요.")
+    _require(hook == DRAIN_HOOK.format(name=names[0], stop=DRAIN_STOP_S, limit=DRAIN_LIMIT_S).splitlines(),
+             "호스트가 종료될 때 서비스 컨테이너부터 멈추는 설정을 확인하세요.")
+    # Fn::Sub는 ${이름}을 템플릿 값으로 바꾼다. 셸 변수를 그 모양으로 쓰면 스택 생성이 실패한다.
+    _require(all("${" not in line for line in hook), "호스트 종료 설정에 템플릿 치환 표기가 있습니다.")
     return dict(instance_type=kind, host_vcpu=cpu, host_memory_mib=memory * 1024,
                 task_cpu_units=units, task_vcpu=units / 1024, task_memory_mib=mib,
                 gpu_min=low, gpu_desired=desired, gpu_max=high)

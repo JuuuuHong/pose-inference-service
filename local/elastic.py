@@ -1,6 +1,8 @@
 """ASG 확장 후보와 동일한 임계값으로 부하 및 과금 대수를 추정한다."""
 from dataclasses import dataclass
 
+# 제출 템플릿이 처음 띄우는 GPU 호스트 수. 1대를 잃어도 나머지가 1·2단계를 처리하고, 3단계 전까지 8대로 늘릴 시간이 있다.
+START = 4
 SCALE_OUT = 250
 SCALE_IN = 200
 LOW_PERIODS = 2
@@ -11,6 +13,16 @@ DROP_MINIMUM = 5_000
 # CloudWatch의 DIFF_TIME과 동일하게 60초 간격이 아니면 연속 비교를 중단한다.
 PREVIOUS_REQUESTS = "IF(DIFF_TIME(requests) == 60, requests - DIFF(requests), 0)"
 _ASSUME_READY = object()
+
+
+def scale_out(size):
+    """확대 정책의 속성. 경보가 울리면 바로 size대로 늘린다.
+
+    단순 조정(SimpleScaling)은 장애로 죽은 호스트를 교체하는 동안과 그 뒤 쿨다운 동안 새 확대를 미룬다. 단계 조정은
+    그동안에도 경보에 반응한다.
+    """
+    return {"AutoScalingGroupName": {"Ref": "HostGroup"}, "PolicyType": "StepScaling", "AdjustmentType": "ExactCapacity",
+            "StepAdjustments": [{"MetricIntervalLowerBound": 0, "ScalingAdjustment": size}]}
 
 
 def demand_drop_expression(minimum=2):
@@ -51,6 +63,7 @@ def demand_dropped(history, requests, elb5xx, healthy, minimum):
 
 @dataclass
 class CapacityPlan:
+    """시작 대수는 reserve면 최대, 아니면 최소다. 제출 템플릿처럼 START대로 시작하는 경우는 score_frontier의 initial로 본다."""
     minimum: int
     maximum: int
     boot_seconds: int

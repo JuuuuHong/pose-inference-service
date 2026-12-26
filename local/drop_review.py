@@ -7,6 +7,7 @@ from pathlib import Path
 
 import yaml
 
+import elastic
 import scaling_review as sr
 from policy_kit import template_check as kit
 
@@ -40,7 +41,7 @@ def template(name):
     if (installed is not None and (installed["Type"] != "AWS::CloudWatch::Alarm"
                                   or installed["Properties"]["AlarmActions"] != [{"Ref": "ScaleIn"}])):
         raise ValueError("동일한 이름의 다른 자원이 있습니다.")
-    if (int(resources["HostGroup"]["Properties"]["DesiredCapacity"]) != 8
+    if (int(resources["HostGroup"]["Properties"]["DesiredCapacity"]) != elastic.START
             or resources["ScaleOutAlarm"]["Properties"]["Threshold"] != 250
             or resources["ScaleInAlarm"]["Properties"]["Threshold"] != LOW
             or resources["ScaleInAlarm"]["Properties"]["EvaluationPeriods"] != 20

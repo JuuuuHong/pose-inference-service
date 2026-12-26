@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from candidate import ROOT, _reference_form, candidate
-from elastic import CapacityPlan, RESERVE_LOW_PERIODS
+from elastic import CapacityPlan, RESERVE_LOW_PERIODS, START
 from optimize import safe, upper_bound
 from policy_kit.template_check import load_template
 from simulate import simulate
@@ -66,7 +66,10 @@ class OptimizationTests(unittest.TestCase):
         selected = load_template((ROOT / "exam/template.yaml").read_text())
         # 맞춤 이미지를 연결했어도 확장 설정은 같은 기준 이미지 형태에서 비교한다.
         _reference_form(selected)
-        self.assertEqual(selected, load_template(candidate(reserve=True)[0]))
+        # 처음 띄우는 대수만 후보 생성기의 기본값(8대)과 다르다.
+        expected = load_template(candidate(reserve=True)[0])
+        expected["Resources"]["HostGroup"]["Properties"]["DesiredCapacity"] = str(START)
+        self.assertEqual(selected, expected)
         self.assertNotIn("DemandDropAlarm", load_template(candidate()[0])["Resources"])
         self.assertEqual(selected["Resources"]["HostGroup"]["Properties"]["MinSize"], "2")
 

@@ -122,6 +122,7 @@ class ScalingTest(unittest.TestCase):
         service = resources["Service"]["Properties"]
         self.assertNotIn("DesiredCount", service)
         self.assertEqual(service["SchedulingStrategy"], "DAEMON")
-        self.assertEqual(resources["ScaleOut"]["Properties"]["ScalingAdjustment"], 8)
+        self.assertEqual(resources["ScaleOut"]["Properties"]["StepAdjustments"],
+                         [{"MetricIntervalLowerBound": 0, "ScalingAdjustment": 8}])
         self.assertEqual(resources["ScaleIn"]["Properties"]["ScalingAdjustment"], 2)
         self.assertEqual(candidate()[1], {})

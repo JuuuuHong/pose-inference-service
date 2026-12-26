@@ -109,7 +109,7 @@ class ActualContainer(unittest.TestCase):
             calls.append(args[:-1])
             self.assertEqual(args[-1], name)
             if args[0] == "stop":
-                # 서버가 12초 동안 요청을 더 받고 정리까지 마칠 시간을 주고, 명령 제한은 그보다 길어야 한다.
+                # 서버가 20초 동안 요청을 더 받고 정리까지 마칠 시간을 주고, 명령 제한은 그보다 길어야 한다.
                 self.assertEqual(timeout, 50)
             return ""
 

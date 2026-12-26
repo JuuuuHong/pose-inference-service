@@ -1,0 +1,67 @@
+{
+ "note": "호스트가 종료될 때 서비스가 종료 신호 뒤 얼마나 오래 요청을 받았는지를, 호스트 종료 설정을 넣기 전(plain)과 넣은 뒤(hook)로 견준 것이다. L4 호스트 한 대에서 docker stop(Docker 서비스 정지)과 실제 재부팅으로 쟀고, 같은 네트워크 공간의 확인 도구가 0.2초마다 요청을 보냈다.",
+ "host": "GCP L4, Ubuntu 22.04",
+ "versions": {
+  "docker": "29.1.3",
+  "systemd": "249"
+ },
+ "drain_s": 20.0,
+ "cases": {
+  "stop-plain": {
+   "hook": false,
+   "path": "docker stop",
+   "exit_code": 137,
+   "signal_to_exit_s": 10.3,
+   "last_report": {
+    "after_s": 10.0,
+    "requests": 37,
+    "last_request_s": 9.7
+   },
+   "probe_200_after_signal": 37,
+   "probe_last_200_after_signal_s": 9.7,
+   "probe_failed_while_serving": 0
+  },
+  "reboot-plain": {
+   "hook": false,
+   "path": "reboot",
+   "exit_code": 137,
+   "signal_to_exit_s": 10.7,
+   "last_report": {
+    "after_s": 10.0,
+    "requests": 37,
+    "last_request_s": 9.9
+   },
+   "probe_200_after_signal": 37,
+   "probe_last_200_after_signal_s": 9.9,
+   "probe_failed_while_serving": 0
+  },
+  "stop-hook": {
+   "hook": true,
+   "path": "docker stop",
+   "exit_code": 0,
+   "signal_to_exit_s": 21.2,
+   "last_report": {
+    "after_s": 20.0,
+    "requests": 74,
+    "last_request_s": 19.9
+   },
+   "probe_200_after_signal": 74,
+   "probe_last_200_after_signal_s": 19.9,
+   "probe_failed_while_serving": 0
+  },
+  "reboot-hook": {
+   "hook": true,
+   "path": "reboot",
+   "exit_code": 0,
+   "signal_to_exit_s": 21.3,
+   "last_report": {
+    "after_s": 20.0,
+    "requests": 74,
+    "last_request_s": 19.8
+   },
+   "probe_200_after_signal": 74,
+   "probe_last_200_after_signal_s": 19.8,
+   "probe_failed_while_serving": 0
+  }
+ }
+}

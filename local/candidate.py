@@ -11,7 +11,7 @@ import kernel_runtime
 import l4_plan
 import mixed_runtime
 import trt_pipeline
-from elastic import LOW_PERIODS, RESERVE_LOW_PERIODS, SCALE_IN, SCALE_OUT, demand_drop_metrics
+from elastic import LOW_PERIODS, RESERVE_LOW_PERIODS, SCALE_IN, SCALE_OUT, demand_drop_metrics, scale_out
 from policy_kit import template_check as kit
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -94,7 +94,7 @@ def _ort_environment(result):
 
 
 def candidate_from_result(image, result, *, reserve=True, minimum=2, runtime=None):
-    """측정에서 선정한 단일 설정을 현재의 8대 선기동 후보에 적용한다."""
+    """측정에서 선정한 단일 설정을 8대 선기동 후보에 적용한다. 제출 템플릿의 시작 대수는 elastic.START다."""
     required = {"profile", "precision", "batch", "batch_pixels", "preconvert_half", "detector_graph",
                 "pose_graph", "prefetch", "queue", "overload_wait_ms", "compile_features"}
     optional = {"wait_ms", "adaptive_wait", "overload_window_ms"}
@@ -171,8 +171,8 @@ def candidate(image=None, precision="fp32", batch=4, minimum=2, *, reserve=False
 def _reference_form(base):
     """제출 템플릿에 맞춤 이미지를 연결한 뒤에도 후보는 기준 이미지 형태에서 만들기 시작한다.
 
-    연결하면 파라미터 ReferenceImageUri가 ImagePose로 바뀌고 추론 컨테이너에 Environment가 생긴다.
-    이 세 곳만 되돌리므로 연결 전후에 만드는 후보 템플릿은 같다.
+    연결하면 파라미터 ReferenceImageUri가 ImagePose로 바뀌고, 환경 변수를 쓰는 이미지면 추론 컨테이너에
+    Environment가 생긴다. 이 세 곳만 되돌리므로 연결 전후에 만드는 후보 템플릿은 같다.
     """
     params = base["Parameters"]
     if "ReferenceImageUri" in params:
@@ -185,10 +185,17 @@ def _reference_form(base):
     container.pop("Environment", None)
 
 
-def _render(image, minimum, reserve, env):
-    """이미지마다 다른 환경변수를 공통 GPU 서비스에 연결하고 공식 검사기로 확인한다."""
+def _render(image, minimum, reserve, env, start=None):
+    """이미지마다 다른 환경변수를 공통 GPU 서비스에 연결하고 공식 검사기로 확인한다.
+
+    start는 처음 띄울 대수다. 정하지 않으면 reserve일 때 8대, 아니면 최소 대수다.
+    """
     if type(minimum) is not int or not 2 <= minimum <= 8 or type(reserve) is not bool:
         raise ValueError("최소 대수와 선기동 여부를 확인하세요.")
+    if start is None:
+        start = 8 if reserve else minimum
+    if type(start) is not int or not minimum <= start <= 8:
+        raise ValueError("처음 띄울 대수를 확인하세요.")
     if image is not None and (not isinstance(image, str) or not image.strip()):
         raise ValueError("공개 이미지 주소를 확인하세요.")
     base = kit.load_template((ROOT / "exam/template.yaml").read_text())
@@ -197,7 +204,7 @@ def _render(image, minimum, reserve, env):
     resources = base["Resources"]
     resources.pop("DemandDropAlarm", None)
     hosts = resources["HostGroup"]
-    hosts["Properties"].update(MinSize=str(minimum), DesiredCapacity=str(8 if reserve else minimum))
+    hosts["Properties"].update(MinSize=str(minimum), DesiredCapacity=str(start))
     resources["HealthyFloorAlarm"]["Properties"]["Threshold"] = minimum
     service = resources["Service"]["Properties"]
     service.pop("DesiredCount", None)
@@ -209,7 +216,7 @@ def _render(image, minimum, reserve, env):
     ]:
         resources[name] = {
             "Type": "AWS::AutoScaling::ScalingPolicy",
-            "Properties": {
+            "Properties": scale_out(size) if name == "ScaleOut" else {
                 "AutoScalingGroupName": {"Ref": "HostGroup"}, "PolicyType": "SimpleScaling",
                 "AdjustmentType": "ExactCapacity", "ScalingAdjustment": size, "Cooldown": "60",
             },
@@ -241,7 +248,8 @@ def _render(image, minimum, reserve, env):
         base["Parameters"]["ImagePose"] = base["Parameters"].pop("ReferenceImageUri")
         task = resources["Task"]["Properties"]["ContainerDefinitions"][0]
         task["Image"] = {"Ref": "ImagePose"}
-        task["Environment"] = [{"Name": name, "Value": str(value)} for name, value in env.items()]
+        if env:
+            task["Environment"] = [{"Name": name, "Value": str(value)} for name, value in env.items()]
     text = yaml.safe_dump(base, allow_unicode=True, sort_keys=False)
     errors = kit.check_images(images)
     report = kit.check(text, list(images))

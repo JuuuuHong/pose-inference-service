@@ -343,6 +343,9 @@ onnx-check:
 	$(ONNX_PYTHON) -B local/test_precision_fallback.py
 	$(ONNX_PYTHON) -B local/test_precision_scope.py
 	$(ONNX_PYTHON) -B local/test_fast_jpeg.py
+	$(ONNX_PYTHON) -B local/test_joint_stability.py
+	$(ONNX_PYTHON) -B local/test_fused_engine.py
+	$(ONNX_PYTHON) -B local/test_fused_service.py
 	$(ONNX_PYTHON) local/test_int8_export.py
 	$(ONNX_PYTHON) local/test_detector_padding.py
 	$(ONNX_PYTHON) local/test_person_only.py

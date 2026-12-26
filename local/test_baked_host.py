@@ -37,12 +37,6 @@ import verify_bake as gate
 
 DRIVER = "NVIDIA L4, 580.196.07"
 MACHINE = dict(sm=58, memory=23_000_000_000, driver=DRIVER)
-# exam/images.json에 연결한 주소와, 그 이미지의 엔진을 만든 기록, 그 이미지를 그대로 받아 검증한 기록이다.
-# 이미지를 바꿀 때는 세 값을 함께 바꾼다. 주소에 올린 내용이 검증한 이미지와 같은지는 올린 직후 레지스트리에서
-# 받은 설정과 계층 24개를 검증한 호스트의 기록과 대조해 확인한다(네트워크가 필요해 이 시험은 하지 않는다).
-# 태그에는 linux/amd64 매니페스트 하나만 올린다. 그래서 태그의 해시는 기록의 이미지 ID(색인 해시)와 다를 수 있다.
-CONNECTED = dict(address="docker.io/juuhong/app-runtime:t20", baked="l4-baked-reg-run22-20261224.json",
-                 loaded="l4-loaded-reg-run23-driver595-20261224.json")
 LABELS = [s[0] for s in http.stages()]
 
 
@@ -405,27 +399,6 @@ class HostChecks(unittest.TestCase):
                     self.assertEqual(stage["outputs"], actual["output_names"])
                     self.assertEqual(stage["options"], actual["options"])
                     self.assertEqual(expected["runtime"], actual["runtime"])
-
-    def test_connected_image_was_built_from_current_code(self):
-        """코드만 고치고 예전 이미지를 연결해 둔 상태를 잡는다. 엔진 키와 빌드 코드 해시를 지금 소스로 다시 계산한다."""
-        images = json.loads((LOCAL.parent / "exam/images.json").read_text(encoding="utf-8"))
-        if not images:
-            self.skipTest("기준 이미지를 쓰는 상태에서는 대조할 맞춤 이미지가 없습니다.")
-        self.assertEqual(images, {"Pose": CONNECTED["address"]}, "연결한 주소와 검증 기록을 함께 바꾸지 않았습니다.")
-        baked = json.loads((LOCAL / "measurements" / CONNECTED["baked"]).read_bytes())
-        loaded = json.loads((LOCAL / "measurements" / CONNECTED["loaded"]).read_bytes())
-        self.assertEqual(loaded["build"]["manifest_sha256"], baked["build"]["manifest_sha256"])
-        spec = bundle.images.expected("trt-dual")
-        hashes = {name: gate.digest(gate.payload(check.HERE / name)) for name in gate.FILES}
-        code = dict(profile=baked["profile"], policy=baked["policy"], files=hashes)
-        expected = check._identity(code, spec, MACHINE, {"device": DRIVER})
-        self.assertEqual({slot: stage["key"] for slot, stage in expected["stages"].items()},
-                         baked["build"]["engine_keys"], "엔진을 만든 뒤 direct_trt.py나 엔진 설정이 바뀌었습니다.")
-        # 서버·전처리·엔진 선택 코드와 모델까지 이미지에 들어간 파일 전체를 대조한다.
-        self.assertEqual(baked["build"].get("files_sha256"), gate.fingerprint(expected["files"]),
-                         "이미지를 만든 뒤 그 안에 들어가는 파일이 바뀌었습니다.")
-        self.assertEqual(loaded["build"]["code_sha256"], gate.fingerprint(hashes),
-                         "이미지를 검증한 뒤 빌드·기동 코드가 바뀌었습니다.")
 
     def test_real_worker_warmup_and_admission_policy_on_stub_models(self):
         for profile, policy in (("surge-fast", "trim"), ("reserve-fast", "reserve")):

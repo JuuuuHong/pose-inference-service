@@ -1,4 +1,4 @@
-"""공개한 추론 이미지 주소를 제출 파일에 연결한다. 템플릿은 세 곳만 바꾸고 검증한 후보 구성과 대조한다.
+"""공개한 추론 이미지 주소를 제출 파일에 연결한다. 템플릿은 두 곳만 바꾸고 검증한 후보 구성과 대조한다.
 
 검사만:  python -B local/connect_image.py <이미지 주소>
 적용:    python -B local/connect_image.py <이미지 주소> --write
@@ -12,22 +12,22 @@ import sys
 
 import candidate
 import deployment_contract as contract
-import dual_candidate
+import elastic
 
 ROOT = Path(__file__).resolve().parent.parent
-# L4에서 37분 부하와 최종 이미지 기동을 확인한 구성이다. 이미지에 넣은 엔진 4개도 이 구성으로 만들었다.
-PROFILE, POLICY = "surge-reg", "trim"
-NOTE = "          # 평시 FP32, 혼잡 시 혼합 정밀도 엔진과 접수 대기 정책을 고른다. 엔진은 이미지에 들어 있다.\n"
+# 이미지는 환경 변수 없이 그대로 실행한다. 설정은 모두 코드에 있다(local/fused_service.py).
+CHANGES = (("  ReferenceImageUri: {Type: String}\n", "  ImagePose: {Type: String}\n"),
+           ("          Image: !Ref ReferenceImageUri\n", "          Image: !Ref ImagePose\n"))
+
+
+def rendered(address):
+    """공통 후보 생성기로 만든 같은 구성의 템플릿. 제출 템플릿과 설명 문구만 달라야 한다."""
+    return candidate.kit.load_template(candidate._render(address, 2, True, {}, elastic.START)[0])
 
 
 def connect(text, address):
-    """기준 이미지 형태의 템플릿 문자열에서 세 곳만 바꾼 문자열과 이미지 목록, 계약 검사 결과를 돌려준다."""
-    env = dual_candidate.environment(PROFILE, POLICY)
-    entries = "".join(f"            - {{Name: {key}, Value: {value}}}\n" for key, value in env.items())
-    changes = (("  ReferenceImageUri: {Type: String}\n", "  ImagePose: {Type: String}\n"),
-               ("          Image: !Ref ReferenceImageUri\n",
-                "          Image: !Ref ImagePose\n" + NOTE + "          Environment:\n" + entries))
-    for before, after in changes:
+    """기준 이미지 형태의 템플릿 문자열에서 두 곳만 바꾼 문자열과 이미지 목록, 계약 검사 결과를 돌려준다."""
+    for before, after in CHANGES:
         if text.count(before) != 1:
             raise ValueError("기준 이미지 형태의 템플릿이 아닙니다. 이미 연결했는지 확인하세요.")
         text = text.replace(before, after)
@@ -36,12 +36,11 @@ def connect(text, address):
     errors = kit.check_images(images)
     if errors:
         raise ValueError(f"이미지 주소를 확인하세요. {errors}")
-    result = contract.check(text, images, expected_env=env)
+    result = contract.check(text, images, expected_env={})
     actual = kit.load_template(text)
-    rendered = kit.load_template(dual_candidate.render(PROFILE, POLICY)[0])
     # 후보 생성기는 설명 문구를 바꾼다. 그 밖의 자원·파라미터·출력은 전부 같아야 한다.
     if (not result["custom_image"] or result["image_parameter"] != "ImagePose" or not result["environment_matched"]
-            or actual != dict(rendered, Description=actual["Description"])):
+            or actual != dict(rendered(address), Description=actual["Description"])):
         raise ValueError("연결한 템플릿이 검증한 후보 구성과 다릅니다.")
     return text, images, result
 

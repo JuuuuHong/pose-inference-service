@@ -2,6 +2,19 @@
 
 프로젝트 루트에서 실행한다. `simulate.py`는 Python 표준 라이브러리만 사용하며 인터넷이나 GPU가 필요 없다. `bench.py`는 127.0.0.1의 임시 포트에서 실행하고 실험 후 서버를 종료한다. 두 도구 모두 시험 제출이나 AWS 호출을 하지 않는다.
 
+## 제출 이미지 만들고 확인하기
+
+[새 실행기](fused_engine.py)를 쓰는 [서비스](fused_service.py)의 이미지는 네트워크 없이 만든다. 먼저 필요한 것은 둘이다. 기반 이미지(파이썬과 CUDA 라이브러리만 든 런타임)는 아래 첫 명령으로 한 번만 만들고, 이때는 네트워크로 패키지를 받는다. 두 모델 파일은 `make onnx-export onnx-compact`로 준비한다.
+
+```sh
+docker build --platform linux/amd64 --target ort-cuda -t motiphysio-ort-cuda-runtime:local - < inference/Dockerfile.ort
+.venv/bin/python -B local/fused_image.py motiphysio-pose-baked:t24
+.venv/bin/python -B local/fused_image.py motiphysio-pose-baked:t24 --check --record local/measurements/image-t24-20261225.json
+cd local && results/onnx-env/bin/python -B -m unittest test_joint_stability test_fused_engine test_fused_service
+```
+
+둘째 명령은 이미지를 만들고 그 안의 파일이 지금 소스와 같은지 확인한다. 만드는 도중에 직접 만든 GPU 커널이 L4용으로 컴파일되는지도 이미지 안에서 본다. 셋째 명령은 이미지 번호와 파일 해시를 새 파일에 남긴다(이미 있으면 멈춘다). 넷째 명령은 GPU 없이 두 모델 전체의 출력을 원래 모델과 대조하는 시험이다. 직접 만든 CUDA 커널 가운데 FP32인 것은 소스를 CPU용으로 컴파일해 그대로 돌리고, FP16인 것은 같은 색인 식을 쓰는 흉내로 바꾼다. FP16 커널과 CUDA 그래프, 처리량은 L4에서만 확인할 수 있다.
+
 ## 정밀도와 전송 방식 비교
 
 아래 명령은 네트워크를 사용하지 않는다. 빈 폴더에 허용 목록의 파일만 준비하고, 모의 추론과 루프백으로 중단·재개를 검사한다. 변환한 모델 입력과 임의 JPEG 주석을 검증하고 연습 정답은 로컬에 둔다. 모의 기록으로는 처리량이나 점수를 산출하지 않는다.
@@ -414,7 +427,7 @@ make cpu-loop SEED=71 PROFILES="both base"
 .venv/bin/python local/compare_cpu.py
 ```
 
-`make optimize`는 먼저 로컬 검사를 수행한 후 `local/results/loop-*.json`에 후보별 점수와 검증 결과를 기록한다. 외부 계정, 제출 기능, 클라우드 API는 사용하지 않는다. 워커 하한은 2~8대, 상한은 8대다. 하한에서 시작하는 7개 후보에 8대로 시작하고 수요 급감 또는 장기 저부하 때 2대로 축소하는 후보를 더한다. 기준 이미지의 대기열은 한 자리로 가정한다. `--custom` 탐색은 배치 1에서 추가 대기 한 자리와 0자리를 비교한다. 30건/초는 이 도구에 주는 시나리오 입력이다.
+`make optimize`는 먼저 로컬 검사를 수행한 후 `local/results/loop-*.json`에 후보별 점수와 검증 결과를 기록한다. 외부 계정, 제출 기능, 클라우드 API는 사용하지 않는다. 워커 하한은 2~8대, 상한은 8대다. 하한에서 시작하는 7개 후보에 8대로 시작하고 수요 급감 또는 장기 저부하 때 2대로 축소하는 후보를 더한다. 제출 템플릿의 4대 시작은 이 비교에 없다(`score_frontier.py --initial 4`로 본다). 기준 이미지의 대기열은 한 자리로 가정한다. `--custom` 탐색은 배치 1에서 추가 대기 한 자리와 0자리를 비교한다. 30건/초는 이 도구에 주는 시나리오 입력이다.
 
 대당 처리량 가정과 동일한 채점식을 유지하고 최저 점수가 100점에 도달했는지 확인한다. 전체 조합을 평가한 뒤 더 비교할 후보가 없으면 `search_exhausted`로 종료한다. 10초 구간 복구 관측이 잘린 시나리오는 `censored`로 표시한다. `simulate(..., fast=False)`로 요청을 모두 한 건씩 처리해 묶음 계산 결과를 검산할 수 있다.
 

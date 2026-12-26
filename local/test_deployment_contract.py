@@ -1,13 +1,20 @@
 """배포 전 계약의 정상 사례와 공식 정책·기존 검사기가 놓치는 반례를 메모리에서 대조한다."""
 from copy import deepcopy
 import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+import tempfile
 import unittest
 
 import yaml
 
 import candidate
+import connect_image
 import deployment_contract as deploy
 import dual_candidate
+import elastic
 import fleet_review
 
 kit = deploy.kit
@@ -47,8 +54,9 @@ class DeploymentContract(unittest.TestCase):
     def test_base(self):
         result = deploy.check(TEXT, IMAGES, expected_env={}, startup_seconds=885)
         self.assertFalse(result["custom_image"])
+        self.assertEqual((result["instance_type"], result["host_vcpu"]), ("g6.xlarge", 4))
         self.assertEqual((result["security_points"], result["ops_points"], result["max_hourly_usd"]), (10, 5, 7.9345))
-        self.assertEqual((result["gpu_min"], result["gpu_desired"], result["gpu_max"]), (2, 8, 8))
+        self.assertEqual((result["gpu_min"], result["gpu_desired"], result["gpu_max"]), (2, elastic.START, 8))
         self.assertEqual((result["task_vcpu"], result["task_memory_mib"]), (3, 12288))
         self.assertEqual(result["planned_startup_limit_s"], 885)
         self.assertEqual(result["no_reply_s"], [7, 12])
@@ -58,18 +66,18 @@ class DeploymentContract(unittest.TestCase):
                 deploy.review(BASE, startup_seconds=value)
 
     def test_submitted_files(self):
-        # 제출 파일 그대로 검사한다. 이미지를 연결했으면 선택한 실행 구성의 환경 변수까지 맞아야 한다.
-        env = dual_candidate.environment("surge-reg", "trim") if SUBMITTED else {}
-        result = deploy.check(RAW, SUBMITTED, expected_env=env, startup_seconds=885)
+        # 제출 파일 그대로 검사한다. 이미지는 환경 변수 없이 실행한다.
+        result = deploy.check(RAW, SUBMITTED, expected_env={}, startup_seconds=885)
         self.assertEqual(result["custom_image"], bool(SUBMITTED))
+        self.assertEqual((result["instance_type"], result["host_vcpu"]), ("g6.xlarge", 4))
         self.assertEqual((result["security_points"], result["ops_points"], result["max_hourly_usd"]), (10, 5, 7.9345))
-        self.assertEqual((result["gpu_min"], result["gpu_desired"], result["gpu_max"]), (2, 8, 8))
+        self.assertEqual((result["gpu_min"], result["gpu_desired"], result["gpu_max"]), (2, elastic.START, 8))
         if SUBMITTED:
             self.assertEqual(list(SUBMITTED), ["Pose"])
             self.assertEqual((result["image_parameter"], result["environment_matched"]), ("ImagePose", True))
             # 연결한 템플릿은 같은 구성으로 만든 후보와 설명 문구만 다르다.
-            rendered = kit.load_template(dual_candidate.render("surge-reg", "trim")[0])
-            self.assertEqual(kit.load_template(RAW), dict(rendered, Description=kit.load_template(RAW)["Description"]))
+            actual = kit.load_template(RAW)
+            self.assertEqual(actual, dict(connect_image.rendered(SUBMITTED["Pose"]), Description=actual["Description"]))
 
     def test_uid_and_gid(self):
         self.reject([(APP + "User", value) for value in ("10001", "10001:0", "0:10001", "root", 10001)])
@@ -93,6 +101,83 @@ class DeploymentContract(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     deploy.check(text, IMAGES)
 
+    def test_host_shutdown_hook(self):
+        # 호스트가 종료될 때 서비스 컨테이너부터 멈추는 설정은 정한 모양 그대로여야 한다.
+        text = BASE["Resources"]["HostTemplate"]["Properties"]["LaunchTemplateData"]["UserData"]["Fn::Base64"]["Fn::Sub"]
+        changed = (
+            text.replace("container-name=inference", "container-name=other"),   # 다른 컨테이너를 가리킴
+            text.replace("docker stop -t 30", "docker stop -t 10"),             # Docker 기본 강제 종료 시간과 같음
+            text.replace("\nsystemctl daemon-reload", ""),                      # 적용 누락
+            text.replace("$ids", "${ids}"),                                     # 템플릿 치환으로 읽히는 표기
+            text.replace("ExecStop=-/usr", "ExecStop=/usr"),                    # 실패를 무시하지 않음
+            text.split("cat > /usr/local/bin")[0],                              # 설정 전체 누락
+            text.replace("EOF\ncat > /usr/local/bin", "cat > /usr/local/bin"),  # ECS 설정의 끝 표시 누락
+            text + "EOF\n",                                                     # 끝 표시 중복
+            text.replace("#!/bin/bash\n", "#!/bin/bash\nset -e\n"),            # 첫 줄 뒤에 다른 명령
+        )
+        self.assertEqual(len(set(changed) | {text}), len(changed) + 1)
+        self.reject([(LAUNCH + "UserData", {"Fn::Base64": {"Fn::Sub": script}}) for script in changed])
+        # 컨테이너 이름이 바뀌면 설정도 같이 바뀌어야 한다.
+        renamed = altered(APP + "Name", "pose")
+        with self.assertRaises(ValueError):
+            deploy.review(renamed)
+        # 서비스가 종료 신호 뒤 요청을 받는 시간보다 길게 기다리고, 명령 전체의 제한은 그보다 길어야 한다.
+        # ECS가 컨테이너를 멈출 때의 기본 제한(30초) 안에도 서비스가 스스로 끝나야 한다.
+        from inference.server import DRAIN_S
+        self.assertGreaterEqual(deploy.DRAIN_STOP_S, DRAIN_S + 5)
+        self.assertGreater(deploy.DRAIN_LIMIT_S, deploy.DRAIN_STOP_S)
+        self.assertLessEqual(DRAIN_S + 5, 30)
+
+    def test_host_script_runs_and_stops_only_the_service_container(self):
+        # 제출할 호스트 초기화 스크립트를 임시 폴더에서 실제로 실행한다. 경로만 임시 폴더로 바꾸고 명령은 기록만 하는
+        # 가짜로 둔다. 파일 내용과 권한, 종료 때 실행될 명령을 확인한다.
+        launch = kit.load_template(RAW)["Resources"]["HostTemplate"]["Properties"]["LaunchTemplateData"]
+        script = launch["UserData"]["Fn::Base64"]["Fn::Sub"]
+        self.assertEqual(script.count("${"), 1)
+        script = script.replace("${RunId}", "7")
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in ("etc/ecs", "usr/local/bin", "etc/systemd/system", "bin"):
+                (root / name).mkdir(parents=True)
+            fakes = dict(
+                systemctl='echo "systemctl $*" >> "$LOG"\nexit "${SYSTEMCTL_CODE:-0}"\n',
+                docker='if [ "$1" = ps ]; then echo "docker $*" >> "$LOG"; cat "$IDS"; else echo "docker $*" >> "$LOG"; fi\n',
+                timeout='echo "timeout $1" >> "$LOG"\nshift\nexec "$@"\n')
+            for name, body in fakes.items():
+                path = root / "bin" / name
+                path.write_text("#!/bin/sh\n" + body)
+                path.chmod(0o755)
+            log, ids = root / "log", root / "ids"
+            ids.write_text("")
+            env = dict(PATH=f"{root}/bin:/usr/bin:/bin", LOG=str(log), IDS=str(ids))
+            moved = script.replace("/etc/", f"{root}/etc/").replace("/usr/local/bin/", f"{root}/usr/local/bin/")
+            # 적용 명령이 실패해도 ECS 설정은 이미 기록돼 있어야 한다.
+            for code in ("1", "0"):
+                for name in ("etc/ecs/ecs.config", "log"):
+                    (root / name).unlink(missing_ok=True)
+                subprocess.run(["/bin/bash", "-c", moved], env=dict(env, SYSTEMCTL_CODE=code), timeout=20)
+                config = (root / "etc/ecs/ecs.config").read_text().splitlines()
+                self.assertEqual(config[0], "ECS_CLUSTER=exam-r7-cluster")
+                self.assertIn("ECS_ENABLE_GPU_SUPPORT=true", config)
+                self.assertEqual(len(config), 7)
+                self.assertEqual(log.read_text().splitlines(), ["systemctl daemon-reload"])
+            hook = root / "usr/local/bin/drain-inference"
+            self.assertEqual(stat.S_IMODE(hook.stat().st_mode), 0o755)
+            self.assertEqual(hook.read_text().splitlines(), [
+                "#!/bin/sh", "ids=$(docker ps -q --filter label=com.amazonaws.ecs.container-name=inference)",
+                '[ -z "$ids" ] || timeout 40 docker stop -t 30 $ids'])
+            unit = (root / "etc/systemd/system/docker.service.d/drain.conf").read_text().splitlines()
+            self.assertEqual(unit, ["[Service]", f"ExecStop=-{root}/usr/local/bin/drain-inference"])
+            # 서비스 컨테이너가 없으면 아무것도 멈추지 않고, 있으면 그 컨테이너만 넉넉한 시간으로 멈춘다.
+            listing = "docker ps -q --filter label=com.amazonaws.ecs.container-name=inference"
+            for found, expected in (("", [listing]),
+                                    ("0123abcd\n", [listing, "timeout 40", "docker stop -t 30 0123abcd"])):
+                log.unlink()
+                ids.write_text(found)
+                done = subprocess.run([str(hook)], env=env, timeout=20)
+                self.assertEqual(done.returncode, 0)
+                self.assertEqual(log.read_text().splitlines(), expected)
+
     def test_capacity(self):
         large = altered(LAUNCH + "InstanceType", "g6.2xlarge")
         large["Resources"]["Task"]["Properties"].update(Cpu="8192", Memory="20480")
@@ -101,7 +186,8 @@ class DeploymentContract(unittest.TestCase):
         self.reject([(TASK + "Cpu", x) for x in (True, "3584.0", "4097", 4096.0, "-512", "0")])
         self.reject([(TASK + "Memory", "16384"), (APP + "Memory", 12289), (APP + "Cpu", 3073),
                      (APP + "MemoryReservation", 12288), (ASG + "MinSize", "3"), (ASG + "DesiredCapacity", "1"),
-                     (ASG + "MaxSize", 9), ("ScaleOut.Properties.ScalingAdjustment", 7),
+                     (ASG + "MaxSize", 9), ("ScaleOut.Properties.StepAdjustments.0.ScalingAdjustment", 7),
+                     ("ScaleIn.Properties.ScalingAdjustment", 3),
                      (LAUNCH + "ImageId", {"Ref": "EcsCpuAmiId"}), (LAUNCH + "InstanceType", "m6i.xlarge"),
                      (LAUNCH + "MetadataOptions.HttpPutResponseHopLimit", True)])
 
@@ -136,6 +222,10 @@ class DeploymentContract(unittest.TestCase):
         self.reject([("Parameters.SubnetIds.Type", "String"), ("Parameters.EcsGpuAmiId.Type", "Number"),
                      ("Parameters.TaskExecutionRoleArn.Type", "Number"), (ASG + "HealthCheckType", "ELB"),
                      (ASG + "TerminationPolicies", ["invalid"]), ("ScaleIn.Properties.PolicyType", "TargetTrackingScaling"),
+                     ("ScaleOut.Properties.PolicyType", "SimpleScaling"),
+                     ("ScaleOut.Properties.StepAdjustments", []),
+                     ("ScaleOut.Properties.StepAdjustments.0.MetricIntervalLowerBound", 1),
+                     ("ScaleOut.Properties.StepAdjustments", [{"MetricIntervalUpperBound": 0, "ScalingAdjustment": 8}]),
                      ("ScaleInAlarm.Properties.AlarmActions", [{"Ref": "ScaleOut"}]),
                      ("ScaleOutAlarm.Properties.ActionsEnabled", False), ("DemandDropAlarm.Properties.AlarmActions", []),
                      (SERVICE + "DeploymentConfiguration.MinimumHealthyPercent", -1),

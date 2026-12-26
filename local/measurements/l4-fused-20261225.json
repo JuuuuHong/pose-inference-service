@@ -1,0 +1,287 @@
+{
+ "note": "L4 한 대에서 새 실행기(fused_engine)와 서비스(fused_service)를 잰 결과다. 사진은 COCO 2017의 사람 사진이다. practice는 공식 연습 사진, population은 무작위로 뽑은 사진 가운데 짧은 변 320px 이상, 사람 5명 이하, 관절이 8개 이상 표시되고 사진 넓이의 2% 이상인 사람이 있는 것, other는 그 밖의 사진으로 여러 사람이 겹치거나 작게 나온 것을 일부러 많이 넣었다. compared_with에 적은 답과 평균 거리가 2D 3.5px·3D 25mm를 넘으면 wrong으로 센다. service_loads는 population 사진을 고른 간격으로 보낸 것이고 TensorRT FP32 엔진의 답으로 판정했다. always는 보폭 8의 출력부를 항상 계산할 때, when_needed는 혼잡할 때 필요한 사진에서만 계산할 때다. 지연은 각 구간의 첫 1초를 뺀 200 응답의 값이다. separate_starts는 서비스를 따로 네 번 기동해 population 사진을 보낸 결과로, 기동마다 합성곱 방식이 달라져도 오답률이 비슷한지 본다. 이미지가 아니라 같은 소스를 직접 실행했다.",
+ "gpu": "NVIDIA L4",
+ "ready_seconds": 10.9,
+ "gpu_memory_mib": 3290,
+ "exact": {
+  "practice": {
+   "compared_with": "공식 연습 정답",
+   "photos": 1000,
+   "wrong": 0,
+   "worst_2d_px": 2.186,
+   "worst_3d_mm": 11.06
+  },
+  "population": {
+   "compared_with": "TensorRT FP32 엔진의 답",
+   "photos": 831,
+   "wrong": 0,
+   "worst_2d_px": 2.799,
+   "worst_3d_mm": 13.21
+  },
+  "one_photo_ms": [
+   39.7,
+   39.8
+  ]
+ },
+ "quick": {
+  "compared_with": "TensorRT FP32 엔진의 답",
+  "photos": {
+   "population": 831,
+   "practice": 1000,
+   "other": 3669
+  },
+  "wrong": {
+   "population": 9,
+   "practice": 5,
+   "other": 138
+  },
+  "wrong_of_engine_in_t20": {
+   "population": 49,
+   "practice": 27,
+   "other": 442
+  },
+  "recomputed": {
+   "population": 71,
+   "practice": 39,
+   "other": 491
+  },
+  "wrong_left_after_recomputing": {
+   "population": 2,
+   "practice": 3,
+   "other": 32
+  }
+ },
+ "hurried": {
+  "photos": {
+   "population": 831,
+   "practice": 1000,
+   "other": 3669
+  },
+  "skipped": {
+   "population": 755,
+   "practice": 961,
+   "other": 2643
+  },
+  "different_person_or_box": {
+   "population": 0,
+   "practice": 0,
+   "other": 2
+  },
+  "photos_per_second": {
+   "always": [
+    77.2,
+    76.1
+   ],
+   "when_needed": [
+    82.8,
+    82.3
+   ]
+  },
+  "one_detection_ms": {
+   "always": [
+    9.85,
+    10.12
+   ],
+   "when_needed": [
+    8.91,
+    9.12
+   ]
+  }
+ },
+ "service_loads": {
+  "always": [
+   {
+    "label": "2단계(4대)",
+    "per_second": 4.2,
+    "seconds": 14,
+    "http_200": 58,
+    "http_503": 0,
+    "other": 0,
+    "wrong": 0,
+    "answered_per_second": 4.1,
+    "p50_ms": 38.1,
+    "p95_ms": 40.0,
+    "p99_ms": 62.1
+   },
+   {
+    "label": "3단계",
+    "per_second": 20.8,
+    "seconds": 22,
+    "http_200": 457,
+    "http_503": 0,
+    "other": 0,
+    "wrong": 1,
+    "answered_per_second": 20.8,
+    "p50_ms": 19.7,
+    "p95_ms": 47.1,
+    "p99_ms": 53.4
+   },
+   {
+    "label": "3단계(4대)",
+    "per_second": 41.7,
+    "seconds": 20,
+    "http_200": 834,
+    "http_503": 0,
+    "other": 0,
+    "wrong": 1,
+    "answered_per_second": 41.7,
+    "p50_ms": 20.2,
+    "p95_ms": 74.6,
+    "p99_ms": 115.6
+   },
+   {
+    "label": "4단계",
+    "per_second": 208,
+    "seconds": 12,
+    "http_200": 914,
+    "http_503": 1582,
+    "other": 0,
+    "wrong": 6,
+    "answered_per_second": 76.4,
+    "p50_ms": 30.8,
+    "p95_ms": 34.0,
+    "p99_ms": 35.4
+   },
+   {
+    "label": "5단계",
+    "per_second": 750,
+    "seconds": 8,
+    "http_200": 615,
+    "http_503": 5385,
+    "other": 0,
+    "wrong": 5,
+    "answered_per_second": 76.9,
+    "p50_ms": 30.8,
+    "p95_ms": 32.5,
+    "p99_ms": 33.3
+   },
+   {
+    "label": "한가",
+    "per_second": 1.7,
+    "seconds": 10,
+    "http_200": 16,
+    "http_503": 1,
+    "other": 0,
+    "wrong": 0,
+    "answered_per_second": 1.7,
+    "p50_ms": 37.6,
+    "p95_ms": 41.6,
+    "p99_ms": 46.1
+   }
+  ],
+  "when_needed": [
+   {
+    "label": "2단계",
+    "per_second": 2.1,
+    "seconds": 16,
+    "http_200": 33,
+    "http_503": 0,
+    "other": 0,
+    "wrong": 0,
+    "answered_per_second": 2.0,
+    "p50_ms": 37.9,
+    "p95_ms": 40.3,
+    "p99_ms": 73.7
+   },
+   {
+    "label": "3단계",
+    "per_second": 20.8,
+    "seconds": 24,
+    "http_200": 499,
+    "http_503": 0,
+    "other": 0,
+    "wrong": 1,
+    "answered_per_second": 20.8,
+    "p50_ms": 20.3,
+    "p95_ms": 50.8,
+    "p99_ms": 53.7
+   },
+   {
+    "label": "3단계(4대)",
+    "per_second": 41.7,
+    "seconds": 16,
+    "http_200": 667,
+    "http_503": 0,
+    "other": 0,
+    "wrong": 1,
+    "answered_per_second": 41.7,
+    "p50_ms": 20.8,
+    "p95_ms": 59.8,
+    "p99_ms": 82.9
+   },
+   {
+    "label": "4단계",
+    "per_second": 208,
+    "seconds": 16,
+    "http_200": 1268,
+    "http_503": 2060,
+    "other": 0,
+    "wrong": 14,
+    "answered_per_second": 80.0,
+    "p50_ms": 30.9,
+    "p95_ms": 35.3,
+    "p99_ms": 38.3
+   },
+   {
+    "label": "5단계",
+    "per_second": 750,
+    "seconds": 10,
+    "http_200": 811,
+    "http_503": 6689,
+    "other": 0,
+    "wrong": 7,
+    "answered_per_second": 81.1,
+    "p50_ms": 30.6,
+    "p95_ms": 32.9,
+    "p99_ms": 34.3
+   },
+   {
+    "label": "한가",
+    "per_second": 1.7,
+    "seconds": 12,
+    "http_200": 19,
+    "http_503": 1,
+    "other": 0,
+    "wrong": 0,
+    "answered_per_second": 1.6,
+    "p50_ms": 38.8,
+    "p95_ms": 41.3,
+    "p99_ms": 46.1
+   }
+  ]
+ },
+ "separate_starts": [
+  {
+   "rush": {
+    "answers": 1964,
+    "wrong": 25
+   }
+  },
+  {
+   "rush": {
+    "answers": 1505,
+    "wrong": 19
+   }
+  },
+  {
+   "steady": {
+    "answers": 1291,
+    "wrong": 2
+   },
+   "rush": {
+    "answers": 1529,
+    "wrong": 11
+   }
+  },
+  {
+   "steady": {
+    "answers": 1166,
+    "wrong": 2
+   },
+   "rush": {
+    "answers": 2079,
+    "wrong": 21
+   }
+  }
+ ]
+}

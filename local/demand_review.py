@@ -24,7 +24,7 @@ def validate_template():
     alarm = props["DemandDropAlarm"]
     sr._check_drop(alarm)
     if (alarm["Metrics"] != elastic.demand_drop_metrics(MINIMUM)
-            or int(props["HostGroup"]["DesiredCapacity"]) != 8
+            or int(props["HostGroup"]["DesiredCapacity"]) != elastic.START
             or props["ScaleIn"]["ScalingAdjustment"] != MINIMUM
             or props["ScaleInAlarm"]["EvaluationPeriods"] != elastic.RESERVE_LOW_PERIODS
             or props["ScaleOutAlarm"]["Threshold"] != elastic.SCALE_OUT

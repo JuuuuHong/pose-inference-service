@@ -25,12 +25,16 @@ def predict(values):
 
 # 서비스 실행 함수(serve)로 서버를 띄운다. 인자는 종료 신호 뒤 요청을 받는 시간, 예열 시간, 추론 한 번의 시간(초)이다.
 DRAIN_SERVER = """
+import os
 import socket
 import sys
 import time
+import inference.server
 from inference.server import create_app, serve
 
 drain, warm, work = (float(value) for value in sys.argv[1:4])
+# 시험에서만 종료 신호 뒤 기록 간격을 줄인다.
+inference.server.DRAIN_REPORT_S = float(os.environ.get("DRAIN_REPORT_S", inference.server.DRAIN_REPORT_S))
 
 def answer(images):
     time.sleep(work)
@@ -214,10 +218,11 @@ class InferenceTest(unittest.IsolatedAsyncioTestCase):
                 await asyncio.sleep(ABORT_DELAY_S + .2)
         self.assertEqual(exits, [70])
 
-    def drain_server(self, drain, warm=0.0, work=0.0):
+    def drain_server(self, drain, warm=0.0, work=0.0, report=None):
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        env = dict(os.environ) if report is None else dict(os.environ, DRAIN_REPORT_S=str(report))
         proc = subprocess.Popen([sys.executable, "-B", "-c", DRAIN_SERVER, str(drain), str(warm), str(work)],
-                                cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                                cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
 
         def close():
             if proc.poll() is None:
@@ -304,6 +309,36 @@ class InferenceTest(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(reply.status, 200)
         self.assertEqual(proc.wait(timeout=6), 0)
         self.assertGreaterEqual(time.monotonic() - sent, 1.4)
+
+    def test_drain_reports_requests_received_after_signal(self):
+        # 로드밸런서가 이 대상을 언제 뺐는지 로그로 볼 수 있어야 한다. 신호 뒤 받은 요청 수와 마지막 요청 시각을
+        # 일정 간격으로, 그리고 끝날 때 한 번 더 남긴다. 상태 확인 요청은 세지 않는다.
+        proc, port = self.drain_server(1.5, report=.5)
+        self.wait_health(port, 200, 10)
+        proc.send_signal(signal.SIGTERM)
+        self.wait_health(port, 503, 1)
+        for index in range(2):
+            request = urllib.request.Request(f"http://127.0.0.1:{port}/infer", data=b"\xff\xd8\x01",
+                                             headers={"X-Request-Id": f"late-{index}"}, method="POST")
+            with urllib.request.urlopen(request, timeout=2) as reply:
+                self.assertEqual(reply.status, 200)
+        self.assertEqual(proc.wait(timeout=6), 0)
+        lines = [line for line in proc.stderr.read().splitlines() if "종료 신호 뒤" in line]
+        # 0.5초 간격이면 1.5초 동안 중간 기록이 두 번 이상, 끝날 때 한 번 남는다.
+        self.assertGreaterEqual(len(lines), 3, lines)
+        for line in lines:
+            self.assertRegex(line, r"종료 신호 뒤 \d+\.\d초, 그동안 받은 요청 [0-2]건, 마지막 요청은 신호 뒤 \d+\.\d초")
+        self.assertIn("그동안 받은 요청 2건", lines[-1])
+        # 끝날 때의 기록은 정한 시간이 지난 뒤에 남는다.
+        self.assertGreaterEqual(float(lines[-1].split("종료 신호 뒤 ")[1].split("초")[0]), 1.4)
+
+    def test_sigint_without_drain_leaves_no_drain_report(self):
+        # 종료 신호 없이 바로 정리로 넘어가면 종료 신호 뒤 기록은 남지 않는다.
+        proc, port = self.drain_server(1.5, report=.5)
+        self.wait_health(port, 200, 10)
+        proc.send_signal(signal.SIGINT)
+        self.assertEqual(proc.wait(timeout=6), 0)
+        self.assertNotIn("종료 신호 뒤", proc.stderr.read())
 
     def test_sigterm_to_whole_group_through_launcher_still_drains(self):
         # 시스템이 컨테이너의 모든 프로세스에 신호를 보내면 서비스는 직접 한 번, 기동 관리 프로그램을 거쳐 한 번 더 받는다.
@@ -394,8 +429,9 @@ class InferenceTest(unittest.IsolatedAsyncioTestCase):
         for bad in (-1, 31, "12", True):
             with self.assertRaises(ValueError):
                 serve(app, bad)
-        # 기본값은 ALB의 제외 판정(5초 간격, 연속 2회)보다 길어야 한다.
-        self.assertGreater(DRAIN_S, 10)
+        # 기본값은 ALB가 이 대상을 빼기까지 실제로 걸린 시간보다 넉넉히 길어야 한다. 첫 실제 측정에서 11~13초가
+        # 걸렸고, 상태 확인 설정(5초 간격, 연속 2회)으로 계산한 10초에 맞춘 12초로는 모자랐다. 확인 간격 한 번만큼 더 둔다.
+        self.assertGreaterEqual(DRAIN_S, 13 + 5)
 
     async def test_create_app_leaves_process_signal_handling_alone(self):
         # 측정 도구와 시험은 앱을 자기 프로세스 안에서 띄운다. 앱을 만들고 시작하는 것만으로는 그 프로세스의
@@ -410,9 +446,11 @@ class InferenceTest(unittest.IsolatedAsyncioTestCase):
         self.assertIs(signal.getsignal(signal.SIGTERM), before)
 
     def test_service_entry_points_run_through_serve(self):
-        # 제출 이미지가 실행하는 두 서비스와 기본 서버는 모두 serve로 실행해야 종료 신호 처리가 걸린다.
+        # 제출 이미지가 실행하는 서비스(fused_service)와 예전 이미지의 두 서비스, 기본 서버는 모두 serve로 실행해야
+        # 종료 신호 처리가 걸린다.
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        for name, direct in (("inference/server.py", 1), ("local/dual_service.py", 0), ("local/baked_service.py", 0)):
+        for name, direct in (("inference/server.py", 1), ("local/fused_service.py", 0), ("local/dual_service.py", 0),
+                             ("local/baked_service.py", 0)):
             with open(os.path.join(root, name), encoding="utf-8") as source:
                 text = source.read()
             # web.run_app을 직접 부르는 곳은 serve 안의 한 곳뿐이어야 한다.

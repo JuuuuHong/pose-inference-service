@@ -109,11 +109,13 @@ def verify_template(rule):
                 or any(p[key] != value for key, value in ALB_METRIC.items())
                 or p["TreatMissingData"] != "notBreaching" for p in (out, low))):
         raise ValueError("현재 ASG나 ALB 경보 설정과 실험 가정이 다릅니다.")
-    for name, desired in (("ScaleOut", 8), ("ScaleIn", 2)):
-        p = resources[name]["Properties"]
-        if (p["PolicyType"] != "SimpleScaling" or p["AdjustmentType"] != "ExactCapacity"
-                or p["ScalingAdjustment"] != desired or int(p["Cooldown"]) != 60
-                or p["AutoScalingGroupName"] != {"Ref": "HostGroup"}
+    group = dict(AutoScalingGroupName={"Ref": "HostGroup"}, AdjustmentType="ExactCapacity")
+    # 확대는 장애 교체 중에도 미뤄지지 않는 단계 조정이고, 축소는 단순 조정이다.
+    policies = dict(ScaleOut=dict(group, PolicyType="StepScaling",
+                                  StepAdjustments=[dict(MetricIntervalLowerBound=0, ScalingAdjustment=8)]),
+                    ScaleIn=dict(group, PolicyType="SimpleScaling", ScalingAdjustment=2, Cooldown="60"))
+    for name, expected in policies.items():
+        if (resources[name]["Properties"] != expected
                 or resources[name + "Alarm"]["Properties"]["AlarmActions"] != [{"Ref": name}]):
             raise ValueError("경보와 ASG의 확장 정책을 확인하세요.")
     host["DesiredCapacity"] = str(rule.initial)

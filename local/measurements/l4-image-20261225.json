@@ -1,0 +1,519 @@
+{
+ "note": "완성한 서비스 이미지를 L4 한 대에서 배포 템플릿과 같은 제한(사용자 10001, 읽기 전용 루트, 권한 제거, CPU 3개, 메모리 12GiB, /tmp 2GiB)으로 띄워 잰 결과다. 사진은 COCO 2017의 사람 사진이다. practice는 공식 연습 사진으로 공식 정답과, population은 l4-fused-20261225.json과 같은 표본으로 TensorRT FP32 엔진의 답과 견줬다. 평균 거리가 2D 3.5px·3D 25mm를 넘으면 wrong이다. stages는 서버 8대(4대·3대라고 적은 것은 그만큼)일 때 한 대가 받는 요청을 고른 간격으로 보낸 것이다. uneven은 15곳이 저마다 고르게 보낸 것을 여러 대가 무작위로 나눠 받는 경우(crowd)와 포아송 도착(random)이다. late_body는 본문을 머리말보다 평균 그만큼(ms) 늦게 보낸 것이다. reconnecting은 503을 먼저 받으면 연결을 끊고 새로 여는 쪽, reused는 연결을 계속 다시 쓰는 쪽(오답은 세지 않음)이다. order는 앞 사진의 관절과 다음 사진의 검출을 겹쳐 돌리는 지금 방식(overlapped)과 한 장씩 차례로 끝내는 방식(one_by_one)을 같은 부하로 견준 것이다. unseen은 기준값을 정할 때 쓰지 않은 사진으로, 같은 기동의 FP32 답과 견줬다. 지연은 첫 1초를 뺀 200 응답의 값이다.",
+ "gpu": "NVIDIA L4",
+ "image_id": "sha256:39ef8d2489b58d60e60cb6ee28f41a0c60ab39e7b77bc0ec2e3e640f1caec942",
+ "ready_seconds": [
+  15.38018598,
+  15.258160026
+ ],
+ "answers": {
+  "first_start": {
+   "calm": {
+    "practice": {
+     "photos": 1000,
+     "wrong": 0
+    },
+    "population": {
+     "photos": 831,
+     "wrong": 0
+    }
+   },
+   "steady": {
+    "population": {
+     "photos": 831,
+     "wrong": 5
+    }
+   },
+   "rush": {
+    "population": {
+     "photos": 831,
+     "wrong": 10
+    }
+   }
+  },
+  "second_start": {
+   "steady": {
+    "population": {
+     "photos": 831,
+     "wrong": 4
+    }
+   },
+   "rush": {
+    "population": {
+     "photos": 831,
+     "wrong": 8
+    }
+   }
+  }
+ },
+ "unseen": {
+  "photos": 5000,
+  "steady_wrong": 20,
+  "rush_wrong": 56
+ },
+ "stages": [
+  {
+   "label": "2단계(4대)",
+   "per_second": 4.2,
+   "seconds": 40,
+   "sent": 168,
+   "http_200": 168,
+   "http_503": 0,
+   "other": 0,
+   "wrong": 0,
+   "answered_per_second": 4.2,
+   "p50_ms": 39.3,
+   "p95_ms": 41.3,
+   "p99_ms": 43.0
+  },
+  {
+   "label": "3단계(4대)",
+   "per_second": 41.7,
+   "seconds": 40,
+   "sent": 1668,
+   "http_200": 1668,
+   "http_503": 0,
+   "other": 0,
+   "wrong": 10,
+   "answered_per_second": 41.7,
+   "p50_ms": 22.4,
+   "p95_ms": 73.9,
+   "p99_ms": 119.1
+  },
+  {
+   "label": "2단계",
+   "per_second": 2.1,
+   "seconds": 20,
+   "sent": 42,
+   "http_200": 42,
+   "http_503": 0,
+   "other": 0,
+   "wrong": 0,
+   "answered_per_second": 2.1,
+   "p50_ms": 39.3,
+   "p95_ms": 41.3,
+   "p99_ms": 41.7
+  },
+  {
+   "label": "3단계",
+   "per_second": 20.8,
+   "seconds": 60,
+   "sent": 1248,
+   "http_200": 1248,
+   "http_503": 0,
+   "other": 0,
+   "wrong": 8,
+   "answered_per_second": 20.8,
+   "p50_ms": 21.7,
+   "p95_ms": 53.1,
+   "p99_ms": 56.6
+  },
+  {
+   "label": "4단계",
+   "per_second": 208.3,
+   "seconds": 300,
+   "sent": 62490,
+   "http_200": 24136,
+   "http_503": 38354,
+   "other": 0,
+   "wrong": 338,
+   "answered_per_second": 80.4,
+   "p50_ms": 30.7,
+   "p95_ms": 34.5,
+   "p99_ms": 36.2
+  },
+  {
+   "label": "5단계",
+   "per_second": 750,
+   "seconds": 300,
+   "sent": 225000,
+   "http_200": 24073,
+   "http_503": 200927,
+   "other": 0,
+   "wrong": 307,
+   "answered_per_second": 80.2,
+   "p50_ms": 31.2,
+   "p95_ms": 34.1,
+   "p99_ms": 37.1
+  },
+  {
+   "label": "한가",
+   "per_second": 1.7,
+   "seconds": 30,
+   "sent": 51,
+   "http_200": 50,
+   "http_503": 1,
+   "other": 0,
+   "wrong": 0,
+   "answered_per_second": 1.7,
+   "p50_ms": 39.0,
+   "p95_ms": 45.2,
+   "p99_ms": 183.7
+  }
+ ],
+ "uneven": {
+  "crowd": [
+   {
+    "label": "2단계(4대)",
+    "per_second": 4.17,
+    "seconds": 40,
+    "sent": 155,
+    "http_200": 155,
+    "http_503": 0,
+    "other": 0,
+    "wrong": 0,
+    "answered_per_second": 3.8,
+    "p50_ms": 39.4,
+    "p95_ms": 78.8,
+    "p99_ms": 81.2
+   },
+   {
+    "label": "3단계(4대)",
+    "per_second": 41.7,
+    "seconds": 30,
+    "sent": 1280,
+    "http_200": 1280,
+    "http_503": 0,
+    "other": 0,
+    "wrong": 9,
+    "answered_per_second": 42.8,
+    "p50_ms": 32.1,
+    "p95_ms": 128.8,
+    "p99_ms": 159.1
+   },
+   {
+    "label": "3단계(3대)",
+    "per_second": 55.6,
+    "seconds": 25,
+    "sent": 1380,
+    "http_200": 1359,
+    "http_503": 21,
+    "other": 0,
+    "wrong": 6,
+    "answered_per_second": 54.5,
+    "p50_ms": 54.8,
+    "p95_ms": 159.4,
+    "p99_ms": 225.3
+   },
+   {
+    "label": "2단계",
+    "per_second": 2.08,
+    "seconds": 30,
+    "sent": 54,
+    "http_200": 54,
+    "http_503": 0,
+    "other": 0,
+    "wrong": 0,
+    "answered_per_second": 1.8,
+    "p50_ms": 39.1,
+    "p95_ms": 74.5,
+    "p99_ms": 80.7
+   },
+   {
+    "label": "3단계",
+    "per_second": 20.8,
+    "seconds": 40,
+    "sent": 872,
+    "http_200": 872,
+    "http_503": 0,
+    "other": 0,
+    "wrong": 6,
+    "answered_per_second": 21.9,
+    "p50_ms": 22.5,
+    "p95_ms": 60.3,
+    "p99_ms": 96.9
+   },
+   {
+    "label": "4단계",
+    "per_second": 208.3,
+    "seconds": 20,
+    "sent": 4200,
+    "http_200": 1575,
+    "http_503": 2625,
+    "other": 0,
+    "wrong": 18,
+    "answered_per_second": 78.6,
+    "p50_ms": 36.9,
+    "p95_ms": 42.8,
+    "p99_ms": 45.7
+   }
+  ],
+  "random": [
+   {
+    "label": "3단계",
+    "per_second": 20.8,
+    "seconds": 40,
+    "sent": 843,
+    "http_200": 843,
+    "http_503": 0,
+    "other": 0,
+    "wrong": 4,
+    "answered_per_second": 21.0,
+    "p50_ms": 24.1,
+    "p95_ms": 74.6,
+    "p99_ms": 127.9
+   }
+  ]
+ },
+ "late_body": {
+  "reconnecting": {
+   "00": [
+    {
+     "label": "4단계",
+     "per_second": 208.3,
+     "seconds": 14,
+     "sent": 2938,
+     "http_200": 1099,
+     "http_503": 1839,
+     "other": 0,
+     "wrong": 12,
+     "answered_per_second": 79.1,
+     "p50_ms": 36.9,
+     "p95_ms": 42.1,
+     "p99_ms": 45.8
+    },
+    {
+     "label": "5단계",
+     "per_second": 750,
+     "seconds": 9,
+     "sent": 6679,
+     "http_200": 720,
+     "http_503": 5959,
+     "other": 0,
+     "wrong": 9,
+     "answered_per_second": 80.0,
+     "p50_ms": 32.9,
+     "p95_ms": 37.0,
+     "p99_ms": 39.0
+    }
+   ],
+   "02": [
+    {
+     "label": "4단계",
+     "per_second": 208.3,
+     "seconds": 14,
+     "sent": 2877,
+     "http_200": 1092,
+     "http_503": 1785,
+     "other": 0,
+     "wrong": 13,
+     "answered_per_second": 78.3,
+     "p50_ms": 39.6,
+     "p95_ms": 45.9,
+     "p99_ms": 85.0
+    },
+    {
+     "label": "5단계",
+     "per_second": 750,
+     "seconds": 9,
+     "sent": 6780,
+     "http_200": 658,
+     "http_503": 6122,
+     "other": 0,
+     "wrong": 6,
+     "answered_per_second": 73.4,
+     "p50_ms": 43.5,
+     "p95_ms": 83.7,
+     "p99_ms": 1156.9
+    }
+   ],
+   "05": [
+    {
+     "label": "4단계",
+     "per_second": 208.3,
+     "seconds": 14,
+     "sent": 2969,
+     "http_200": 1092,
+     "http_503": 1877,
+     "other": 0,
+     "wrong": 13,
+     "answered_per_second": 78.5,
+     "p50_ms": 43.0,
+     "p95_ms": 50.7,
+     "p99_ms": 59.2
+    },
+    {
+     "label": "5단계",
+     "per_second": 750,
+     "seconds": 9,
+     "sent": 6828,
+     "http_200": 664,
+     "http_503": 6164,
+     "other": 0,
+     "wrong": 7,
+     "answered_per_second": 73.0,
+     "p50_ms": 48.1,
+     "p95_ms": 60.8,
+     "p99_ms": 279.4
+    }
+   ],
+   "10": [
+    {
+     "label": "4단계",
+     "per_second": 208.3,
+     "seconds": 14,
+     "sent": 3048,
+     "http_200": 1096,
+     "http_503": 1952,
+     "other": 0,
+     "wrong": 12,
+     "answered_per_second": 78.6,
+     "p50_ms": 56.9,
+     "p95_ms": 74.6,
+     "p99_ms": 88.5
+    },
+    {
+     "label": "5단계",
+     "per_second": 750,
+     "seconds": 9,
+     "sent": 6721,
+     "http_200": 232,
+     "http_503": 5273,
+     "other": 1216,
+     "wrong": 3,
+     "answered_per_second": 25.2,
+     "p50_ms": 75.4,
+     "p95_ms": 2857.4,
+     "p99_ms": 2947.7
+    }
+   ]
+  },
+  "reused": {
+   "00": [
+    {
+     "label": "5단계",
+     "per_second": 750,
+     "seconds": 9,
+     "sent": 6782,
+     "http_200": 715,
+     "http_503": 6067,
+     "other": 0,
+     "answered_per_second": 79.4,
+     "p50_ms": 33.6,
+     "p95_ms": 37.1,
+     "p99_ms": 39.7,
+     "connections": 48
+    }
+   ],
+   "02": [
+    {
+     "label": "5단계",
+     "per_second": 750,
+     "seconds": 9,
+     "sent": 6691,
+     "http_200": 706,
+     "http_503": 5985,
+     "other": 0,
+     "answered_per_second": 78.9,
+     "p50_ms": 36.5,
+     "p95_ms": 40.9,
+     "p99_ms": 43.7,
+     "connections": 30
+    }
+   ],
+   "05": [
+    {
+     "label": "5단계",
+     "per_second": 750,
+     "seconds": 9,
+     "sent": 6830,
+     "http_200": 708,
+     "http_503": 6122,
+     "other": 0,
+     "answered_per_second": 78.5,
+     "p50_ms": 40.3,
+     "p95_ms": 44.4,
+     "p99_ms": 46.3,
+     "connections": 25
+    }
+   ],
+   "10": [
+    {
+     "label": "5단계",
+     "per_second": 750,
+     "seconds": 9,
+     "sent": 6951,
+     "http_200": 710,
+     "http_503": 6241,
+     "other": 0,
+     "answered_per_second": 78.8,
+     "p50_ms": 49.0,
+     "p95_ms": 55.1,
+     "p99_ms": 59.0,
+     "connections": 30
+    }
+   ]
+  }
+ },
+ "order": {
+  "overlapped": [
+   {
+    "label": "4단계",
+    "per_second": 208.3,
+    "seconds": 14,
+    "sent": 2916,
+    "http_200": 1112,
+    "http_503": 1804,
+    "other": 0,
+    "wrong": 10,
+    "answered_per_second": 80.2,
+    "p50_ms": 32.2,
+    "p95_ms": 41.0,
+    "p99_ms": 44.1
+   },
+   {
+    "label": "5단계",
+    "per_second": 750,
+    "seconds": 14,
+    "sent": 10500,
+    "http_200": 1109,
+    "http_503": 9391,
+    "other": 0,
+    "wrong": 11,
+    "answered_per_second": 79.2,
+    "p50_ms": 32.8,
+    "p95_ms": 35.6,
+    "p99_ms": 37.0
+   }
+  ],
+  "one_by_one": [
+   {
+    "label": "4단계",
+    "per_second": 208.3,
+    "seconds": 14,
+    "sent": 2916,
+    "http_200": 910,
+    "http_503": 2006,
+    "other": 0,
+    "wrong": 8,
+    "answered_per_second": 65.0,
+    "p50_ms": 25.8,
+    "p95_ms": 28.8,
+    "p99_ms": 30.2
+   },
+   {
+    "label": "5단계",
+    "per_second": 750,
+    "seconds": 14,
+    "sent": 10500,
+    "http_200": 878,
+    "http_503": 9622,
+    "other": 0,
+    "wrong": 8,
+    "answered_per_second": 62.7,
+    "p50_ms": 26.5,
+    "p95_ms": 29.3,
+    "p99_ms": 31.0
+   }
+  ]
+ },
+ "stop": {
+  "stop_exit_code": 0,
+  "stop_seconds": 20.837706135,
+  "container_exit_code": 0,
+  "out_of_memory": false,
+  "last_answer_after_signal_s": 20.0,
+  "first_failure_after_signal_s": 20.1,
+  "health_failed_after_signal_s": 0.2
+ }
+}

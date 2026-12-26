@@ -41,9 +41,12 @@ _EXPIRED = object()
 # 엔진을 다시 쓸 수 없을 때 이미 실패 처리한 응답을 내보낼 시간만 두고 프로세스를 끝낸다.
 ABORT_DELAY_S = 0.5
 ABORT_CODE = 70
-# 종료 신호를 받은 뒤 요청을 계속 받는 시간이다. ALB가 상태 확인 연속 2회 실패(5초 간격, 최대 약 10초)로
-# 이 대상을 뺄 때까지 버티도록 그보다 길게 잡는다. 그 전에 강제 종료되면 거기서 끝난다.
-DRAIN_S = 12.0
+# 종료 신호를 받은 뒤 요청을 계속 받는 시간이다. ALB는 상태 확인 연속 2회 실패(5초 간격, 최대 약 10초)로
+# 이 대상을 빼는데, 실제 측정에서는 12초가 지난 뒤에도 요청을 보내 그 요청들이 실패했다. 그래서 넉넉히 잡되
+# 컨테이너 정지 제한(30초) 안에 정리까지 끝나게 한다. 그 전에 강제 종료되면 거기서 끝난다.
+DRAIN_S = 20.0
+# 종료 신호 뒤 요청이 얼마나 더 왔는지 이 간격으로 남긴다.
+DRAIN_REPORT_S = 5.0
 
 
 def _run_stage(forward, inputs, last_deadline):
@@ -78,7 +81,79 @@ class RateSwitch:
         return self.sizes[self.mode]
 
 
+class Late:
+    """혼잡 때는 받은 요청의 검출을 곧 시작할 수 있을 때만 접수한다.
+
+    요청이 처리량보다 많이 오는 동안에는 한도까지 미리 받아 두어도 처리량은 같고, 받은 요청이 앞 배치가 끝나기를
+    기다리는 시간만 길어진다. 여기서는 새 요청의 검출이 시작될 예상 시각까지 lead초가 남지 않았을 때만 받는다.
+    앞서 받아 두고 아직 시작하지 않은 요청이 있으면 배치 몫(batch장)마다 검출 한 번씩을 더해 어림한다. 그래서
+    보통은 한 배치 몫만 준비하고, 본문 도착과 디코딩이 검출보다 오래 걸릴 때만 여러 몫을 함께 준비한다.
+    lead는 결과로 조절한다. 검출이 비었을 때 배치가 다 차 있으면 조금 줄이고, 접수를 거절하고도
+    덜 찼으면 크게 늘린다. 늘리는 폭이 줄이는 폭의 UP / DOWN배라서 덜 찬 배치는 그 역수 비율쯤에서 멈춘다.
+
+    받은 요청이 lead의 PATIENCE배가 지나도 준비되지 않으면(본문이 늦게 오는 연결 등) 그 자리를 기다리지 않고
+    다른 요청을 받는다. 몫이 한 장이면 그런 연결 하나가 접수를 통째로 막기 때문이다.
+    """
+    LOW, HIGH, START = .001, .08, .015
+    DOWN, UP = .00005, .001
+    FILL = .004
+    PATIENCE = 3
+
+    def __init__(self, batch):
+        if type(batch) is not int or not 1 <= batch <= 4:
+            raise ValueError("직전 접수의 배치 몫은 1~4장이어야 합니다.")
+        self.batch = batch
+        self.lead = self.START
+        self.turned_away = 0
+
+    def feedback(self, ready):
+        """검출 작업자가 빈 시점에 준비돼 있던 요청 수로 다음 접수 시작 시점을 조절한다."""
+        if ready >= self.batch:
+            self.lead = max(self.LOW, self.lead - self.DOWN)
+        elif self.turned_away:
+            self.lead = min(self.HIGH, self.lead + self.UP)
+        self.turned_away = 0
+
+
+class StageClock:
+    """한 번에 한 배치만 도는 작업자가 언제 빌지 어림한다. 배치 크기별 소요 시간은 실측을 따라간다."""
+
+    def __init__(self, cost):
+        self.default = cost
+        self.cost = {}
+        self.sizes = deque()
+        self.started = 0.
+
+    def expected(self, size):
+        return self.cost.get(size, self.default)
+
+    def enter(self, size, now):
+        # 앞 배치가 돌고 있으면 그 뒤에 선다.
+        if not self.sizes:
+            self.started = now
+        self.sizes.append(size)
+
+    def leave(self, now, measured=True):
+        size = self.sizes.popleft()
+        if measured:
+            spent, known = now - self.started, self.cost.get(size)
+            self.cost[size] = spent if known is None else known + (spent - known) / 4
+        # 뒤에 선 배치는 지금부터 돈다.
+        self.started = now
+
+    def head(self):
+        """지금 도는 배치가 끝날 예상 시각. 비어 있으면 0이다."""
+        return self.started + self.expected(self.sizes[0]) if self.sizes else 0.
+
+    def until(self):
+        """줄 선 배치까지 모두 끝날 예상 시각. 비어 있으면 0이다."""
+        return self.started + sum(map(self.expected, self.sizes)) if self.sizes else 0.
+
+
 class Batcher:
+    # 검출·관절 배치 소요 시간의 초깃값(초). 첫 실측으로 바로 덮인다.
+    STAGE_COST = .03
+
     def __init__(self, predict, batch_size=4, wait_ms=2, timeout=9.5, pending_batches=1,
                  adaptive_wait=True, overload_wait_ms=0, overload_window_ms=100, detect=None,
                  low_predict=None, warmup=None, pose_warmup=None, track_backlog=False,
@@ -94,6 +169,8 @@ class Batcher:
         self.stopping = False
         # 종료 신호를 받고 남은 요청을 처리하는 중이면 참이다. 상태 확인만 실패로 답한다.
         self.draining = False
+        # 종료 신호 뒤의 기록이다. [신호 시각, 그 뒤 받은 요청 수, 마지막 요청 시각]
+        self.drain = None
         if detect is not None and (not callable(detect) or pending_batches not in (1, 2)):
             raise ValueError("검출과 관절을 분리하려면 검출 함수와 한두 배치의 추가 공간이 필요합니다.")
         self.detect = detect
@@ -140,6 +217,16 @@ class Batcher:
         self.started = None
         self.errors = 0
         self.stats = Counter()
+        # 직전 접수(Late)가 쓰는 두 작업자의 진행 상태다. handoff는 run이 넘겼지만 아직 시작하지 않은 배치 수,
+        # moved는 그 상태가 바뀔 때마다 켜진다.
+        self.late = None
+        self.report = None
+        self.det = StageClock(self.STAGE_COST)
+        self.pose = StageClock(self.STAGE_COST)
+        self.handoff = 0
+        self.moved = asyncio.Event()
+        # 받았지만 아직 준비되지 않은(본문이나 디코딩을 기다리는) 요청과 받은 시각이다. 직전 접수의 closed가 본다.
+        self.arriving = {}
 
     async def lifespan(self, app):
         self.thread = ThreadPoolExecutor(max_workers=1, thread_name_prefix="inference")
@@ -174,7 +261,18 @@ class Batcher:
         while True:
             await asyncio.sleep(15)
             if self.stats:
-                logging.info("15초 집계 %s", dict(self.stats))
+                row = dict(self.stats)
+                if self.late is not None:
+                    row["lead_us"] = round(self.late.lead * 1e6)
+                    # 배치 크기별로 검출 작업자가 한 배치를 쥐고 있던 시간이다.
+                    row["turn_us"] = {size: round(cost * 1e6) for size, cost in sorted(self.det.cost.items())}
+                if self.report is not None:
+                    # 모델이 따로 세는 값(계산 방식별 사진 수 등)을 같은 줄에 남긴다. 실패해도 집계는 남긴다.
+                    try:
+                        row.update(self.report())
+                    except Exception:
+                        row["report_errors"] = 1
+                logging.info("15초 집계 %s", row)
                 self.stats.clear()
 
     def healthy(self):
@@ -182,6 +280,7 @@ class Batcher:
                 and (self.started is None or time.monotonic() - self.started < self.timeout))
 
     def release(self, reply):
+        self.arriving.pop(reply, None)
         # 계산이 끝난 요청은 모델 쪽에서 이미 자리를 반환했다.
         if reply in self.responding:
             self.responding.remove(reply)
@@ -232,16 +331,25 @@ class Batcher:
                 if self.ready(queued):
                     self.queue.put_nowait(queued)
         self.queue.put_nowait(job)
+        self.arriving.pop(job.reply, None)
         if self.overload_wake is not None:
             self.overload_wake.set()
+        if self.late is not None:
+            # 몫이 다 찼으면 run이 도는 배치 뒤에 미리 세울 수 있다.
+            self.moved.set()
 
     async def collect(self):
+        late = self.late
+        if late is not None:
+            late.feedback(self.queue.qsize())
         while True:
             first = await self.queue.get()
             if self.ready(first):
                 break
         batch = [first]
         limit = self.size
+        if late is not None and self.late is late:
+            return await self._fill(batch, late)
         if self.switch is not None:
             previous = self.switch.mode
             limit = self.switch.select(time.monotonic(), 1 + self.queue.qsize())
@@ -289,6 +397,26 @@ class Batcher:
                 end = min(end, job.deadline)
         return [j for j in batch if self.ready(j)]
 
+    async def _fill(self, batch, late):
+        # 직전 접수: 검출 작업자가 이미 비어 있다. 준비된 요청은 바로 묶고, 몫이 덜 찼으면 디코딩 중인 요청을 FILL초까지
+        # 기다린다. 기다리지 않으면 그 요청은 다음 배치까지 한 주기를 통째로 더 기다린다. 몫이 찼으면 기다리지 않는다.
+        # 본문을 보내지 않는 연결도 준비 중으로 세므로, 기다리면 그 연결이 끊길 때까지 배치마다 늦어진다.
+        end = time.monotonic() + late.FILL
+        while len(batch) < self.size:
+            try:
+                job = self.queue.get_nowait()
+            except asyncio.QueueEmpty:
+                left = min(end, batch[0].deadline) - time.monotonic()
+                if len(batch) >= late.batch or not self.preparing or left <= 0:
+                    break
+                try:
+                    job = await asyncio.wait_for(self.queue.get(), left)
+                except asyncio.TimeoutError:
+                    break
+            if self.ready(job):
+                batch.append(job)
+        return [j for j in batch if self.ready(j)]
+
     async def run(self):
         if self.detect is None:
             while True:
@@ -299,23 +427,55 @@ class Batcher:
         pending = set()
         try:
             while True:
-                if len(pending) == 2:
+                while len(pending) >= self.slots():
                     done, pending = await asyncio.wait(pending, return_when=asyncio.FIRST_COMPLETED)
                     for task in done:
                         task.result()
+                while self.late is not None and self.held():
+                    self.moved.clear()
+                    await self.moved.wait()
                 batch = await self.collect()
                 if batch:
-                    pending.add(asyncio.create_task(process(batch)))
+                    # 작업은 다음 루프 반복에야 시작한다. 그때까지 검출 작업자를 빈 것으로 보지 않게 표시해 둔다.
+                    self.handoff += 1
+                    pending.add(asyncio.create_task(process(batch, handed=True)))
         finally:
             for task in pending:
                 task.cancel()
             await asyncio.gather(*pending, return_exceptions=True)
 
-    def _with_backlog(self, batch):
-        # 다음 collect가 먼저 대기열을 비울 수 있으므로 코루틴 예약 전에 고정한다.
-        return self.process(batch, backlog=self.preparing + self.queue.qsize())
+    def slots(self):
+        """동시에 진행할 배치 수. 평소에는 검출과 관절에 하나씩 둘이다."""
+        # 직전 접수 때는 검출을 도는 배치 뒤에 다음 배치를 하나 더 세워 둔다.
+        return 2 if self.late is None else 3
 
-    async def process(self, batch, *, backlog=None):
+    def held(self):
+        """직전 접수 때 다음 배치를 아직 묶지 않을 상황이면 참이다."""
+        ahead = len(self.det.sizes) + self.handoff
+        if not ahead:
+            return False
+        # 몫이 다 찼으면 더 기다릴 요청이 없으므로 도는 배치 뒤에 하나까지 미리 세운다. 그러면 앞 배치가 검출 작업자를
+        # 놓는 순간 이벤트 루프를 거치지 않고 다음 검출이 시작된다. 덜 찼으면 검출 작업자가 빈 뒤에 묶는다. 미리 묶어
+        # 두면 뒤늦게 준비된 요청이 빠진다.
+        return ahead > 1 or self.queue.qsize() < self.late.batch
+
+    def next_start(self):
+        """다음 배치의 검출을 시작할 수 있을 것으로 보는 시각. 지금도 가능하면 0이다."""
+        until = self.det.until()
+        if len(self.inflight) + self.handoff >= self.slots():
+            # 자리가 다 차 있으면 가장 앞선 배치의 관절 추론이 끝나야 다음 배치를 묶는다.
+            until = max(until, self.pose.head())
+        return until
+
+    def _with_backlog(self, batch, *, handed=False):
+        # 다음 collect가 먼저 대기열을 비울 수 있으므로 코루틴 예약 전에 고정한다.
+        return self.process(batch, backlog=self.preparing + self.queue.qsize(), handed=handed)
+
+    async def process(self, batch, *, backlog=None, handed=False):
+        if handed:
+            # run이 넘긴 배치가 시작됐다. 아래에서 곧바로 검출 작업자에 들어가거나 버려진다.
+            self.handoff -= 1
+            self.moved.set()
         if self.detect is not None:
             # 배치를 별도 작업으로 예약한 사이 취소되면 이미지가 이미 반환됐을 수 있다.
             batch = [job for job in batch if self.ready(job)]
@@ -347,7 +507,14 @@ class Batcher:
                     if backlog is None:
                         backlog = self.preparing + self.queue.qsize()
                     detector = partial(detector, backlog=backlog)
-                boxes = await loop.run_in_executor(self.thread, _run_stage, detector, images, last)
+                self.det.enter(len(batch), began)
+                boxes = None
+                try:
+                    boxes = await loop.run_in_executor(self.thread, _run_stage, detector, images, last)
+                finally:
+                    # 실패했거나 기한이 지나 건너뛴 배치의 시간은 소요 시간 어림에 넣지 않는다.
+                    self.det.leave(time.monotonic(), boxes is not None and boxes is not _EXPIRED)
+                    self.moved.set()
                 if boxes is _EXPIRED:
                     self.stats["expired_before_detection"] += len(batch)
                     return
@@ -361,7 +528,12 @@ class Batcher:
                     if job.timings is not None:
                         job.timings["detector_wait"] = 1000 * (detected - began)
                 # 일부 요청이 취소돼도 남아 있는 결과의 순서와 배치 크기를 보존한다.
-                results = await loop.run_in_executor(self.pose_thread, _run_stage, self.predict, boxes, last)
+                self.pose.enter(len(batch), detected)
+                results = None
+                try:
+                    results = await loop.run_in_executor(self.pose_thread, _run_stage, self.predict, boxes, last)
+                finally:
+                    self.pose.leave(time.monotonic(), results is not None and results is not _EXPIRED)
                 if results is _EXPIRED:
                     self.stats["expired_before_pose"] += len(batch)
                     return
@@ -438,6 +610,7 @@ class PendingAdmission:
         self.pipeline = pipeline
         self.limit = batcher.capacity
         self.wait = wait_ms / 1000
+        self.late = None
         self.pending = None
         self.timer = None
         self.timer_at = None
@@ -451,16 +624,38 @@ class PendingAdmission:
         b = self.batcher
         if policy is None:
             # 도착 시각만 관찰하는 서버는 원래 설정과 포화 기록을 유지한다.
-            if self.limit == b.capacity:
+            if self.limit == b.capacity and b.late is None:
                 return
             policy = (2, 0)
-        if (type(policy) is not tuple or len(policy) != 2 or any(type(v) is not int for v in policy)
+        # ("late", n)은 배치 몫 n장의 직전 접수다.
+        late = type(policy) is tuple and len(policy) == 2 and type(policy[0]) is str and policy[0] == "late"
+        if late:
+            if type(policy[1]) is not int or not 1 <= policy[1] <= min(4, b.size):
+                raise ValueError("직전 접수의 배치 몫은 1장 이상, 최대 배치 이하의 정수여야 합니다.")
+        elif (type(policy) is not tuple or len(policy) != 2 or any(type(v) is not int for v in policy)
                 or not (policy == (2, 0) or policy[0] == 1 and 0 <= policy[1] <= 50)):
-            raise ValueError("접수 설정은 평시 (2, 0) 또는 포화 시 (1, 0~50) 정수 쌍이어야 합니다.")
+            raise ValueError("접수 설정은 평시 (2, 0), 포화 시 (1, 0~50) 정수 쌍 또는 (\"late\", 1~4)여야 합니다.")
         if (b.detect is None or self.pipeline is not None or self.wait or b.adaptive_wait is not True
                 or type(b.size) is not int or b.capacity != 3 * b.size
                 or self.limit == b.capacity and b.overload_wait):
             raise ValueError("접수 전환은 두 단계, 추가 두 배치, 접수·포화 대기 0인 적응형 서버에서만 지원합니다.")
+        if late:
+            # 한도는 평시와 같게 두고, 언제 받을지는 closed()가 정한다. 조절해 둔 시점은 전환 뒤에도 이어 쓴다.
+            if self.late is None or self.late.batch != policy[1]:
+                self.late = Late(policy[1])
+            if b.late is None:
+                # 평시에 재어 둔 단계별 시간은 평시 엔진의 것이다. 비워서 혼잡 엔진의 실측을 따라가게 한다.
+                # 전환할 때 돌고 있던 평시 배치의 시간이 한 번 섞일 수 있고, 몇 배치 지나면 사라진다.
+                b.det.cost.clear()
+                b.pose.cost.clear()
+            if b.late is not self.late:
+                b.late = self.late
+                b.moved.set()
+            policy = (2, 0)
+        elif b.late is not None:
+            b.late = None
+            # 검출 작업자가 비기를 기다리던 run이 평시 규칙으로 바로 넘어가게 한다.
+            b.moved.set()
         queue, wait_ms = policy
         self.limit = b.size * (1 + queue)
         b.overload_wait = wait_ms / 1000
@@ -484,6 +679,24 @@ class PendingAdmission:
             return False
         busy = b.running if p is None else b.running | p.running
         return len(b.active | busy) >= self.limit
+
+    def closed(self, now):
+        """직전 접수 때 지금은 받지 않을 요청이면 참이다. 앞에 선 요청들을 지나 검출을 시작하기까지 lead보다 오래 남았을 때다."""
+        b = self.batcher
+        late = b.late
+        if late is None:
+            return False
+        # 답이 이미 정해졌거나 취소된 요청, 응답은 끝났고 디코딩만 남은 요청, 받은 지 오래됐는데 준비되지 않은 요청은
+        # 차례를 차지하지 않는다.
+        limit = late.lead * late.PATIENCE
+        waiting = sum(not reply.done() and reply not in b.running and reply not in b.detached_decodes
+                      and now - b.arriving.get(reply, now) <= limit for reply in b.active)
+        # 앞서 받은 요청이 배치 몫을 채울 때마다 이 요청의 차례는 검출 한 번만큼 뒤로 간다.
+        turns = waiting // late.batch * b.det.expected(late.batch)
+        if max(0., b.next_start() - now) + turns <= late.lead:
+            return False
+        late.turned_away += 1
+        return True
 
     def _clear(self):
         self.pending = None
@@ -553,11 +766,14 @@ class PendingAdmission:
 
 
 def create_app(predict, decode, *, on_timing=None, on_batch=None, on_arrival=None,
-               pipeline=None, admission_ms=0, **settings):
+               pipeline=None, admission_ms=0, report=None, **settings):
     """계측을 켜면 접수한 요청의 응답 상태와 단계별 밀리초만 콜백에 전달한다."""
     if on_arrival is not None and not callable(on_arrival):
         raise ValueError("요청 도착 시각을 받는 함수가 필요합니다.")
+    if report is not None and not callable(report):
+        raise ValueError("15초 집계에 덧붙일 값을 돌려주는 함수가 필요합니다.")
     batcher = Batcher(predict, **settings)
+    batcher.report = report
     admission = PendingAdmission(batcher, pipeline, admission_ms)
     if pipeline is not None and batcher.switch is not None:
         raise ValueError("서로 다른 정밀도 모델에 검출 선행 처리를 공유할 수 없습니다.")
@@ -640,6 +856,10 @@ def create_app(predict, decode, *, on_timing=None, on_batch=None, on_arrival=Non
         rid = request.headers.get("X-Request-Id")
         if not rid:
             raise web.HTTPBadRequest(text="X-Request-Id required")
+        if batcher.drain is not None:
+            # 종료 신호 뒤에도 로드밸런서가 요청을 얼마나 오래 보내는지 남긴다.
+            batcher.drain[1] += 1
+            batcher.drain[2] = time.monotonic()
         if on_arrival is not None:
             # 요청이 몰려 이미 가득 찬 경우도 포함한다. 주소나 요청 내용은 전달하지 않는다.
             admission.adjust(on_arrival(time.monotonic()))
@@ -652,6 +872,10 @@ def create_app(predict, decode, *, on_timing=None, on_batch=None, on_arrival=Non
             if not admission.wait or batcher.worker.done():
                 batcher.stats["rejected"] += 1
                 return overloaded_response()
+        elif batcher.late is not None and admission.closed(time.monotonic()):
+            batcher.stats["rejected"] += 1
+            batcher.stats["turned_away"] += 1
+            return overloaded_response()
         arrived = time.monotonic()
         deadline = arrived + batcher.timeout
         future = asyncio.get_running_loop().create_future()
@@ -666,6 +890,8 @@ def create_app(predict, decode, *, on_timing=None, on_batch=None, on_arrival=Non
                     timings["admission"] = (time.monotonic() - arrived) * 1000
             else:
                 batcher.active.add(future)
+                # 지금 직전 접수가 아니어도 남긴다. 평시에 받은 요청의 본문이 늦는 사이에 직전 접수로 바뀔 수 있다.
+                batcher.arriving[future] = arrived
             if batcher.switch is not None:
                 batcher.switch.accepted.append(time.monotonic())
             # 보류 시간도 원래 요청의 제한 시간에 포함한다.
@@ -705,6 +931,17 @@ def serve(app, drain_s=DRAIN_S, **listen):
     batcher = app[BATCHER]
     closing = False
 
+    def progress(loop=None):
+        # 로드밸런서가 이 대상을 언제 뺐는지 볼 수 있게 남긴다. 중간에 강제 종료되어도 그때까지의 줄은 남는다.
+        # loop를 주면 일정 간격으로 되풀이하고, 종료 정리가 시작되면 멈춘다. 마지막 줄은 leave가 따로 남긴다.
+        if loop is not None and closing:
+            return
+        began, count, last = batcher.drain
+        logging.warning("종료 신호 뒤 %.1f초, 그동안 받은 요청 %d건, 마지막 요청은 신호 뒤 %.1f초",
+                        time.monotonic() - began, count, last - began)
+        if loop is not None:
+            loop.call_later(DRAIN_REPORT_S, progress, loop)
+
     def leave():
         # 종료 정리는 처리 중인 요청이 끝나기를 기다린다. 한 번 시작한 뒤에는 뒤에 온 신호나 예약해 둔 종료가
         # 그 정리를 다시 끊지 않게 한다.
@@ -712,6 +949,8 @@ def serve(app, drain_s=DRAIN_S, **listen):
         if closing:
             return
         closing = True
+        if batcher.drain is not None:
+            progress()
         raise web.GracefulExit()
 
     def on_term(loop):
@@ -720,8 +959,11 @@ def serve(app, drain_s=DRAIN_S, **listen):
         if batcher.draining or closing:
             return
         batcher.draining = True
+        now = time.monotonic()
+        batcher.drain = [now, 0, now]
         logging.warning("종료 신호를 받아 %.1f초 동안 /health는 503으로 답하고 요청은 계속 처리합니다.", drain_s)
         loop.call_later(drain_s, leave)
+        loop.call_later(DRAIN_REPORT_S, progress, loop)
 
     async def arm(app):
         # 예열이 끝나 포트를 열기 직전에 불린다. 그 전의 종료 신호는 받을 요청이 없으므로 aiohttp 기본 동작대로

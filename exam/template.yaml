@@ -69,10 +69,14 @@ Resources:
         SecurityGroupIds: [!Ref HostSg]
         MetadataOptions: {HttpTokens: required, HttpPutResponseHopLimit: 1}
         BlockDeviceMappings:
-          # 기동 때 서비스 이미지(압축 약 7.7GB)를 받아 푼다. 명세는 gp3의 처리량 지정을 막으므로 gp3는 초당 125MiB로 고정된다.
+          # 기동 때 서비스 이미지(압축 약 4.2GB)를 받아 푼다. 배포 규칙이 gp3의 처리량 지정을 막으므로 gp3는 초당 125MiB로 고정된다.
           # gp2는 170GiB를 넘으면 초당 250MiB까지 버스트하고 새 볼륨은 버스트 잔량이 가득 차 있다(AWS 문서 기준, 실측 전).
           - DeviceName: /dev/xvda
             Ebs: {VolumeSize: 200, VolumeType: gp2, Encrypted: true, DeleteOnTermination: true}
+        # 호스트가 종료될 때 Docker는 컨테이너에 종료 신호를 보내고 기본 10초 뒤 강제로 끝낸다. 실제 측정에서
+        # 로드밸런서가 이 대상을 빼는 데 그보다 오래 걸려, 서비스가 먼저 끝난 뒤에 온 요청 2건이 실패했다.
+        # Docker가 멈추기 전에 서비스 컨테이너부터 멈추게 해, 서비스가 종료 신호 뒤 20초 동안 요청을 받고
+        # 스스로 끝나기를 기다린다. 이 설정이 실패해도 호스트 기동과 클러스터 등록에는 영향이 없다.
         UserData:
           Fn::Base64: !Sub |
             #!/bin/bash
@@ -85,14 +89,27 @@ Resources:
             ECS_AWSVPC_BLOCK_IMDS=true
             ECS_DISABLE_PRIVILEGED=true
             EOF
+            cat > /usr/local/bin/drain-inference <<'DRAIN'
+            #!/bin/sh
+            ids=$(docker ps -q --filter label=com.amazonaws.ecs.container-name=inference)
+            [ -z "$ids" ] || timeout 40 docker stop -t 30 $ids
+            DRAIN
+            chmod 755 /usr/local/bin/drain-inference
+            mkdir -p /etc/systemd/system/docker.service.d
+            cat > /etc/systemd/system/docker.service.d/drain.conf <<'UNIT'
+            [Service]
+            ExecStop=-/usr/local/bin/drain-inference
+            UNIT
+            systemctl daemon-reload
   HostGroup:
     Type: AWS::AutoScaling::AutoScalingGroup
     DependsOn: Cluster
     Properties:
       AutoScalingGroupName: !Sub "exam-r${RunId}-gpu"
-      # 초기에 여유 용량을 확보하고 수요가 감소하면 2대까지 줄인다.
+      # 4대로 시작한다. 1대가 갑자기 없어져도 나머지가 처음 두 단계를 여유 있게 처리하는 대수다.
+      # 요청이 늘면 8대로 늘리고 수요가 감소하면 2대까지 줄인다.
       MinSize: "2"
-      DesiredCapacity: "8"
+      DesiredCapacity: "4"
       MaxSize: "8"
       # 한가 구간으로 전환할 때 각 영역에서 먼저 준비한 호스트를 남기도록 최신 호스트부터 줄인다.
       TerminationPolicies: [NewestInstance]
@@ -119,10 +136,6 @@ Resources:
       ContainerDefinitions:
         - Name: inference
           Image: !Ref ImagePose
-          # 평시 FP32, 혼잡 시 혼합 정밀도 엔진과 접수 대기 정책을 고른다. 엔진은 이미지에 들어 있다.
-          Environment:
-            - {Name: DUAL_PROFILE, Value: surge-reg}
-            - {Name: DUAL_POLICY, Value: trim}
           Essential: true
           # 숫자 UID만 지정하면 사용자 항목이 없는 이미지에서 기본 그룹이 0으로 남을 수 있다.
           User: "10001:10001"
@@ -191,9 +204,8 @@ Resources:
       SchedulingStrategy: DAEMON
       # GPU 호스트마다 작업을 하나씩 두므로 서비스 차원의 영역 재분배를 끈다.
       AvailabilityZoneRebalancing: DISABLED
-      # 이미지에 넣은 엔진을 쓰지 못해 새로 빌드하는 경우(약 5분)에도 준비 전에 태스크를 교체하지 않는다.
-      # 유예 중에도 ALB 헬스체크(5초 간격, 연속 2회 실패)가 비정상 대상을 따로 제외한다. 무응답이면 7~12초가 걸린다.
-      # 최초 기동이 새 빌드 경로로 가면 기동 제한 10분을 넘길 수 있다.
+      # 준비가 늦어져도 그 전에 태스크를 교체하지 않는다. 유예 중에도 ALB 헬스체크(5초 간격, 연속 2회 실패)가
+      # 비정상 대상을 따로 제외한다. 무응답이면 7~12초가 걸린다.
       HealthCheckGracePeriodSeconds: 900
       LaunchType: EC2
       DeploymentConfiguration:
@@ -286,16 +298,18 @@ Resources:
             "metrics": [["AWS/ApplicationELB", "TargetResponseTime", "LoadBalancer", "${Alb.LoadBalancerFullName}"]]}}
         ]}
 
-  # 1분 250건 이상이면 8대, 20분 저부하 또는 수요 급감 시 2대
+  # 1분 250건 이상이면 8대, 20분 저부하 또는 수요 급감 시 2대.
+  # 단순 조정은 죽은 호스트를 교체하는 동안과 그 뒤 쿨다운 동안 새 확대를 미룬다. 확대는 기다리지 않는 단계 조정으로 한다.
   ScaleOut:
     Type: AWS::AutoScaling::ScalingPolicy
     Properties:
       AutoScalingGroupName:
         Ref: HostGroup
-      PolicyType: SimpleScaling
+      PolicyType: StepScaling
       AdjustmentType: ExactCapacity
-      ScalingAdjustment: 8
-      Cooldown: '60'
+      StepAdjustments:
+      - MetricIntervalLowerBound: 0
+        ScalingAdjustment: 8
   ScaleOutAlarm:
     Type: AWS::CloudWatch::Alarm
     Properties:
