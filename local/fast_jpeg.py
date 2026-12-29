@@ -46,20 +46,25 @@ def _detector(images, pixels):
     return inverse
 
 
+def frame(box):
+    """사람 상자를 1.25배로 넓혀 입력 비율에 맞춘 중심과 크기, 사진을 그 틀로 옮기는 아핀 변환."""
+    box = np.asarray(box)
+    if box.shape != (4,) or not np.isfinite(box).all() or (box[2:] <= box[:2]).any():
+        raise ValueError("각 사진에 유효한 사람 상자가 한 개씩 필요합니다.")
+    # native_cpu.pose_input과 같은 순서로 FP32 기준점 세 개를 만든다.
+    center = (box[:2] + box[2:]) * .5
+    w, h = (box[2:] - box[:2]) * 1.25
+    scale = np.array([w, w / .75] if w > h * .75 else [h * .75, h], np.float32)
+    left = center - np.array([scale[0] / 2, 0], np.float32)
+    source = np.array([center, left, left + [0, center[0] - left[0]]], np.float32)
+    return center, scale, cv2.getAffineTransform(source, TARGET)
+
+
 def _pose(detections, pixels, scratch):
     images, centers, scales = [], [], []
     for (image, box), out in zip(detections, pixels, strict=True):
         _check_image(image)
-        box = np.asarray(box)
-        if box.shape != (4,) or not np.isfinite(box).all() or (box[2:] <= box[:2]).any():
-            raise ValueError("각 사진에 유효한 사람 상자가 한 개씩 필요합니다.")
-        # native_cpu.pose_input과 같은 순서로 FP32 기준점 세 개를 만든다.
-        center = (box[:2] + box[2:]) * .5
-        w, h = (box[2:] - box[:2]) * 1.25
-        scale = np.array([w, w / .75] if w > h * .75 else [h * .75, h], np.float32)
-        left = center - np.array([scale[0] / 2, 0], np.float32)
-        source = np.array([center, left, left + [0, center[0] - left[0]]], np.float32)
-        matrix = cv2.getAffineTransform(source, TARGET)
+        center, scale, matrix = frame(box)
         # BGR 임시 공간 한 장만 쓰고 RGB는 최종 배치에 쓴다. np.stack 복사를 생략한다.
         cv2.warpAffine(image, matrix, (288, 384), dst=scratch, flags=cv2.INTER_LINEAR)
         cv2.cvtColor(scratch, cv2.COLOR_BGR2RGB, dst=out)

@@ -30,10 +30,14 @@ def validate_template():
             or props["ScaleOutAlarm"]["Threshold"] != elastic.SCALE_OUT
             or props["ScaleInAlarm"]["Threshold"] != elastic.SCALE_IN
             or any(props[k].get("DatapointsToAlarm", props[k]["EvaluationPeriods"]) != props[k]["EvaluationPeriods"]
-                   for k in ("DemandDropAlarm", "ScaleInAlarm", "ScaleOutAlarm"))
-            or any(k not in ("DemandDropAlarm", "ScaleInAlarm") and {"Ref": "ScaleIn"} in p.get("AlarmActions", [])
-                   for k, p in props.items())):
+                   for k in ("DemandDropAlarm", "ScaleInAlarm"))
+            or any(k not in ("DemandDropAlarm", "ScaleInAlarm", "QuietAlarm")
+                   and {"Ref": "ScaleIn"} in p.get("AlarmActions", []) for k, p in props.items())):
         raise ValueError("실제 경보·스케일 인 조건이 실험 가정과 다릅니다.")
+    # 호스트 신호로 먼저 늘리고 줄이는 경보는 이 검토의 대상(ALB 지표의 결측·지연)이 아니다. 형식만 확인한다.
+    sr._check_out(props["ScaleOutAlarm"])
+    sr._check_surge(props["SurgeAlarm"], elastic.SCALE_OUT)
+    sr._check_quiet(props["QuietAlarm"])
     # 기존 검증기의 ASG·지표·시간·정적 규칙 검사도 통과해야 한다.
     _, report = sr.verify_template(sr.GUARD_RULE)
     return dict(high=elastic.DROP_MINIMUM, low_exclusive=elastic.SCALE_IN, healthy_minimum=MINIMUM,

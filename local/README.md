@@ -8,12 +8,21 @@
 
 ```sh
 docker build --platform linux/amd64 --target ort-cuda -t motiphysio-ort-cuda-runtime:local - < inference/Dockerfile.ort
-.venv/bin/python -B local/fused_image.py motiphysio-pose-baked:t24
-.venv/bin/python -B local/fused_image.py motiphysio-pose-baked:t24 --check --record local/measurements/image-t24-20261225.json
+.venv/bin/python -B local/fused_image.py motiphysio-pose-baked:t26
+.venv/bin/python -B local/fused_image.py motiphysio-pose-baked:t26 --check --record local/measurements/image-t26-20261229.json
 cd local && results/onnx-env/bin/python -B -m unittest test_joint_stability test_fused_engine test_fused_service
 ```
 
-둘째 명령은 이미지를 만들고 그 안의 파일이 지금 소스와 같은지 확인한다. 만드는 도중에 직접 만든 GPU 커널이 L4용으로 컴파일되는지도 이미지 안에서 본다. 셋째 명령은 이미지 번호와 파일 해시를 새 파일에 남긴다(이미 있으면 멈춘다). 넷째 명령은 GPU 없이 두 모델 전체의 출력을 원래 모델과 대조하는 시험이다. 직접 만든 CUDA 커널 가운데 FP32인 것은 소스를 CPU용으로 컴파일해 그대로 돌리고, FP16인 것은 같은 색인 식을 쓰는 흉내로 바꾼다. FP16 커널과 CUDA 그래프, 처리량은 L4에서만 확인할 수 있다.
+둘째 명령은 이미지를 만들고 그 안의 파일이 지금 소스와 같은지 확인한다. 만드는 도중에 직접 만든 GPU 커널을 모두 L4용으로 컴파일해 이미지에 넣고, 엔진이 찾는 커널이 빠짐없이 있는지 확인한다. 셋째 명령은 이미지 번호와 파일 해시를 새 파일에 남긴다(이미 있으면 멈춘다). 넷째 명령은 GPU 없이 두 모델 전체의 출력을 원래 모델과 대조하는 시험이다. 직접 만든 CUDA 커널 가운데 FP32인 것은 소스를 CPU용으로 컴파일해 그대로 돌리고, FP16인 것(합성곱 포함)은 같은 계산을 하는 흉내로 바꾼다. FP16 커널과 CUDA 그래프, 처리량은 L4에서만 확인할 수 있다.
+
+## 방식 전환과 접수 규칙 재생하기
+
+```sh
+cd local && results/onnx-env/bin/python -B pace_replay.py 45
+cd local && results/onnx-env/bin/python -B -m unittest test_pace_replay
+```
+
+[재생기](pace_replay.py)는 호스트 여러 대와 로드밸런서를 가상 시각으로 돌려 [전환 규칙](fused_service.py)(`Pace`)을 비교한다. 서버의 접수·배치 코드와 전환 규칙은 실제 코드이고 GPU·디코딩·전송 시간만 흉내 낸다. 규칙마다 503 비율, 한 대가 1초에 답한 수, 응답 시간을 낸다. 명령의 45는 FP32로 다시 계산하는 시간(ms)이다. 빼면 혼자 돌 때의 31ms로 본다. 규칙을 바꾸면 이 시험으로 두 가지를 본다. 두 대만 남은 3단계에서 503이 거의 없어야 하고, 여덟 대의 4단계에서 보통 방식에 남는 호스트가 없어야 한다. GPU 시간은 L4 한 대로 잰 값이라 커널을 바꾸면 파일 위쪽의 상수도 다시 맞춘다.
 
 ## 정밀도와 전송 방식 비교
 
@@ -427,7 +436,7 @@ make cpu-loop SEED=71 PROFILES="both base"
 .venv/bin/python local/compare_cpu.py
 ```
 
-`make optimize`는 먼저 로컬 검사를 수행한 후 `local/results/loop-*.json`에 후보별 점수와 검증 결과를 기록한다. 외부 계정, 제출 기능, 클라우드 API는 사용하지 않는다. 워커 하한은 2~8대, 상한은 8대다. 하한에서 시작하는 7개 후보에 8대로 시작하고 수요 급감 또는 장기 저부하 때 2대로 축소하는 후보를 더한다. 제출 템플릿의 4대 시작은 이 비교에 없다(`score_frontier.py --initial 4`로 본다). 기준 이미지의 대기열은 한 자리로 가정한다. `--custom` 탐색은 배치 1에서 추가 대기 한 자리와 0자리를 비교한다. 30건/초는 이 도구에 주는 시나리오 입력이다.
+`make optimize`는 먼저 로컬 검사를 수행한 후 `local/results/loop-*.json`에 후보별 점수와 검증 결과를 기록한다. 외부 계정, 제출 기능, 클라우드 API는 사용하지 않는다. 워커 하한은 2~8대, 상한은 8대다. 하한에서 시작하는 7개 후보에 8대로 시작하고 수요 급감 또는 장기 저부하 때 2대로 축소하는 후보를 더한다. 제출 템플릿의 구성은 이 비교에 없다. `score_frontier.py --initial 3`도 시작 대수만 3으로 바꾸고 확대는 지난 측정의 기준(분당 250건)으로 계산하므로 제출 템플릿과 다르다. 지금 템플릿의 확대와 축소는 `test_fused_service.py`가 실제 신호 코드와 경보 계산으로 37분을 재생해 확인한다. 기준 이미지의 대기열은 한 자리로 가정한다. `--custom` 탐색은 배치 1에서 추가 대기 한 자리와 0자리를 비교한다. 30건/초는 이 도구에 주는 시나리오 입력이다.
 
 대당 처리량 가정과 동일한 채점식을 유지하고 최저 점수가 100점에 도달했는지 확인한다. 전체 조합을 평가한 뒤 더 비교할 후보가 없으면 `search_exhausted`로 종료한다. 10초 구간 복구 관측이 잘린 시나리오는 `censored`로 표시한다. `simulate(..., fast=False)`로 요청을 모두 한 건씩 처리해 묶음 계산 결과를 검산할 수 있다.
 

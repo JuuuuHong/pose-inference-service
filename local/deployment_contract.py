@@ -42,6 +42,10 @@ UNIT
 systemctl daemon-reload"""
 
 
+# 컨테이너가 도착 수 신호를 보낼 지표 이름 공간(local/fused_service.py의 Pulse.VARIABLE).
+SIGNAL = {"Name": "METRIC_NAMESPACE", "Value": {"Fn::Sub": "exam-r${RunId}-inference"}}
+
+
 def _require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -102,25 +106,32 @@ def _hosts(resources, props):
     _require(low <= desired <= high, "ASG의 최소·희망·최대 대수가 일치하지 않습니다.")
     _require(host.get("HealthCheckType", "EC2") == "EC2" and host["TerminationPolicies"] == ["NewestInstance"],
              "시뮬레이션에 가정한 EC2 상태 검사와 최신 호스트 우선 종료 정책을 확인하세요.")
+    # 줄이는 정책은 단순 조정이라 그룹이 호스트를 띄우거나 끈 뒤 기본 대기 시간(없으면 300초)이 지나야 경보에 응한다.
+    # 그동안 급감 경보가 끝나면 줄이지 못하므로 0이어야 한다. local/elastic.py의 GROUP_COOLDOWN과 같은 값이다.
+    _int(host.get("Cooldown"), "ASG의 기본 대기 시간", 0, 0, string=True)
     for key, size in (("ScaleIn", low), ("ScaleOut", high)):
         policy = props[key]
         if key == "ScaleIn":
             style, change = "SimpleScaling", policy["ScalingAdjustment"]
         else:
             # 단순 조정은 죽은 호스트를 교체하는 동안과 그 뒤 쿨다운 동안 새 확대를 미룬다. 확대는 단계 조정이어야 한다.
-            step, = policy["StepAdjustments"]
-            _require(set(step) == {"MetricIntervalLowerBound", "ScalingAdjustment"}
-                     and _int(step["MetricIntervalLowerBound"], "확대 단계의 하한", 0, 0) == 0,
-                     "확대는 경보 기준 이상 전체를 한 단계로 받아야 합니다.")
-            style, change = "StepScaling", step["ScalingAdjustment"]
+            # 단계는 최근 값들의 평균으로 고르므로 기준 위와 아래에 모두 단계가 있고 대수가 같아야 한다.
+            steps = policy["StepAdjustments"]
+            _require([set(step) for step in steps] == [{"MetricIntervalUpperBound", "ScalingAdjustment"},
+                                                       {"MetricIntervalLowerBound", "ScalingAdjustment"}]
+                     and _int(steps[0]["MetricIntervalUpperBound"], "확대 단계의 상한", 0, 0) == 0
+                     and _int(steps[1]["MetricIntervalLowerBound"], "확대 단계의 하한", 0, 0) == 0
+                     and steps[0]["ScalingAdjustment"] == steps[1]["ScalingAdjustment"],
+                     "확대는 집계 값이 경보 기준의 어느 쪽이든 같은 대수로 받아야 합니다.")
+            style, change = "StepScaling", steps[1]["ScalingAdjustment"]
         _require(policy["AutoScalingGroupName"] == _ref("HostGroup")
                  and policy.get("PolicyType", "SimpleScaling") == style and policy["AdjustmentType"] == "ExactCapacity"
                  and _int(change, key, 2, 8) == size, f"{key}의 정책 종류, ASG 연결과 대수를 확인하세요.")
-    for name in ("ScaleInAlarm", "ScaleOutAlarm", "DemandDropAlarm"):
-        if name == "DemandDropAlarm" and name not in resources:
+    for name in ("ScaleInAlarm", "ScaleOutAlarm", "DemandDropAlarm", "QuietAlarm", "SurgeAlarm"):
+        if name in ("DemandDropAlarm", "QuietAlarm", "SurgeAlarm") and name not in resources:
             continue
         alarm = resources[name]
-        action = "ScaleOut" if name == "ScaleOutAlarm" else "ScaleIn"
+        action = "ScaleOut" if name in ("ScaleOutAlarm", "SurgeAlarm") else "ScaleIn"
         _require(alarm["Type"] == "AWS::CloudWatch::Alarm" and "Condition" not in alarm
                  and alarm["Properties"].get("ActionsEnabled", True) is True
                  and alarm["Properties"]["AlarmActions"] == [_ref(action)],
@@ -246,6 +257,17 @@ def _image(document, app, expected_env):
     env = {}
     entries = app.get("Environment", [])
     _require(isinstance(entries, list), "환경 변수는 목록이어야 합니다.")
+    # 호스트 신호의 지표 이름 공간은 실험에서 고르는 설정이 아니라 템플릿이 정한다. 경보가 보는 이름과 같아야 한다.
+    watched = [document["Resources"].get(name, {}).get("Properties", {}).get("Namespace")
+               for name in ("QuietAlarm", "SurgeAlarm")]
+    named = [entry for entry in entries if entry["Name"] == SIGNAL["Name"]]
+    signal = bool(named)
+    # 신호를 내지 않는 이미지는 변수 없이 쓴다. 그때 경보는 요청 수만 본다. 이미지를 연결하기 전의 제출 템플릿처럼
+    # 기준 이미지에 변수가 남아 있는 것은 막지 않는다. 기준 이미지는 변수를 읽지 않아 신호가 없을 때와 같다.
+    _require(named in ([], [SIGNAL])
+             and (not signal or all(space == SIGNAL["Value"] for space in watched)),
+             "지표 이름 공간 변수는 같은 이름을 보는 Quiet·Surge 경보가 있을 때만, 정해진 값으로 한 번 씁니다.")
+    entries = [entry for entry in entries if entry["Name"] != SIGNAL["Name"]]
     for entry in entries:
         key, value = entry["Name"], entry["Value"]
         _require(set(entry) == {"Name", "Value"} and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key)
@@ -263,7 +285,7 @@ def _image(document, app, expected_env):
             for v in expected_env.values()) and env == {k: str(v) for k, v in expected_env.items()},
             "태스크 환경이 선택한 실험 설정과 다릅니다.")
     return dict(image_parameter=parameter, custom_image=custom, environment_count=len(env),
-                environment_matched=expected_env is not None)
+                environment_matched=expected_env is not None, host_signal=signal)
 
 
 def _task(document, props, limits, expected_env):

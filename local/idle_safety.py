@@ -188,7 +188,7 @@ def trace(policy, *, clock=sr.Clock(), fault=None, retain=True, changes=None, de
             report_end = rows[i][0] - sr.IDLE
             observation = observe(i, now)
             count, _, healthy = observation
-            if count is not None and count >= elastic.SCALE_OUT:
+            if count is not None and count >= elastic.PAST_SCALE_OUT:
                 orders.append(8)
             elif count is not None and 0 < count < elastic.SCALE_IN:
                 prior = [observe(j, now) for j in range(i - 1, max(i - 3, -1), -1)]

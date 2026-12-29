@@ -12,7 +12,7 @@ LOCAL = Path(__file__).resolve().parent
 # exam/images.json에 연결한 주소, 그 이미지를 확인한 기록(fused_image.py --check --record), L4에서 띄워 잰 기록이다.
 # 이미지를 바꿀 때 함께 바꾼다. 주소에 올린 내용이 이 기록과 같은지는 올린 직후 레지스트리에서 받은 설정과 계층으로 대조한다. 네트워크가
 # 필요해 이 시험은 하지 않는다. 태그에는 linux/amd64 매니페스트 하나만 올리므로 태그의 해시는 기록의 번호와 다르다.
-ADDRESS, RECORD, PROOF = "docker.io/juuhong/app-runtime:t24", "image-t24-20261225.json", "l4-image-20261225.json"
+ADDRESS, RECORD, PROOF = "docker.io/juuhong/app-runtime:t26", "image-t26-20261229.json", "l4-image-20261229.json"
 
 
 class ImageTests(unittest.TestCase):
@@ -52,11 +52,19 @@ class ImageTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertLessEqual(ours & set(loaded(ast.parse(path.read_text(encoding="utf-8")).body)), set(inside))
 
-    def test_code_is_copied_after_the_models(self):
+    def test_kernels_are_compiled_between_the_models_and_the_code(self):
+        """코드만 고쳤을 때 모델 계층과, 커널과 상관없는 코드를 고쳤을 때 커널 계층을 다시 만들지 않는다."""
         text = (LOCAL.parent / "inference/Dockerfile.fused").read_text(encoding="utf-8")
         steps = re.findall(r"^(?:COPY|USER|RUN|CMD) .*$", text, re.M)
-        self.assertEqual(steps[:3], ["COPY results/ results/", "COPY *.py ./", "USER 10001:10001"])
-        self.assertEqual(steps[-1], 'CMD ["python", "-s", "-B", "fused_service.py"]')
+        kernels = steps.pop(1).removeprefix("COPY ").removesuffix(" ./").split()
+        self.assertEqual(steps, ["COPY results/ results/", 'RUN ["python", "-s", "-B", "fused_image.py", "--kernels"]',
+                                 "COPY *.py ./", "USER 10001:10001",
+                                 'RUN ["python", "-s", "-B", "fused_image.py", "--inside"]',
+                                 'CMD ["python", "-s", "-B", "fused_service.py"]'])
+        # 커널을 만드는 데 쓰는 파일이 이 목록에 있어야 그것을 고쳤을 때 커널도 다시 만든다.
+        self.assertLessEqual({"fused_conv.py", "fused_heads.py", "fused_kernels.py", "fused_engine.py", "fused_graph.py",
+                              "fused_tiles.json"}, set(kernels))
+        self.assertLessEqual(set(kernels), set(fused_image.CODE))
 
 
 if __name__ == "__main__":

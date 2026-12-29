@@ -1,0 +1,230 @@
+{
+ "note": "보통 방식에서 다시 계산할 사진을 고르는 두 기준(검출 1·2위 점수 차 margin, 관절 오답 확률 chance)을 바꿔 가며 센 것이다. 합성곱을 직접 만든 커널로 바꾼 뒤, L4에서 구한 5,500장의 FP16 답과 관절 신호를 맥에서 FP32 답과 대조했다(recompute-threshold-20261228.json과 같은 사진과 방법). population은 COCO 2017 사람 사진의 표본 831장이고 all은 연습 사진 1,000장과 그 밖의 사진을 합친 전체다. 관절의 뒤집힘 확률은 다섯 조각 가운데 넷으로 구하고 남은 조각에 적용하기를 조각 배정을 바꿔 세 번 했다. recomputed와 wrong_left는 그 반복들의 최솟값과 최댓값(사진 수)이다. wrong은 FP32 답과의 평균 거리가 2D 3.5px·3D 25mm를 넘은 사진이다. flip은 1·2위 점수 차의 구간별로 최고점이 실제로 바뀐 비율이다.",
+ "photos": {
+  "population": 831,
+  "all": 5500
+ },
+ "wrong_without_recomputing": {
+  "population": 11,
+  "all": 138
+ },
+ "repeats": 3,
+ "chosen": {
+  "margin": 0.0005,
+  "chance": 0.1
+ },
+ "flip": {
+  "edges": [
+   0.0,
+   0.0001,
+   0.0002,
+   0.0005,
+   0.001,
+   0.002,
+   0.005,
+   0.01,
+   0.02,
+   0.05,
+   0.1,
+   0.2
+  ],
+  "used": [
+   0.45,
+   0.42,
+   0.34,
+   0.2,
+   0.12,
+   0.048,
+   0.019,
+   0.0071,
+   0.0031,
+   0.0025,
+   0.0023,
+   0.0003
+  ],
+  "measured": [
+   0.45,
+   0.38,
+   0.32,
+   0.2,
+   0.11,
+   0.042,
+   0.016,
+   0.0075,
+   0.0034,
+   0.0025,
+   0.0021,
+   0.00033
+  ]
+ },
+ "thresholds": [
+  {
+   "margin": 0.002,
+   "chance": 0.03,
+   "population": {
+    "recomputed": [
+     64,
+     65
+    ],
+    "wrong_left": [
+     5,
+     5
+    ]
+   },
+   "all": {
+    "recomputed": [
+     585,
+     587
+    ],
+    "wrong_left": [
+     38,
+     38
+    ]
+   }
+  },
+  {
+   "margin": 0.0005,
+   "chance": 0.03,
+   "population": {
+    "recomputed": [
+     48,
+     49
+    ],
+    "wrong_left": [
+     5,
+     5
+    ]
+   },
+   "all": {
+    "recomputed": [
+     483,
+     485
+    ],
+    "wrong_left": [
+     40,
+     40
+    ]
+   }
+  },
+  {
+   "margin": 0.0005,
+   "chance": 0.05,
+   "population": {
+    "recomputed": [
+     39,
+     39
+    ],
+    "wrong_left": [
+     5,
+     5
+    ]
+   },
+   "all": {
+    "recomputed": [
+     436,
+     439
+    ],
+    "wrong_left": [
+     43,
+     44
+    ]
+   }
+  },
+  {
+   "margin": 0.0005,
+   "chance": 0.1,
+   "population": {
+    "recomputed": [
+     28,
+     30
+    ],
+    "wrong_left": [
+     6,
+     6
+    ]
+   },
+   "all": {
+    "recomputed": [
+     385,
+     386
+    ],
+    "wrong_left": [
+     48,
+     48
+    ]
+   }
+  },
+  {
+   "margin": 0.001,
+   "chance": 0.1,
+   "population": {
+    "recomputed": [
+     31,
+     33
+    ],
+    "wrong_left": [
+     6,
+     6
+    ]
+   },
+   "all": {
+    "recomputed": [
+     421,
+     422
+    ],
+    "wrong_left": [
+     48,
+     48
+    ]
+   }
+  },
+  {
+   "margin": 0.002,
+   "chance": 0.1,
+   "population": {
+    "recomputed": [
+     44,
+     46
+    ],
+    "wrong_left": [
+     6,
+     6
+    ]
+   },
+   "all": {
+    "recomputed": [
+     490,
+     491
+    ],
+    "wrong_left": [
+     46,
+     46
+    ]
+   }
+  },
+  {
+   "margin": 0.005,
+   "chance": 0.1,
+   "population": {
+    "recomputed": [
+     80,
+     81
+    ],
+    "wrong_left": [
+     5,
+     5
+    ]
+   },
+   "all": {
+    "recomputed": [
+     697,
+     698
+    ],
+    "wrong_left": [
+     43,
+     43
+    ]
+   }
+  }
+ ]
+}

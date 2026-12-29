@@ -75,9 +75,50 @@ class DeploymentContract(unittest.TestCase):
         if SUBMITTED:
             self.assertEqual(list(SUBMITTED), ["Pose"])
             self.assertEqual((result["image_parameter"], result["environment_matched"]), ("ImagePose", True))
+            # 고르는 환경 변수는 없고, 템플릿이 주는 호스트 신호의 지표 이름 공간 하나만 있다.
+            self.assertEqual((result["environment_count"], result["host_signal"]), (0, True))
             # 연결한 템플릿은 같은 구성으로 만든 후보와 설명 문구만 다르다.
             actual = kit.load_template(RAW)
             self.assertEqual(actual, dict(connect_image.rendered(SUBMITTED["Pose"]), Description=actual["Description"]))
+
+    def test_host_signal_variable_needs_the_alarm_that_reads_it(self):
+        self.assertEqual(deploy.SIGNAL, {"Name": elastic.SIGNAL_VARIABLE, "Value": {"Fn::Sub": elastic.SIGNAL_NAMESPACE}})
+        text, images, _ = candidate._render(URI, 2, True, {"BATCH_SIZE": 4}, signal=True)
+        custom = kit.load_template(text)
+        result = deploy.check(text, images, expected_env={"BATCH_SIZE": 4})
+        self.assertEqual((result["host_signal"], result["environment_count"]), (True, 1))
+        for name in ("QuietAlarm", "SurgeAlarm"):
+            self.assertEqual(custom["Resources"][name]["Properties"]["Namespace"], deploy.SIGNAL["Value"])
+        # 변수만 있고 경보가 없거나 서로 다른 이름을 보면 신호는 아무 일도 하지 않는다.
+        self.reject([("QuietAlarm.Properties.Namespace", "exam-inference"),
+                     ("QuietAlarm.Properties.Namespace", {"Fn::Sub": "exam-r${RunId}-pose"}),
+                     ("QuietAlarm.Properties.AlarmActions", [{"Ref": "ScaleOut"}]),
+                     ("QuietAlarm.Properties.ActionsEnabled", False),
+                     ("SurgeAlarm.Properties.Namespace", {"Fn::Sub": "exam-r${RunId}-pose"}),
+                     ("SurgeAlarm.Properties.AlarmActions", [{"Ref": "ScaleIn"}]),
+                     ("SurgeAlarm.Properties.ActionsEnabled", False),
+                     (APP + "Environment", [deploy.SIGNAL, deploy.SIGNAL]),
+                     (APP + "Environment", [dict(deploy.SIGNAL, Value="exam-r1-inference")]),
+                     (APP + "Environment", [dict(deploy.SIGNAL, Value={"Fn::Sub": "exam-r${RunId}-pose"})])],
+                    original=custom)
+        for name in ("QuietAlarm", "SurgeAlarm"):
+            without = deepcopy(custom)
+            del without["Resources"][name]
+            with self.subTest(without=name), self.assertRaises(ValueError):
+                deploy.review(without)
+        # 이미지를 연결하기 전의 제출 템플릿에는 변수가 남아 있다. 기준 이미지는 읽지 않을 뿐이라 막지 않는다.
+        left = altered(APP + "Environment", [deploy.SIGNAL])
+        result = deploy.check(yaml.safe_dump(left, allow_unicode=True, sort_keys=False), IMAGES, expected_env={})
+        self.assertEqual((result["custom_image"], result["host_signal"], result["environment_count"]), (False, True, 0))
+        # 그때도 변수를 읽는 경보는 있어야 한다.
+        del left["Resources"]["QuietAlarm"]
+        with self.assertRaises(ValueError):
+            deploy.review(left)
+        # 신호를 내지 않는 맞춤 이미지는 변수 없이 쓴다. 그때 경보는 요청 수만 본다.
+        plain, images, _ = candidate._render(URI, 2, True, {"BATCH_SIZE": 4})
+        self.assertFalse(deploy.check(plain, images, expected_env={"BATCH_SIZE": 4})["host_signal"])
+        with self.assertRaises(ValueError):
+            candidate._render(URI, 2, False, {}, signal=True)
 
     def test_uid_and_gid(self):
         self.reject([(APP + "User", value) for value in ("10001", "10001:0", "0:10001", "root", 10001)])
@@ -218,13 +259,31 @@ class DeploymentContract(unittest.TestCase):
                      (SERVICE + "NetworkConfiguration.AwsvpcConfiguration.AssignPublicIp", "ENABLED"),
                      ("Service.DependsOn", ["Listener"]), (TARGET + "VpcId", {"Ref": "SubnetIds"})])
 
+    def test_group_does_not_make_the_shrink_policy_wait(self):
+        # 줄이는 정책은 단순 조정이다. 그룹의 기본 대기 시간이 남아 있으면 호스트를 띄운 뒤 그동안 경보에 응하지 못한다.
+        host = BASE["Resources"]["HostGroup"]["Properties"]
+        self.assertEqual((host["Cooldown"], elastic.GROUP_COOLDOWN), ("0", 0))
+        self.reject([(ASG + "Cooldown", "300"), (ASG + "Cooldown", "60"), (ASG + "Cooldown", None)])
+        absent = deepcopy(BASE)
+        del absent["Resources"]["HostGroup"]["Properties"]["Cooldown"]
+        with self.assertRaises(ValueError):
+            deploy.review(absent)
+        # 단순 조정은 줄이는 정책 하나뿐이다. 단계 조정인 확대 정책은 이 대기 시간을 기다리지 않는다. 그 정책의 준비
+        # 시간 기본값은 이 값을 따라 0이 되지만, 정한 대수로 맞추는 정책이라 결과는 같다.
+        simple = [name for name, item in BASE["Resources"].items() if item["Type"] == "AWS::AutoScaling::ScalingPolicy"
+                  and item["Properties"].get("PolicyType", "SimpleScaling") == "SimpleScaling"]
+        self.assertEqual(simple, ["ScaleIn"])
+
     def test_launch_and_alarm_bindings(self):
         self.reject([("Parameters.SubnetIds.Type", "String"), ("Parameters.EcsGpuAmiId.Type", "Number"),
                      ("Parameters.TaskExecutionRoleArn.Type", "Number"), (ASG + "HealthCheckType", "ELB"),
                      (ASG + "TerminationPolicies", ["invalid"]), ("ScaleIn.Properties.PolicyType", "TargetTrackingScaling"),
                      ("ScaleOut.Properties.PolicyType", "SimpleScaling"),
                      ("ScaleOut.Properties.StepAdjustments", []),
-                     ("ScaleOut.Properties.StepAdjustments.0.MetricIntervalLowerBound", 1),
+                     ("ScaleOut.Properties.StepAdjustments.0.MetricIntervalUpperBound", 1),
+                     ("ScaleOut.Properties.StepAdjustments.1.MetricIntervalLowerBound", 1),
+                     # 기준 위의 단계만 있으면 평균이 기준에 못 미친 경보가 늘리지 못한다.
+                     ("ScaleOut.Properties.StepAdjustments", [{"MetricIntervalLowerBound": 0, "ScalingAdjustment": 8}]),
                      ("ScaleOut.Properties.StepAdjustments", [{"MetricIntervalUpperBound": 0, "ScalingAdjustment": 8}]),
                      ("ScaleInAlarm.Properties.AlarmActions", [{"Ref": "ScaleOut"}]),
                      ("ScaleOutAlarm.Properties.ActionsEnabled", False), ("DemandDropAlarm.Properties.AlarmActions", []),

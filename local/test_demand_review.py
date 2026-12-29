@@ -11,7 +11,7 @@ class AlarmTests(unittest.TestCase):
     def test_real_template_and_independent_math(self):
         props = d.validate_template()
         self.assertEqual((props["high"], props["low_exclusive"], props["healthy_minimum"]), (5000, 200, 2))
-        self.assertEqual((props["long_periods"], props["expand"], props["gpu_max"]), (20, 250, 8))
+        self.assertEqual((props["long_periods"], props["expand"], props["gpu_max"]), (20, 6000, 8))
         document = d.kit.load_template((d.dr.ROOT / "exam/template.yaml").read_text(encoding="utf-8"))
         predicate = math_predicate(document["Resources"]["DemandDropAlarm"])
         for high, prev, count, errors, healthy in product(
@@ -26,7 +26,11 @@ class AlarmTests(unittest.TestCase):
 
     def test_template_changes_are_detected_before_regeneration(self):
         for name, field, value in (("HostGroup", "DesiredCapacity", "2"), ("ScaleInAlarm", "EvaluationPeriods", 10),
-                                   ("DemandDropAlarm", "ActionsEnabled", False), ("ScaleOutAlarm", "Threshold", 500)):
+                                   ("DemandDropAlarm", "ActionsEnabled", False), ("ScaleOutAlarm", "Threshold", 500),
+                                   ("ScaleOutAlarm", "EvaluationPeriods", 5), ("QuietAlarm", "Threshold", 4),
+                                   ("QuietAlarm", "AlarmActions", [{"Ref": "ScaleOut"}]),
+                                   ("SurgeAlarm", "Threshold", 6000), ("SurgeAlarm", "AlarmActions", [{"Ref": "ScaleIn"}]),
+                                   ("HealthyFloorAlarm", "AlarmActions", [{"Ref": "ScaleIn"}])):
             doc = d.kit.load_template((d.dr.ROOT / "exam/template.yaml").read_text(encoding="utf-8"))
             doc["Resources"][name]["Properties"][field] = value
             with patch.object(d.kit, "load_template", return_value=doc):

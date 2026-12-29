@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import re
 import subprocess
 
 from reportlab.lib.colors import HexColor
@@ -41,13 +42,22 @@ print(json.dumps(dict(images=images, resources=template["Resources"],
     props = {name: value["Properties"] for name, value in details["resources"].items()}
     host, task = props["HostGroup"], props["Task"]["ContainerDefinitions"][0]
     if (set(details["images"]) != {"Pose"} or task["Image"] != {"Ref": "ImagePose"}
-            or any(task.get(key) for key in ("Environment", "Command", "EntryPoint"))
+            # 템플릿이 주는 변수는 호스트 신호를 보낼 지표 이름 공간 하나다. 계산 방식을 고르는 설정은 코드에 있다.
+            or task.get("Environment") != [{"Name": "METRIC_NAMESPACE", "Value": {"Fn::Sub": "exam-r${RunId}-inference"}}]
+            or any(task.get(key) for key in ("Command", "EntryPoint"))
             or not verified["ok"] or verified["security_points"] != 10 or verified["ops_points"] != 5
             or abs(verified["max_hourly_usd"] - 7.9345) > .00001
-            or [int(host[key]) for key in ("MinSize", "DesiredCapacity", "MaxSize")] != [2, 4, 8]
+            or [int(host[key]) for key in ("MinSize", "DesiredCapacity", "MaxSize")] != [2, 3, 8]
             or host.get("TerminationPolicies") != ["NewestInstance"]
             or props["HostTemplate"]["LaunchTemplateData"]["InstanceType"] != "g6.xlarge"
-            or props["ScaleOutAlarm"]["Threshold"] != 250 or props["ScaleInAlarm"]["Threshold"] != 200
+            or props["ScaleOutAlarm"]["Threshold"] != 6000 or props["ScaleInAlarm"]["Threshold"] != 200
+            or props["ScaleOutAlarm"]["EvaluationPeriods"] != 1
+            or props["ScaleOutAlarm"]["Metrics"][-1]["Expression"] != "IF(requests, requests - (requests * rested), 0)"
+            # 호스트는 5초마다 신호를 낸다. 도착 수의 10초 합 1,000건은 초당 100건이고, Quiet의 10초 합 12는 여섯 대다.
+            or [props["SurgeAlarm"][key] for key in ("MetricName", "Statistic", "Period", "Threshold")] != ["Arrivals", "Sum", 10, 1000]
+            or props["SurgeAlarm"]["AlarmActions"] != [{"Ref": "ScaleOut"}]
+            or [props["QuietAlarm"][key] for key in ("MetricName", "Statistic", "Period", "Threshold")] != ["Quiet", "Sum", 10, 12]
+            or props["QuietAlarm"]["AlarmActions"] != [{"Ref": "ScaleIn"}]
             or props["ScaleInAlarm"]["EvaluationPeriods"] != 20
             or props["DemandDropAlarm"]["Metrics"][-1]["Expression"].count(">= 5000") != 2
             or not all(condition in props["DemandDropAlarm"]["Metrics"][-1]["Expression"]
@@ -62,8 +72,9 @@ print(json.dumps(dict(images=images, resources=template["Resources"],
 def evidence():
     """본문에 쓰는 수치를 측정 요약에서 읽는다. 문장이 전제하는 결과가 달라졌으면 멈춘다."""
     folder = ROOT / "local/measurements"
-    fused, image, ran, drain = (json.loads((folder / name).read_text()) for name in (
-        "l4-fused-20261225.json", "image-t24-20261225.json", "l4-image-20261225.json", "l4-host-drain-20261224.json"))
+    fused, image, ran, drain, choice, study = (json.loads((folder / name).read_text()) for name in (
+        "l4-fused-20261225.json", "image-t26-20261229.json", "l4-image-20261229.json", "l4-host-drain-20261224.json",
+        "recompute-threshold-20261229.json", "l4-kernels-20261229.json"))
     exact, quick, loads = fused["exact"], fused["quick"], {}
     if ran["image_id"] != image["image_id"]:
         raise ValueError("설명에 쓰는 L4 수치가 연결한 이미지로 잰 것이 아닙니다.")
@@ -72,24 +83,32 @@ def evidence():
     if (exact["practice"]["photos"], exact["practice"]["wrong"], exact["population"]["wrong"]) != (1000, 0, 0):
         raise ValueError("FP32로 계산한 답의 정답 수가 달라졌습니다.")
     if any(row["other"] for row in loads.values()) or any(
-            loads[name]["http_503"] for name in ("2단계", "3단계", "3단계(4대)")):
+            loads[name]["http_503"] for name in ("2단계(3대)", "2단계(2대)", "3단계(8대)")):
         raise ValueError("부하 측정에 실패한 요청이 있어 설명을 갱신해야 합니다.")
+    # 3대로 시작해도 되는 근거다. 3대로 3단계를 맞을 때도, 한 대를 잃고 두 대가 받을 때도 거의 거절하지 않아야 한다.
+    if loads["3단계(3대)"]["http_503"] > .002 * loads["3단계(3대)"]["sent"]:
+        raise ValueError("3대로 3단계를 받을 때 거절이 많아 시작 대수의 설명을 갱신해야 합니다.")
     plain, hook = ([drain["cases"][f"{path}-{kind}"] for path in ("stop", "reboot")] for kind in ("plain", "hook"))
     if (drain["drain_s"] != 20 or any(c["exit_code"] != 137 or not 10 <= c["signal_to_exit_s"] < 11 for c in plain)
             or any(c["exit_code"] != 0 or not 20 <= c["signal_to_exit_s"] < 22 or c["probe_failed_while_serving"]
                    or c["probe_last_200_after_signal_s"] < 19.5 for c in hook)):
         raise ValueError("종료 유예 실험의 결과가 달라져 설명을 갱신해야 합니다.")
     photos = quick["photos"]["population"]
-    # 기동마다 조금씩 다르므로 소스로 한 번, 완성한 이미지로 두 번 잰 값을 모두 쓴다.
-    left = [quick["wrong_left_after_recomputing"]["population"]]
-    for start in ("first_start", "second_start"):
-        again = ran["answers"][start]["steady"]["population"]
-        if again["photos"] != photos:
-            raise ValueError("완성한 이미지로 잰 표본의 사진 수가 다릅니다.")
-        left.append(again["wrong"])
+    # 다시 계산할 사진을 고르는 기준은 서비스 코드에 있다. 설명에 쓰는 수치가 그 값으로 센 것인지 본다.
+    code = (ROOT / "local/fused_service.py").read_text(encoding="utf-8")
+    chosen = {key.lower(): float(re.search(rf"^{key} = ([\d.]+)$", code, re.M)[1]) for key in ("MARGIN", "CHANCE")}
+    if chosen != choice["chosen"] or chosen != ran["thresholds"]["now"] or choice["photos"]["population"] != photos:
+        raise ValueError("다시 계산하는 기준이 바뀌어 설명을 갱신해야 합니다.")
+    # 두 대일 때의 몫은 사진 순서를 바꿔 두 번 쟀다. 다시 계산할 사진이 몰리는 정도에 따라 거절이 달라 범위로 적는다.
+    pair = sorted(row["http_503"] / row["sent"] for row in (loads["3단계(2대)"], ran["rules"]["now"]["even"]))
+    if pair[1] > .02:
+        raise ValueError("2대로 3단계를 받을 때 거절이 많아 시작 대수의 설명을 갱신해야 합니다.")
+    burst = max(row["http_503"] / row["sent"] for row in (ran["rules"]["now"][kind] for kind in ("crowd", "random")))
+    again = ran["thresholds"]["population"]
+    slower = next(row for row in study["service"]["before"] if row["label"] == "4단계")
     return dict(photos=photos, before=quick["wrong_of_engine_in_t20"]["population"], quick=quick["wrong"]["population"],
-                again=quick["recomputed"]["population"], left=(min(left), max(left)),
-                exact_ms=round(exact["one_photo_ms"][0]), ready=round(max(ran["ready_seconds"])), loads=loads)
+                narrowed=(again["before_recomputed"], again["now_recomputed"]), slower=slower, loads=loads, pair=pair, burst=burst,
+                fresh=ran["thresholds"]["unseen"])
 
 
 def register_fonts():
@@ -107,7 +126,7 @@ class Page:
         self.text(LEFT, 106, title, 27, "H", INK)
         self.text(LEFT, 133, brief, 11.5, "M", BODY)
         self.line(LEFT, 787, RIGHT, 787)
-        self.text(LEFT, 806, "서버 설계서    /    명세 2.1    /    2026. 12. 25.", 8.5, "M", MUTED)
+        self.text(LEFT, 806, "서버 설계서    /    명세 2.1    /    2026. 12. 29.", 8.5, "M", MUTED)
         self.right(806, f"{n}    /    3", 9, "B", INK)
 
     def text(self, x, y, label, size=11, font="R", color=BODY, align="left", end=RIGHT):
@@ -181,13 +200,13 @@ def architecture(c, facts):
         p.text(365, y+13, "EC2 호스트당 추론 태스크 1개", 10.4, "M", INK)
     p.text(60, 388, "두 영역 합계 2~8대   /   g6.xlarge   /   호스트당 L4 GPU 1개   /   ECS DAEMON", 10, "B", BODY)
     p.title(450, "사진 한 장을 처리하는 순서", "맞춤 추론 이미지   /   결과 캐시 없음")
-    p.row(469, "01    접수", ["ALB가 처리 중인 요청이 가장 적은 정상 태스크로 POST /infer를 전달한다. 서버는 평시",
-                             "12건까지, 혼잡 시에는 검출을 곧 시작할 수 있는 요청만 받고 나머지는 503으로 거절한다."])
+    p.row(469, "01    접수", ["ALB가 처리 중인 요청이 가장 적은 정상 태스크로 POST /infer를 전달한다. 서버는 12건까지",
+                             "받고, 초당 100건이 이어지면 검출을 곧 시작할 수 있는 요청만 받는다(나머지는 503)."])
     p.row(531, "02    사람 검출", ["RTMDet-x가 점수 0.3 이상인 사람 중 최고점의 상자 하나를 고른다.",
                                 "조건에 맞는 사람이 없으면 이미지 전체를 관절 모델에 전달한다."])
     p.row(593, "03    관절 추정", ["RTMW3D-x가 384 × 288 입력에서 전신 관절 133개를 추정한다. 2D 좌표는 원본 사진의",
                                 "픽셀, 3D 좌표는 카메라 기준 미터 단위로 변환해 요청 ID와 함께 JSON으로 반환한다."])
-    p.row(655, "04    정밀도", ["모델은 하나이고 서버마다 부하에 따라 정밀도만 바꾼다. 1초에 12건보다 적으면 FP32로",
+    p.row(655, "04    정밀도", ["모델은 하나이고 서버마다 부하에 따라 정밀도만 바꾼다. 1초에 16건보다 적으면 FP32로",
                              "계산한다. 그보다 많으면 FP16으로 답하고 흔들릴 만한 사진만 FP32로 다시 계산한다.",
                              "0.3초에 30건 이상 몰리면 FP16으로만 답한다."])
     p.line(LEFT, 734, RIGHT, 734)
@@ -197,8 +216,9 @@ def architecture(c, facts):
 
 
 def operations(c, facts):
-    p = Page(c, 2, "확장 및 장애 복구", "4대로 시작해 8대로 늘린다",
-             "요청이 적은 동안 비용을 아끼고 3단계 전에 최대 용량을 준비한다. 수요가 급감하면 2대까지 줄인다.")
+    three, two = (facts["loads"][name] for name in ("3단계(3대)", "3단계(2대)"))
+    p = Page(c, 2, "확장 및 장애 복구", "3대로 시작해 8대로 늘린다",
+             "요청이 적은 동안 비용을 아끼고, 몰리면 1분 안에 증설을 명령한다. 수요가 급감하면 2대까지 줄인다.")
     p.title(180, "37분 동안의 요청량", "분당 요청 수   /   세로축 로그 눈금")
     x = lambda minute: 101 + (RIGHT - 101) * minute / 37
     for value, y in (("360,000", 207), ("100,000", 231), ("10,000", 274), ("1,000", 317), ("100", 360)):
@@ -215,12 +235,12 @@ def operations(c, facts):
     for minute, low, high in ((7, 360, 317), (16, 317, 274), (21, 274, 231), (26, 231, 207), (31, 360, 207)):
         p.line(x(minute), low, x(minute), high, TEAL, 1.4)
     p.right(386, "37분", 8.5, "M", MUTED)
-    p.row(407, "확장과 축소", ["분당 250건 이상이면 8대로 늘린다. 200건 미만이 20분간 이어지면 2대로 줄인다. 직전",
-                              "2분 중 한 분이 5천 건 이상이었고 요청 수와 ALB 자체 5xx의 합이 200 미만이며 정상",
-                              "대상이 2대 이상이면 20분을 기다리지 않고 줄인다."])
-    p.row(486, "늘리는 시간", ["1회차에서 경보까지 약 138초, 새 호스트 준비에 330초가 걸렸다. 합치면 9분짜리 2단계",
-                              f"안에 끝난다. 늦어져도 4대가 3단계를 받는다. L4 한 대에 그 몫(초당 {facts['loads']['3단계(4대)']['per_second']}건)을 보냈을 때",
-                              "거절한 요청이 없었다. 확대는 장애 호스트의 교체를 기다리지 않는 단계 조정 정책으로 한다."])
+    p.row(407, "확장과 축소", ["호스트가 5초마다 알리는 도착 수의 합이 초당 100건을 넘으면 8대로 늘린다. 혼잡을 겪은",
+                              "호스트 여섯 대 이상이 30초간 한가했다고 알리면 2대로 줄인다. 신호가 없으면 요청 수로만",
+                              "늘리고(분당 6천 건) 줄인다(직전 2분 중 5천 건을 넘었다가 200건 미만, 또는 저부하 20분)."])
+    p.row(486, "늘리는 시간", ["새 호스트는 명령 215초 뒤 답하기 시작했다(2회차). 그동안은 3대가 받는다. L4 한 대로 잰",
+                              f"3단계의 거절은 3대일 때의 몫(초당 {three['per_second']:.0f}건)에서 {three['http_503'] / three['sent']:.1%}, 한 대를 잃은 2대의 몫(초당 {two['per_second']:.0f}건)에서",
+                              f"고르게 오면 {facts['pair'][0]:.1%}~{facts['pair'][1]:.1%}, 겹쳐 오면 {facts['burst']:.0%}다. 확대는 장애 호스트의 교체를 기다리지 않는다."])
     p.row(565, "장애 감지와 대체", ["ALB는 5초마다 /health를 확인한다(제한 2초, 제외 기준 연속 2회). 종료 신호를 받은 서버는",
                                  "20초간 요청을 더 처리한다. 호스트는 Docker보다 먼저 추론 컨테이너를 멈춘다. ASG가",
                                  "호스트를 보충하고 ECS가 태스크를 배치한다. GPU 호출이 실패해도 태스크를 바꾼다."])
@@ -229,7 +249,7 @@ def operations(c, facts):
                               "장애 후에는 성공률이 99% 미만인 마지막 10초 구간까지 복구 시간을 계산한다."])
     p.line(LEFT, 721, RIGHT, 721)
     p.note(744, "채점하는 29분 동안 총 2,359,500건을 보낸다. 준비 2분과 한가 6분은 요청 성공률에서 제외한다.")
-    p.note(761, "출처    과제 명세 9·10장, exam/template.yaml의 Targets·Service·ScaleIn·ScaleOut·DemandDropAlarm")
+    p.note(761, "출처    과제 명세 9·10장, exam/template.yaml의 Targets·Service·ScaleOut·ScaleIn·SurgeAlarm·QuietAlarm")
     p.finish()
 
 
@@ -253,22 +273,22 @@ def cost(c, facts):
                    WHITE if not j else TEAL if j == 3 else BODY, how)
     p.text(LEFT, 352, "최대 구성으로 62분을 계산하면 1회 약 $8.20, 3회 약 $24.60이다. 실제 예산은 자원 생성부터", 10.6)
     p.text(LEFT, 369, "삭제 완료까지 15초 단위로 집계한다. 전송·ALB 처리량 요금과 측정 측 자원은 제외한다.", 10.6)
-    p.title(400, "1회차 측정 뒤 바꾼 점", "2회차   /   1회차 대비")
-    p.row(415, "정확도", ["1회차는 혼합 정밀도 엔진의 오답으로 정확도가 94.88%였다(순위 기준 95%). 모델은 그대로",
-                         "두고 실행 방법을 cuDNN 합성곱과 직접 만든 CUDA 커널로 바꿨다. 사진 표본 "
-                         f"{facts['photos']}장의",
-                         f"오답이 {facts['before']}장에서 {facts['quick']}장으로 줄었고, 흔들릴 만한 {facts['again']}장을 FP32로 다시 계산하면 {facts['left'][0]}~{facts['left'][1]}장이다."])
-    fourth, fifth = facts["loads"]["4단계"], facts["loads"]["5단계"]
-    p.row(494, "혼잡 시 접수", ["받은 요청이 앞 배치를 기다리지 않게 검출을 곧 시작할 수 있는 요청만 받는다. L4 한 대에",
-                               f"4·5단계 몫을 보내면 p50이 {round(fourth['p50_ms'])}·{round(fifth['p50_ms'])}ms다(1회차 100·103ms)."])
-    p.row(556, "비용", ["8대 시작을 4대 시작으로 바꿔 요청이 적은 1·2단계의 비용을 줄였다."])
-    p.row(601, "종료 처리", ["1회차의 장애 복구는 30초였다. 종료되는 호스트의 서버가 ALB의 대상 제외보다 먼저 끝나",
-                            "2건이 실패했다(Docker의 정지 제한 10초). 유예를 20초로 늘리고, 호스트가 Docker보다",
-                            "먼저 추론 컨테이너를 멈추게 했다."])
-    p.row(680, "검증 범위", [f"완성 이미지를 L4 한 대에서: 4단계 초당 {fourth['answered_per_second']:.0f}건·정확도 {fourth['right']:.1%}, 5단계 {fifth['answered_per_second']:.0f}건·{fifth['right']:.1%}."])
-    p.text(166, 719, "AWS에서의 확장과 호스트 종료 동작은 검증 전이다.", 10.6, "B", GOLD)
+    p.title(400, "측정 뒤 바꾼 점", "3회차   /   1·2회차 결과 반영")
+    (old, new), fresh = facts["narrowed"], facts["fresh"]
+    third, fourth, fifth = (facts["loads"][name] for name in ("3단계(3대)", "4단계", "5단계"))
+    p.row(415, "정확도", ["1회차는 혼합 정밀도 엔진의 오답으로 94.88%였다. 모델은 그대로 두고 실행 방법을 cuDNN",
+                         f"합성곱으로 바꿔 표본 {facts['photos']}장의 오답이 {facts['before']}장에서 {facts['quick']}장이 됐다. 2회차 99.24%."])
+    p.row(477, "처리량", ["합성곱부터 활성 함수까지 GPU 메모리를 거치지 않고 끝내는 텐서 코어 커널을 만들었다.",
+                         f"L4 한 대에 4단계 몫을 보냈을 때 초당 {facts['slower']['answered_per_second']:.0f}장에서 {fourth['answered_per_second']:.0f}장이 됐다. 정밀도는 그대로 FP16이다."])
+    p.row(539, "응답 시간", ["혼잡할 때는 검출을 곧 시작할 수 있는 요청만 받는다(p50 101ms에서 28ms). 검출이 끝나면",
+                            f"관절까지 이어 GPU에 올린다(L4에서 {fourth['p50_ms']:.0f}ms). 다시 계산할 사진도 {old}장에서 {new}장이 됐다."])
+    p.row(601, "비용", ["8대 시작을 4대로, 다시 3대로 줄였다(1,000건당 1회차 0.0094달러, 2회차 0.0074달러).",
+                       "혼잡이 끝난 것도 호스트가 알려, 2회차의 3분 30초보다 빠른 1분쯤 뒤에 줄인다."])
+    p.row(663, "검증 범위", [f"완성 이미지를 L4 한 대에서: 4단계 초당 {fourth['answered_per_second']:.0f}건·정확도 {fourth['right']:.1%}, 5단계 {fifth['answered_per_second']:.0f}건·{fifth['right']:.1%},",
+                            f"3단계(3대) p50·p99 {third['p50_ms']:.0f}·{third['p99_ms']:.0f}ms. 처음 쓰는 사진 {fresh['photos']:,}장은 FP16만으로도 {1 - fresh['rush_wrong'] / fresh['photos']:.1%}다."])
+    p.text(166, 721, "호스트 신호로 늘리고 줄이는 경로(로그 지표와 경보)는 AWS에서 검증 전이다.", 10.6, "B", GOLD)
     p.line(LEFT, 742, RIGHT, 742)
-    p.note(760, "출처    과제 명세 7·8·9장, 공식 정책 검사기, local/measurements의 l4-fused·l4-image·l4-host-drain 기록")
+    p.note(760, "출처    과제 명세 7·8·9장, 공식 정책 검사기, local/measurements의 l4-fused·l4-kernels·l4-image 기록")
     p.finish()
 
 

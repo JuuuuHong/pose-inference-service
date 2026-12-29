@@ -23,6 +23,8 @@ SCORED = BEGIN["1"]
 METER = 15
 # 현재 배포 기본값이 바뀌어도 과거 실험을 재현할 수 있게 비교 기준은 고정한다.
 SCALE_IN = 200
+# 확대 경보가 쉬는 신호 수(1분에 60개, _check_out)는 다섯 대분이다.
+GROWN = 5
 DROP_MINIMUM = 5_000
 PROFILES = ("fixed4", "dual8", "reference")
 ALB_METRIC = dict(Namespace="AWS/ApplicationELB", MetricName="RequestCount",
@@ -38,7 +40,7 @@ class Rule:
 
     def __post_init__(self):
         if (any(type(x) is not int for x in (self.initial, self.expand, self.low_periods))
-                or not 2 <= self.initial <= 8 or not SCALE_IN < self.expand <= 1000
+                or not 2 <= self.initial <= 8 or not SCALE_IN < self.expand <= 10_000
                 or not 1 <= self.low_periods <= 60 or type(self.drop) is not bool):
             raise ValueError("초기 대수, 확장 임계값, 저부하 기간을 확인하세요.")
 
@@ -89,6 +91,59 @@ def _check_drop(alarm):
         raise ValueError("수요 급감 경보의 지표·수식·실행 대상과 실험 가정이 다릅니다.")
 
 
+SIGNAL = dict(Namespace={"Fn::Sub": "exam-r${RunId}-inference"}, MetricName="Quiet",
+              Dimensions=[dict(Name="Service", Value="inference")])
+
+
+def _check_out(alarm):
+    """확대 경보는 ALB의 분당 요청 수로 울리고, 호스트 신호가 다섯 대분 이상 온 분(이미 늘린 뒤)에는 쉰다.
+
+    호스트는 5초마다 신호를 보내므로 1분에 호스트당 12개다. 60개는 다섯 대분이라 3~4대로 시작한 동안에는 쉬지 않는다.
+    """
+    rested = "IF(((requests * 0) + beats) >= 60, 1, 0)"
+    expression = "IF(requests, requests - (requests * rested), 0)"
+    metrics = {m["Id"]: m for m in alarm["Metrics"]}
+    if (alarm["AlarmActions"] != [{"Ref": "ScaleOut"}] or not alarm.get("ActionsEnabled", True)
+            or alarm["ComparisonOperator"] != "GreaterThanOrEqualToThreshold"
+            # 가장 최근 값 하나로 판정한다. 여러 분을 보면 혼잡이 끝난 뒤에도 울려 있어 줄인 대수를 되돌린다.
+            or (alarm["EvaluationPeriods"], alarm.get("DatapointsToAlarm", 1)) != (1, 1)
+            or alarm["TreatMissingData"] != "notBreaching"
+            or any(key in alarm for key in ("Namespace", "MetricName", "Statistic", "Period", "Dimensions"))
+            or len(metrics) != len(alarm["Metrics"]) or set(metrics) != {"requests", "beats", "rested", "surge"}
+            or metrics["requests"].get("MetricStat") != dict(Metric=ALB_METRIC, Stat="Sum", Period=60)
+            or metrics["beats"].get("MetricStat") != dict(Metric=SIGNAL, Stat="SampleCount", Period=60)
+            or {k for k, m in metrics.items() if m.get("ReturnData", True)} != {"surge"}
+            or metrics["rested"].get("Expression") != rested or metrics["surge"].get("Expression") != expression):
+        raise ValueError("확대 경보의 지표·수식·실행 대상과 실험 가정이 다릅니다.")
+
+
+def _check_surge(alarm, threshold):
+    """호스트가 센 도착 수의 합이 확대 기준과 같은 속도인 10초가 최근 세 구간에 하나라도 있으면 늘린다.
+
+    Quiet은 30초를 한가하게 보낸 뒤에야 1이 된다. 세 구간보다 길게 보면 줄인 뒤에도 울려 있어 대수를 되돌린다.
+    threshold는 확대 경보의 분당 기준이다.
+    """
+    expected = dict(SIGNAL, MetricName="Arrivals", AlarmName={"Fn::Sub": "exam-r${RunId}-surge"}, Statistic="Sum",
+                    Period=10, EvaluationPeriods=3, DatapointsToAlarm=1,
+                    ComparisonOperator="GreaterThanOrEqualToThreshold", Threshold=threshold / 6,
+                    TreatMissingData="notBreaching", AlarmActions=[{"Ref": "ScaleOut"}])
+    if alarm != expected:
+        raise ValueError("호스트 신호로 늘리는 경보의 지표·기준·실행 대상과 실험 가정이 다릅니다.")
+
+
+def _check_quiet(alarm):
+    """호스트 여섯 대 이상이 Quiet이라고 알린 10초가 최근 여섯 구간에 하나라도 있으면 줄인다. 두 대의 합은 4다.
+
+    확대 경보가 쉬는 기준은 다섯 대분의 신호다. 줄이는 기준이 그보다 낮으면, 신호가 서너 대에서만 올 때 줄이자마자
+    확대 경보가 되돌린다.
+    """
+    expected = dict(SIGNAL, AlarmName={"Fn::Sub": "exam-r${RunId}-quiet"}, Statistic="Sum", Period=10,
+                    EvaluationPeriods=6, DatapointsToAlarm=1, ComparisonOperator="GreaterThanOrEqualToThreshold",
+                    Threshold=12, TreatMissingData="notBreaching", AlarmActions=[{"Ref": "ScaleIn"}])
+    if alarm != expected:
+        raise ValueError("Quiet 경보의 지표·기준·실행 대상과 실험 가정이 다릅니다.")
+
+
 def declared_images():
     """제출 파일에 연결한 이미지 이름 목록이다. 맞춤 이미지를 연결하면 템플릿이 Image<이름> 파라미터를 선언한다."""
     return list(json.loads((ROOT / "exam/images.json").read_text(encoding="utf-8")))
@@ -101,18 +156,19 @@ def verify_template(rule):
     host = resources["HostGroup"]["Properties"]
     out = resources["ScaleOutAlarm"]["Properties"]
     low = resources["ScaleInAlarm"]["Properties"]
+    _check_out(out)
+    _check_surge(resources["SurgeAlarm"]["Properties"], out["Threshold"])
     if (int(host["MaxSize"]) != 8 or int(host["MinSize"]) != 2
-            or out["ComparisonOperator"] != "GreaterThanOrEqualToThreshold" or out["EvaluationPeriods"] != 1
             or low["ComparisonOperator"] != "LessThanThreshold"
-            or low["Threshold"] != SCALE_IN or any(
-                p["Period"] != 60 or p["Statistic"] != "Sum" or not p.get("ActionsEnabled", True)
-                or any(p[key] != value for key, value in ALB_METRIC.items())
-                or p["TreatMissingData"] != "notBreaching" for p in (out, low))):
+            or low["Threshold"] != SCALE_IN or low["Period"] != 60 or low["Statistic"] != "Sum"
+            or not low.get("ActionsEnabled", True) or any(low[key] != value for key, value in ALB_METRIC.items())
+            or low["TreatMissingData"] != "notBreaching"):
         raise ValueError("현재 ASG나 ALB 경보 설정과 실험 가정이 다릅니다.")
     group = dict(AutoScalingGroupName={"Ref": "HostGroup"}, AdjustmentType="ExactCapacity")
     # 확대는 장애 교체 중에도 미뤄지지 않는 단계 조정이고, 축소는 단순 조정이다.
     policies = dict(ScaleOut=dict(group, PolicyType="StepScaling",
-                                  StepAdjustments=[dict(MetricIntervalLowerBound=0, ScalingAdjustment=8)]),
+                                  StepAdjustments=[dict(MetricIntervalUpperBound=0, ScalingAdjustment=8),
+                                                   dict(MetricIntervalLowerBound=0, ScalingAdjustment=8)]),
                     ScaleIn=dict(group, PolicyType="SimpleScaling", ScalingAdjustment=2, Cooldown="60"))
     for name, expected in policies.items():
         if (resources[name]["Properties"] != expected
@@ -121,10 +177,22 @@ def verify_template(rule):
     host["DesiredCapacity"] = str(rule.initial)
     out["Threshold"] = rule.expand
     low["EvaluationPeriods"] = rule.low_periods
+    # 호스트 신호로 먼저 늘리고 줄이는 경보 둘은 수요 급감 경보와 한 묶음이다.
+    _check_quiet(resources["QuietAlarm"]["Properties"])
     if rule.drop:
         _check_drop(resources["DemandDropAlarm"]["Properties"])
     else:
-        resources.pop("DemandDropAlarm")
+        for name in ("DemandDropAlarm", "QuietAlarm", "SurgeAlarm"):
+            resources.pop(name)
+    if GROWN <= rule.initial < int(host["MaxSize"]):
+        # 다섯~일곱 대로 시작하면 처음부터 다섯 대분의 신호가 와서 확대 경보가 쉬고, 8대로 늘리지 못한다.
+        # 이런 후보는 schedule()이 재생하는 대로 요청 수만 보는 확대 경보로 만들고 호스트 신호의 경보 둘을 뺀다.
+        for name in ("QuietAlarm", "SurgeAlarm"):
+            resources.pop(name, None)
+        resources["ScaleOutAlarm"]["Properties"] = dict(
+            AlarmName=out["AlarmName"], **ALB_METRIC, Statistic="Sum", Period=60, EvaluationPeriods=1,
+            ComparisonOperator="GreaterThanOrEqualToThreshold", Threshold=rule.expand,
+            TreatMissingData="notBreaching", AlarmActions=[{"Ref": "ScaleOut"}])
     text = yaml.safe_dump(doc, allow_unicode=True, sort_keys=False)
     result = kit.check(text, declared_images())
     if not result.ok or result.gpu_max != 8 or result.security_points != 10 or result.ops_points != 5:

@@ -1,7 +1,7 @@
 """과금·준비 시점 분리, 템플릿 연동, 점수 상한을 확인한다."""
 import unittest
 
-from elastic import CapacityPlan
+from elastic import CapacityPlan, scale_out
 from simulate import score_limits
 
 
@@ -112,6 +112,13 @@ class ScalingTest(unittest.TestCase):
         self.assertEqual(limits["total_if_latency_full_marks"], 94.69)
         self.assertLess(limits["uncapped_latency_geomean_ms_for_100"], .04)
 
+    def test_scale_out_has_a_step_for_any_average(self):
+        """단계는 최근 값들의 평균으로 고른다. 세 구간 중 하나만 기준을 넘어 울려 평균이 기준에 못 미쳐도 늘려야 한다."""
+        for gap in (-1000, -84.7, 0, 1, 90_000):
+            sizes = {step["ScalingAdjustment"] for step in scale_out(8)["StepAdjustments"]
+                     if step.get("MetricIntervalLowerBound", gap) <= gap <= step.get("MetricIntervalUpperBound", gap)}
+            self.assertEqual(sizes, {8}, gap)
+
     def test_custom_template_keeps_images_out_of_reference(self):
         from candidate import candidate
         from policy_kit.template_check import load_template
@@ -123,6 +130,7 @@ class ScalingTest(unittest.TestCase):
         self.assertNotIn("DesiredCount", service)
         self.assertEqual(service["SchedulingStrategy"], "DAEMON")
         self.assertEqual(resources["ScaleOut"]["Properties"]["StepAdjustments"],
-                         [{"MetricIntervalLowerBound": 0, "ScalingAdjustment": 8}])
+                         [{"MetricIntervalUpperBound": 0, "ScalingAdjustment": 8},
+                          {"MetricIntervalLowerBound": 0, "ScalingAdjustment": 8}])
         self.assertEqual(resources["ScaleIn"]["Properties"]["ScalingAdjustment"], 2)
         self.assertEqual(candidate()[1], {})

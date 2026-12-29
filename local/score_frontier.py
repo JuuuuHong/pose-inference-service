@@ -9,7 +9,7 @@ from pathlib import Path
 from statistics import mean, median
 
 from capacity import STAGES
-from elastic import CapacityPlan, RESERVE_LOW_PERIODS, SCALE_OUT
+from elastic import CapacityPlan, PAST_SCALE_OUT, RESERVE_LOW_PERIODS
 from simulate import ALB_HOURLY, GPU_HOURLY
 from simulate_batches import LOAD, TICKS, curves, interpolate
 
@@ -445,7 +445,7 @@ def compare(report, *, profile="direct", precision="fp16", latency="mean", worke
                     "균일 도착과 최소 미완료 요청 분배를 가정했다. 동률은 순환, 제외 전 장애 서버로 보낸 요청은 즉시 실패한다.",
                     "추론·대기 중의 서버 종료는 유실이다. 정책 변경과 기동은 설정 초 단위로 모델링하며 실제 AWS 전환은 미측정이다.",
                     "최대 8대 이외의 설정은 ASG와 확장 정책의 대수를 함께 변경한 가정이다. 현 템플릿의 기준 이미지 성능은 다르다.",
-                    f"선기동 initial 지정 시 초기 대수만 바꾼다. 저부하 {RESERVE_LOW_PERIODS}분 또는 급감 시 최소 대수, 분당 {SCALE_OUT}건 이상이면 최대로 확장한다.",
+                    f"선기동 initial 지정 시 초기 대수만 바꾼다. 저부하 {RESERVE_LOW_PERIODS}분 또는 급감 시 최소 대수, 분당 {PAST_SCALE_OUT}건 이상이면 최대로 확장한다.",
                     "채점 중에는 기동·교체 중인 목표 대수도 과금한다. 유휴 비용은 마지막 180초 기준이며 보안·운영 15점을 가정한다.",
                     "각 배치의 모델 시간에 평균 JPEG 해독 시간을 직렬 합산했다. 미측정 중간 크기 시간은 선형 보간한다.",
                     "오답은 배치별 표본 비율대로 균등 분산하며 미측정 크기는 최대 오답률이다. all_correct_assumption 시 모두 정답이다.",

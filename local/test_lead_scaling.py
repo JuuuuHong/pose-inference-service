@@ -66,7 +66,9 @@ class AlarmTests(unittest.TestCase):
         source = sr.kit.load_template(original.decode())
         variant, _ = lead.template(LEAD)
         alarm = variant["Resources"].pop("AdvanceAlarm")["Properties"]
+        # 이 비교는 지난 측정의 확대 기준으로 한다. 그 밖에는 제출 템플릿과 같아야 한다.
         source["Resources"]["HostGroup"]["Properties"]["DesiredCapacity"] = "4"
+        source["Resources"]["ScaleOutAlarm"]["Properties"]["Threshold"] = 250
         self.assertEqual(source, variant)
         self.assertEqual(original, path.read_bytes())
         self.assertEqual(alarm["AlarmActions"], [{"Ref": "ScaleOut"}])

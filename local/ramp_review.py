@@ -166,7 +166,7 @@ def templates():
     resources = source["Resources"]
     host = resources["HostGroup"]["Properties"]
     alarm = resources["ScaleOutAlarm"]["Properties"]
-    if (int(host["DesiredCapacity"]) != elastic.START or alarm["Threshold"] != 250
+    if (int(host["DesiredCapacity"]) != elastic.START or alarm["Threshold"] != elastic.SCALE_OUT
             or host.get("HealthCheckType", "EC2") != "EC2"
             or resources["HostTemplate"]["Properties"]["LaunchTemplateData"]["InstanceType"] != "g6.xlarge"):
         raise ValueError("현재 기본 배포 정책과 분석의 가정이 다릅니다.")

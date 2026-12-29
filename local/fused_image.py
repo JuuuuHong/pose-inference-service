@@ -4,7 +4,7 @@
 확인:  python -B local/fused_image.py <태그> --check
 기록:  python -B local/fused_image.py <태그> --check --record local/measurements/<이름>.json
 
-네트워크를 쓰지 않고, 이미지를 올리거나 제출하지 않는다. --inside는 이미지 안에서 부르는 확인이다.
+네트워크를 쓰지 않고, 이미지를 올리거나 제출하지 않는다. --kernels와 --inside는 이미지를 만드는 동안 그 안에서 부른다.
 """
 import argparse
 from hashlib import sha256
@@ -18,13 +18,14 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 RUNTIME = "motiphysio-ort-cuda-runtime:local"
-CODE = ("fused_service.py", "fused_engine.py", "fused_graph.py", "fused_kernels.py", "fused_image.py",
-        "joint_stability.py", "fast_jpeg.py", "native_cpu.py", "onnx_best.py", "onnx_export.py", "onnx_fixed.py",
-        "tie_order.py")
+CODE = ("fused_service.py", "fused_engine.py", "fused_graph.py", "fused_kernels.py", "fused_conv.py", "fused_heads.py",
+        "fused_tiles.json", "fused_image.py", "joint_stability.py", "fast_jpeg.py", "native_cpu.py", "onnx_best.py",
+        "onnx_export.py", "onnx_fixed.py", "tie_order.py")
 SHARED = ("server.py", "batch_pixels.py")
 MODELS = ("results/native-graphs/config.json", "results/onnx-compact/manifest.json",
           "results/onnx-compact/det.onnx", "results/onnx-compact/pose.onnx")
 RECIPES = ("Dockerfile.fused", "Dockerfile.ort")               # 이미지와 기반 런타임(RUNTIME)을 만드는 파일
+KERNELS = "fused_kernels.zip"                                  # 이미지 안에서 만드는 커널 묶음(fused_kernels.pack)
 
 
 def digest(path):
@@ -65,27 +66,39 @@ def stage(folder):
         target.chmod(0o644)
 
 
-def inside(root=HERE):
-    """모델 파일이 변환 기록과 같고 서비스가 쓰는 단계로 바뀌는지, 직접 만든 커널이 L4용으로 컴파일되는지 본다.
-
-    GPU는 필요 없다. 커널은 기동할 때마다 이미지에 든 컴파일러로 새로 만들므로 컴파일러가 빠졌으면 여기서 드러난다.
-    """
+def models(root=HERE):
+    """두 모델을 읽는다. 변환 기록과 다르면 거부한다."""
     import onnx
-
-    import fused_graph
-    import fused_kernels
-    import fused_service                                     # noqa: F401  불러오기만 해도 빠진 파일을 알 수 있다
 
     folder = root / "results/onnx-compact"
     record = json.loads((folder / "manifest.json").read_text())
     for name in ("det", "pose"):
         if digest(folder / f"{name}.onnx") != record[name]["sha256"]:
             raise ValueError(f"{name} 모델이 변환 기록과 다릅니다.")
-    detector, pose = (fused_graph.Graph(onnx.load(folder / f"{name}.onnx").graph) for name in ("det", "pose"))
-    names = [name for name, _ in fused_graph.branch(detector)]
-    return dict(kernels=len(fused_kernels._compile(fused_kernels.SOURCE, "sm_89")),
-                detector=len(fused_graph.lower(detector, [*fused_graph.SCORES, *names])[0]),
-                pose=len(fused_graph.lower(pose, fused_graph.MAPS)[0]))
+    return [onnx.load(folder / f"{name}.onnx") for name in ("det", "pose")]
+
+
+def kernels(root=HERE):
+    """엔진이 쓸 커널을 모두 L4용으로 컴파일해 둔다. 기동할 때 컴파일하면 수십 초가 걸린다. GPU는 필요 없다."""
+    import fused_engine
+    import fused_kernels
+
+    return fused_kernels.pack(fused_engine.wanted(*models(root)))
+
+
+def inside(root=HERE):
+    """모델 파일이 변환 기록과 같고 서비스가 쓰는 단계로 바뀌는지, 엔진이 찾을 커널이 묶음에 모두 있는지 본다. GPU는 필요 없다."""
+    import zipfile
+
+    import fused_engine
+    import fused_kernels
+    import fused_service                                     # noqa: F401  불러오기만 해도 빠진 파일을 알 수 있다
+
+    wanted = {fused_kernels._written(*kernel)[1] for kernel in fused_engine.wanted(*models(root))}
+    with zipfile.ZipFile(fused_kernels.PACK) as packed:
+        if set(packed.namelist()) != wanted or packed.testzip():
+            raise ValueError("미리 컴파일한 커널이 엔진이 찾는 것과 다릅니다.")
+    return dict(kernels=len(wanted))
 
 
 def build(tag):
@@ -110,7 +123,9 @@ def check(tag):
         ["docker", "run", "--rm", "--platform", "linux/amd64", "--pull", "never", "--network", "none", "--read-only",
          "--cap-drop", "ALL", "--tmpfs", "/tmp:rw,nosuid,nodev,size=64m", tag, "python", "-s", "-B", "-c", listing],
         stdout=subprocess.PIPE, check=True).stdout)
-    expected = fingerprints()
+    expected, made = fingerprints(), found.pop(KERNELS, None)
+    if not made:
+        raise ValueError("이미지에 미리 컴파일한 커널이 없습니다.")
     if found != expected:
         raise ValueError(f"이미지의 파일이 지금 소스와 다릅니다. {sorted(k for k in {*found, *expected} if found.get(k) != expected.get(k))}")
     if versions != pins():
@@ -120,7 +135,7 @@ def check(tag):
             or config.get("Entrypoint") or (image["Os"], image["Architecture"]) != ("linux", "amd64")
             or (env["HOST"], env["PORT"], env["NVIDIA_TF32_OVERRIDE"]) != ("0.0.0.0", "8080", "0")):
         raise ValueError("이미지의 사용자, 명령 또는 환경이 배포 설정과 다릅니다.")
-    return dict(image_id=image["Id"], layers=layers, recipes=recipes(), files=found)
+    return dict(image_id=image["Id"], layers=layers, recipes=recipes(), files=found, kernels=made)
 
 
 def main():
@@ -128,10 +143,11 @@ def main():
     parser.add_argument("tag", nargs="?")
     parser.add_argument("--check", action="store_true", help="만들지 않고 이미 있는 이미지를 확인")
     parser.add_argument("--record", type=Path, help="확인한 이미지의 번호와 파일 해시를 새 파일에 남김")
-    parser.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
+    for step in (kernels, inside):
+        parser.add_argument("--" + step.__name__, dest="step", action="store_const", const=step, help=argparse.SUPPRESS)
     args = parser.parse_args()
-    if args.inside:
-        print(json.dumps(inside()))
+    if args.step:
+        print(json.dumps(args.step()))
         return
     if not args.tag or args.record and not args.check:
         parser.error("이미지 태그가 필요합니다. --record는 --check와 함께 씁니다.")

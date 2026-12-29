@@ -116,7 +116,10 @@ class Late:
 
 
 class StageClock:
-    """한 번에 한 배치만 도는 작업자가 언제 빌지 어림한다. 배치 크기별 소요 시간은 실측을 따라간다."""
+    """한 번에 한 배치만 도는 작업자가 언제 빌지 어림한다. 배치 크기별 소요 시간은 실측을 따라간다.
+
+    검출 작업자가 둘이어도 GPU는 검출을 차례로 계산하므로, 둘째 작업자의 배치는 첫째 뒤에 선 것으로 센다.
+    """
 
     def __init__(self, cost):
         self.default = cost
@@ -157,7 +160,7 @@ class Batcher:
     def __init__(self, predict, batch_size=4, wait_ms=2, timeout=9.5, pending_batches=1,
                  adaptive_wait=True, overload_wait_ms=0, overload_window_ms=100, detect=None,
                  low_predict=None, warmup=None, pose_warmup=None, track_backlog=False,
-                 broken=None, abort=None):
+                 broken=None, abort=None, detect_workers=1):
         if not 1 <= batch_size <= 32 or not 0 <= wait_ms <= 50 or not 0 < timeout < 10:
             raise ValueError("배치 크기, 대기 시간, 제한 시간을 확인하세요.")
         self.predict = predict
@@ -174,6 +177,10 @@ class Batcher:
         if detect is not None and (not callable(detect) or pending_batches not in (1, 2)):
             raise ValueError("검출과 관절을 분리하려면 검출 함수와 한두 배치의 추가 공간이 필요합니다.")
         self.detect = detect
+        if type(detect_workers) is not int or detect_workers not in (1, 2) or (detect_workers == 2 and detect is None):
+            raise ValueError("검출 작업자는 하나나 둘이고, 둘이면 검출 함수가 따로 있어야 합니다.")
+        # 둘이면 앞 배치의 검출을 기다리는 동안 다음 배치의 검출을 미리 시작한다. 검출 함수가 동시에 불려도 되어야 한다.
+        self.detect_workers = detect_workers
         if type(track_backlog) is not bool or (track_backlog and detect is None):
             raise ValueError("남은 요청 수 전달에는 별도 검출 작업자가 필요합니다.")
         self.track_backlog = track_backlog
@@ -229,7 +236,7 @@ class Batcher:
         self.arriving = {}
 
     async def lifespan(self, app):
-        self.thread = ThreadPoolExecutor(max_workers=1, thread_name_prefix="inference")
+        self.thread = ThreadPoolExecutor(max_workers=self.detect_workers, thread_name_prefix="inference")
         # 기존 기본 실행기와 동일한 스레드 상한을 사용하고 종료까지 직접 관리한다.
         self.decode_pool = ThreadPoolExecutor(thread_name_prefix="jpeg")
         if self.detect is not None:

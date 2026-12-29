@@ -10,7 +10,7 @@ import time
 import unittest
 import urllib.error
 import urllib.request
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, nullcontext
 from unittest.mock import patch
 
 from aiohttp import web
@@ -130,6 +130,36 @@ class InferenceTest(unittest.IsolatedAsyncioTestCase):
             self.assertNotEqual(seen["det"][0][1], seen["pose"][0][1])
             for logs in seen.values():
                 self.assertEqual(len({thread for _, thread in logs}), 1)
+
+    async def test_second_detection_worker_starts_the_next_batch_early_and_keeps_answers_apart(self):
+        """앞 배치의 검출이 끝나기 전에 다음 검출을 시작한다. 나중 것이 먼저 끝나거나 하나가 실패해도 답이 섞이지 않는다."""
+        for failing in (False, True):
+            with self.subTest(failing=failing):
+                both, second = threading.Barrier(2), threading.Event()
+
+                def detect(values):
+                    both.wait(3)                            # 두 검출이 함께 돌아야 지나간다
+                    if values == [1]:
+                        second.wait(3)
+                        if failing:
+                            raise RuntimeError("검출 실패")
+                    else:
+                        second.set()
+                    return [v + 5 for v in values]
+
+                b = Batcher(predict, detect=detect, batch_size=1, pending_batches=2, detect_workers=2)
+                jobs = [self.job(1), self.job(2)]
+                async with asynccontextmanager(b.lifespan)(None):
+                    with self.assertLogs(level="ERROR") if failing else nullcontext():
+                        for job in jobs:
+                            b.enqueue(job)
+                        answers = await asyncio.wait_for(asyncio.gather(*(j.reply for j in jobs), return_exceptions=True), 5)
+                self.assertEqual(answers[1], predict([7])[0])
+                if failing:
+                    self.assertEqual(answers[0].status, 503)
+                else:
+                    self.assertEqual(answers[0], predict([6])[0])
+                self.assertFalse(b.running or b.inflight or b.det.sizes or b.pose.sizes)
 
     async def test_split_expiration_does_not_transfer_inputs_to_next_batch(self):
         entered, release = threading.Event(), threading.Event()
@@ -500,6 +530,13 @@ asyncio.run(main())
             with self.assertRaises(ValueError):
                 Batcher(predict, **bad)
         self.assertIs(Batcher(predict).abort, os._exit)
+
+    def test_detection_workers_are_one_or_two(self):
+        for bad in (dict(detect_workers=0), dict(detect_workers=3), dict(detect_workers=True)):
+            with self.assertRaises(ValueError):
+                Batcher(predict, detect=predict, **bad)
+        with self.assertRaises(ValueError):
+            Batcher(predict, detect_workers=2)
 
     def test_split_requires_two_batch_slots(self):
         with self.assertRaises(ValueError):

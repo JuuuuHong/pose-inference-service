@@ -11,7 +11,8 @@ import kernel_runtime
 import l4_plan
 import mixed_runtime
 import trt_pipeline
-from elastic import LOW_PERIODS, RESERVE_LOW_PERIODS, SCALE_IN, SCALE_OUT, demand_drop_metrics, scale_out
+from elastic import (LOW_PERIODS, RESERVE_LOW_PERIODS, SCALE_IN, SCALE_OUT, SIGNAL_NAMESPACE, SIGNAL_VARIABLE,
+                     demand_drop_metrics, quiet_alarm, scale_out, scale_out_alarm, surge_alarm)
 from policy_kit import template_check as kit
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -175,9 +176,11 @@ def _reference_form(base):
     Environment가 생긴다. 이 세 곳만 되돌리므로 연결 전후에 만드는 후보 템플릿은 같다.
     """
     params = base["Parameters"]
-    if "ReferenceImageUri" in params:
-        return
     container = base["Resources"]["Task"]["Properties"]["ContainerDefinitions"][0]
+    # 이미지 연결만 되돌린 템플릿에도 환경 변수가 남아 있을 수 있다. 어느 형태든 후보는 환경 변수 없이 시작한다.
+    if "ReferenceImageUri" in params:
+        container.pop("Environment", None)
+        return
     if [k for k in params if k.startswith("Image")] != ["ImagePose"] or container["Image"] != {"Ref": "ImagePose"}:
         raise ValueError("제출 템플릿의 이미지 연결 형태를 알 수 없습니다.")
     base["Parameters"] = {("ReferenceImageUri" if k == "ImagePose" else k): v for k, v in params.items()}
@@ -185,7 +188,7 @@ def _reference_form(base):
     container.pop("Environment", None)
 
 
-def _render(image, minimum, reserve, env, start=None):
+def _render(image, minimum, reserve, env, start=None, signal=False):
     """이미지마다 다른 환경변수를 공통 GPU 서비스에 연결하고 공식 검사기로 확인한다.
 
     start는 처음 띄울 대수다. 정하지 않으면 reserve일 때 8대, 아니면 최소 대수다.
@@ -202,7 +205,8 @@ def _render(image, minimum, reserve, env, start=None):
     _reference_form(base)
     base["Description"] = "Internal ALB and request-based GPU scaling"
     resources = base["Resources"]
-    resources.pop("DemandDropAlarm", None)
+    for name in ("DemandDropAlarm", "QuietAlarm", "SurgeAlarm"):
+        resources.pop(name, None)
     hosts = resources["HostGroup"]
     hosts["Properties"].update(MinSize=str(minimum), DesiredCapacity=str(start))
     resources["HealthyFloorAlarm"]["Properties"]["Threshold"] = minimum
@@ -232,6 +236,10 @@ def _render(image, minimum, reserve, env, start=None):
             },
         }
     if reserve:
+        # 몰리기 시작한 것과 혼잡이 끝난 것을 호스트 신호로 먼저 알고 늘리고 줄인다. 그 신호를 쓰는 확대 경보와 한 묶음이다.
+        resources["ScaleOutAlarm"]["Properties"] = scale_out_alarm()
+        resources["SurgeAlarm"] = {"Type": "AWS::CloudWatch::Alarm", "Properties": surge_alarm()}
+        resources["QuietAlarm"] = {"Type": "AWS::CloudWatch::Alarm", "Properties": quiet_alarm()}
         resources["DemandDropAlarm"] = {
             "Type": "AWS::CloudWatch::Alarm",
             "Properties": {
@@ -248,8 +256,14 @@ def _render(image, minimum, reserve, env, start=None):
         base["Parameters"]["ImagePose"] = base["Parameters"].pop("ReferenceImageUri")
         task = resources["Task"]["Properties"]["ContainerDefinitions"][0]
         task["Image"] = {"Ref": "ImagePose"}
-        if env:
-            task["Environment"] = [{"Name": name, "Value": str(value)} for name, value in env.items()]
+        entries = [{"Name": name, "Value": str(value)} for name, value in env.items()]
+        if signal:
+            # 신호를 보낼 지표 이름 공간. 신호를 내지 않는 이미지에서는 경보가 요청 수만 본다.
+            if not reserve:
+                raise ValueError("호스트 신호는 Quiet 경보가 있는 구성에서만 씁니다.")
+            entries.insert(0, {"Name": SIGNAL_VARIABLE, "Value": {"Fn::Sub": SIGNAL_NAMESPACE}})
+        if entries:
+            task["Environment"] = entries
     text = yaml.safe_dump(base, allow_unicode=True, sort_keys=False)
     errors = kit.check_images(images)
     report = kit.check(text, list(images))

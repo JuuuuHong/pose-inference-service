@@ -1,0 +1,488 @@
+{
+ "note": "완성한 서비스 이미지를 L4 한 대에서 배포 템플릿과 같은 제한(사용자 10001, 읽기 전용 루트, 권한 제거, CPU 3개, 메모리 12GiB, /tmp 2GiB, 지표 이름 공간 환경 변수)으로 띄워 잰 결과다. 사진은 COCO 2017의 사람 사진이다. practice는 공식 연습 사진으로 공식 정답과, population은 l4-fused-20261225.json과 같은 표본으로 TensorRT FP32 엔진의 답과 견줬다. 평균 거리가 2D 3.5px·3D 25mm를 넘으면 wrong이다. stages는 적힌 대수일 때(4·5단계는 8대) 한 대가 받는 요청을 고른 간격으로 보낸 것이다. uneven은 15곳이 저마다 고르게 보낸 것을 여러 대가 무작위로 나눠 받는 경우(crowd), 한산할 때 한꺼번에 몰리는 경우(burst), 본문이 머리말보다 늦게 오는 경우(late_body)다. late_body의 도구는 503을 먼저 받으면 연결을 끊고 새로 연다. late_body_reused는 같은 일을 로드밸런서처럼 연결을 다시 쓰며 5단계 몫으로 한 것이다. thresholds는 같은 기동에서 서비스 코드로 한 장씩 계산해 이미지에 든 재계산 기준(now)과 앞선 기준(before)을 같은 기동의 FP32 답과 견준 것이다. unseen은 이 측정 전까지 한 번도 쓰지 않은 사진이다. rules는 한 대를 잃어 두 대가 3단계를 받을 때의 몫을 방식 전환 규칙 둘로 받은 것이다. now는 이미지에 든 규칙(초당 100건이 1초 이어질 때만 골라 받음), before는 같은 이미지를 두 번째 측정 때의 규칙(혼잡이면 늘 골라 받음)으로 띄운 것이고, even은 고른 간격, crowd는 15곳이 보낸 것을 두 대가 무작위로 나눠 받는 경우, random은 서로 상관없이 오는 경우(포아송)다. signal은 서비스가 5초마다 표준 출력에 쓴 신호 줄을 stages의 부하 기록과 시각을 맞춰 본 것이다. 지연은 첫 1초를 뺀 200 응답의 값이다.",
+ "gpu": "NVIDIA L4",
+ "image_id": "sha256:5d8a93df8350031b46024eb09f9aa55e79b0ad553f7d59b38567a4442741d868",
+ "ready_seconds": [
+  13.941580852,
+  13.735114778
+ ],
+ "answers": {
+  "first_start": {
+   "calm": {
+    "practice": {
+     "photos": 1000,
+     "wrong": 0
+    },
+    "population": {
+     "photos": 831,
+     "wrong": 0
+    }
+   },
+   "steady": {
+    "population": {
+     "photos": 831,
+     "wrong": 6
+    }
+   },
+   "rush": {
+    "population": {
+     "photos": 831,
+     "wrong": 11
+    }
+   }
+  },
+  "second_start": {
+   "steady": {
+    "population": {
+     "photos": 831,
+     "wrong": 6
+    }
+   },
+   "rush": {
+    "population": {
+     "photos": 831,
+     "wrong": 11
+    }
+   }
+  }
+ },
+ "thresholds": {
+  "now": {
+   "margin": 0.0005,
+   "chance": 0.1
+  },
+  "before": {
+   "margin": 0.002,
+   "chance": 0.03
+  },
+  "unseen": {
+   "photos": 5000,
+   "now_wrong": 22,
+   "now_recomputed": 161,
+   "before_wrong": 10,
+   "before_recomputed": 330,
+   "rush_wrong": 47
+  },
+  "population": {
+   "photos": 831,
+   "now_wrong": 6,
+   "now_recomputed": 31,
+   "before_wrong": 5,
+   "before_recomputed": 66,
+   "rush_wrong": 11
+  }
+ },
+ "stages": [
+  {
+   "label": "2단계(3대)",
+   "per_second": 5.56,
+   "seconds": 30,
+   "sent": 166,
+   "http_200": 166,
+   "http_503": 0,
+   "other": 0,
+   "wrong": 0,
+   "answered_per_second": 5.5,
+   "p50_ms": 37.9,
+   "p95_ms": 39.6,
+   "p99_ms": 41.5
+  },
+  {
+   "label": "2단계(2대)",
+   "per_second": 8.34,
+   "seconds": 40,
+   "sent": 333,
+   "http_200": 333,
+   "http_503": 0,
+   "other": 0,
+   "wrong": 0,
+   "answered_per_second": 8.3,
+   "p50_ms": 37.5,
+   "p95_ms": 39.3,
+   "p99_ms": 39.9
+  },
+  {
+   "label": "3단계(3대)",
+   "per_second": 55.6,
+   "seconds": 110,
+   "sent": 6116,
+   "http_200": 6112,
+   "http_503": 4,
+   "other": 0,
+   "wrong": 43,
+   "answered_per_second": 55.6,
+   "p50_ms": 14.6,
+   "p95_ms": 48.0,
+   "p99_ms": 70.2
+  },
+  {
+   "label": "3단계(2대)",
+   "per_second": 83.3,
+   "seconds": 70,
+   "sent": 5831,
+   "http_200": 5819,
+   "http_503": 12,
+   "other": 0,
+   "wrong": 42,
+   "answered_per_second": 83.1,
+   "p50_ms": 18.2,
+   "p95_ms": 106.1,
+   "p99_ms": 133.0
+  },
+  {
+   "label": "3단계(8대)",
+   "per_second": 20.8,
+   "seconds": 60,
+   "sent": 1248,
+   "http_200": 1248,
+   "http_503": 0,
+   "other": 0,
+   "wrong": 9,
+   "answered_per_second": 20.8,
+   "p50_ms": 14.7,
+   "p95_ms": 17.1,
+   "p99_ms": 45.9
+  },
+  {
+   "label": "4단계",
+   "per_second": 208.3,
+   "seconds": 300,
+   "sent": 62490,
+   "http_200": 36881,
+   "http_503": 25609,
+   "other": 0,
+   "wrong": 494,
+   "answered_per_second": 122.9,
+   "p50_ms": 22.7,
+   "p95_ms": 25.6,
+   "p99_ms": 26.5
+  },
+  {
+   "label": "5단계",
+   "per_second": 750,
+   "seconds": 300,
+   "sent": 225000,
+   "http_200": 35650,
+   "http_503": 189350,
+   "other": 0,
+   "wrong": 459,
+   "answered_per_second": 118.8,
+   "p50_ms": 24.3,
+   "p95_ms": 27.7,
+   "p99_ms": 29.5
+  },
+  {
+   "label": "한가(8대)",
+   "per_second": 0.21,
+   "seconds": 60,
+   "sent": 12,
+   "http_200": 11,
+   "http_503": 1,
+   "other": 0,
+   "wrong": 0,
+   "answered_per_second": 0.2,
+   "p50_ms": 38.0,
+   "p95_ms": 40.5,
+   "p99_ms": 40.7
+  },
+  {
+   "label": "한가(2대)",
+   "per_second": 0.84,
+   "seconds": 40,
+   "sent": 33,
+   "http_200": 33,
+   "http_503": 0,
+   "other": 0,
+   "wrong": 0,
+   "answered_per_second": 0.8,
+   "p50_ms": 38.8,
+   "p95_ms": 40.4,
+   "p99_ms": 234.1
+  }
+ ],
+ "signal": {
+  "lines": 255,
+  "other_stdout_lines": 2,
+  "seconds_between_lines": [
+   5.0
+  ],
+  "off_the_5s_grid": 0,
+  "arrivals_counted": 301229,
+  "requests_sent": 301229,
+  "armed_after_rush_began_s": 59.6,
+  "quiet_lines_before_rush_ended": 0,
+  "quiet_after_rush_ended_s": 34.6,
+  "quiet_lines_while_eight_hosts_share": 4,
+  "quiet_lines_after_30s_of_two_hosts_share": 0,
+  "lines_after_30s_of_two_hosts_share": 2
+ },
+ "uneven": {
+  "crowd": [
+   {
+    "label": "2단계(3대)",
+    "per_second": 5.56,
+    "seconds": 30,
+    "sent": 141,
+    "http_200": 141,
+    "http_503": 0,
+    "other": 0,
+    "wrong": 0,
+    "answered_per_second": 4.8,
+    "p50_ms": 38.6,
+    "p95_ms": 75.2,
+    "p99_ms": 79.6
+   },
+   {
+    "label": "3단계(3대)",
+    "per_second": 55.6,
+    "seconds": 30,
+    "sent": 1669,
+    "http_200": 1661,
+    "http_503": 8,
+    "other": 0,
+    "wrong": 12,
+    "answered_per_second": 55.4,
+    "p50_ms": 18.1,
+    "p95_ms": 75.7,
+    "p99_ms": 102.6
+   },
+   {
+    "label": "2단계(2대)",
+    "per_second": 8.34,
+    "seconds": 40,
+    "sent": 314,
+    "http_200": 314,
+    "http_503": 0,
+    "other": 0,
+    "wrong": 0,
+    "answered_per_second": 7.8,
+    "p50_ms": 39.2,
+    "p95_ms": 81.0,
+    "p99_ms": 87.6
+   },
+   {
+    "label": "3단계(2대)",
+    "per_second": 83.3,
+    "seconds": 20,
+    "sent": 1716,
+    "http_200": 1674,
+    "http_503": 42,
+    "other": 0,
+    "wrong": 14,
+    "answered_per_second": 84.0,
+    "p50_ms": 27.9,
+    "p95_ms": 110.2,
+    "p99_ms": 137.8
+   },
+   {
+    "label": "3단계(8대)",
+    "per_second": 20.8,
+    "seconds": 30,
+    "sent": 646,
+    "http_200": 646,
+    "http_503": 0,
+    "other": 0,
+    "wrong": 6,
+    "answered_per_second": 21.4,
+    "p50_ms": 16.1,
+    "p95_ms": 46.1,
+    "p99_ms": 57.8
+   },
+   {
+    "label": "4단계",
+    "per_second": 208.3,
+    "seconds": 20,
+    "sent": 4214,
+    "http_200": 2283,
+    "http_503": 1931,
+    "other": 0,
+    "wrong": 30,
+    "answered_per_second": 114.2,
+    "p50_ms": 23.6,
+    "p95_ms": 29.0,
+    "p99_ms": 31.9
+   }
+  ],
+  "burst": [
+   {
+    "label": "2단계(2대)에 0.04초 동안 20건",
+    "per_second": 8.34,
+    "seconds": 30,
+    "sent": 270,
+    "http_200": 261,
+    "http_503": 9,
+    "other": 0,
+    "wrong": 0,
+    "answered_per_second": 8.7,
+    "p50_ms": 37.5,
+    "p95_ms": 57.5,
+    "p99_ms": 170.3
+   }
+  ],
+  "late_body": [
+   {
+    "label": "5단계(본문 평균 5ms 늦음)",
+    "per_second": 750,
+    "seconds": 20,
+    "sent": 15000,
+    "http_200": 2159,
+    "http_503": 12841,
+    "other": 0,
+    "wrong": 23,
+    "answered_per_second": 108.7,
+    "p50_ms": 37.2,
+    "p95_ms": 54.9,
+    "p99_ms": 246.4
+   }
+  ]
+ },
+ "late_body_reused": [
+  {
+   "body_late_ms": 0,
+   "sent": 6782,
+   "http_200": 1071,
+   "answered_per_second": 119.4,
+   "p50_ms": 24.2,
+   "p95_ms": 28.5,
+   "p99_ms": 31.7,
+   "http_503": 5711,
+   "other": 0,
+   "connections": 48
+  },
+  {
+   "body_late_ms": 2,
+   "sent": 6691,
+   "http_200": 1061,
+   "answered_per_second": 118.9,
+   "p50_ms": 27.8,
+   "p95_ms": 32.8,
+   "p99_ms": 36.1,
+   "http_503": 5630,
+   "other": 0,
+   "connections": 29
+  },
+  {
+   "body_late_ms": 5,
+   "sent": 6830,
+   "http_200": 1085,
+   "answered_per_second": 121.0,
+   "p50_ms": 31.8,
+   "p95_ms": 37.1,
+   "p99_ms": 40.2,
+   "http_503": 5745,
+   "other": 0,
+   "connections": 23
+  },
+  {
+   "body_late_ms": 10,
+   "sent": 6951,
+   "http_200": 1084,
+   "answered_per_second": 121.6,
+   "p50_ms": 37.8,
+   "p95_ms": 46.2,
+   "p99_ms": 52.2,
+   "http_503": 5867,
+   "other": 0,
+   "connections": 28
+  }
+ ],
+ "rules": {
+  "now": {
+   "even": {
+    "label": "3단계(2대)",
+    "per_second": 83.3,
+    "seconds": 40,
+    "sent": 3332,
+    "http_200": 3300,
+    "http_503": 32,
+    "other": 0,
+    "wrong": 24,
+    "answered_per_second": 83.0,
+    "p50_ms": 18.6,
+    "p95_ms": 104.1,
+    "p99_ms": 136.6
+   },
+   "crowd": {
+    "label": "3단계(2대)",
+    "per_second": 83.3,
+    "seconds": 40,
+    "sent": 3363,
+    "http_200": 3264,
+    "http_503": 99,
+    "other": 0,
+    "wrong": 26,
+    "answered_per_second": 82.1,
+    "p50_ms": 33.8,
+    "p95_ms": 115.4,
+    "p99_ms": 155.5
+   },
+   "random": {
+    "label": "3단계(2대)",
+    "per_second": 83.3,
+    "seconds": 40,
+    "sent": 3236,
+    "http_200": 3134,
+    "http_503": 102,
+    "other": 0,
+    "wrong": 29,
+    "answered_per_second": 78.9,
+    "p50_ms": 31.7,
+    "p95_ms": 105.2,
+    "p99_ms": 147.8
+   }
+  },
+  "before": {
+   "even": {
+    "label": "3단계(2대)",
+    "per_second": 83.3,
+    "seconds": 40,
+    "sent": 3332,
+    "http_200": 3297,
+    "http_503": 35,
+    "other": 0,
+    "wrong": 24,
+    "answered_per_second": 82.9,
+    "p50_ms": 18.5,
+    "p95_ms": 104.6,
+    "p99_ms": 139.4
+   },
+   "crowd": {
+    "label": "3단계(2대)",
+    "per_second": 83.3,
+    "seconds": 40,
+    "sent": 3363,
+    "http_200": 2989,
+    "http_503": 374,
+    "other": 0,
+    "wrong": 38,
+    "answered_per_second": 75.1,
+    "p50_ms": 17.1,
+    "p95_ms": 27.3,
+    "p99_ms": 105.5
+   },
+   "random": {
+    "label": "3단계(2대)",
+    "per_second": 83.3,
+    "seconds": 40,
+    "sent": 3236,
+    "http_200": 2893,
+    "http_503": 343,
+    "other": 0,
+    "wrong": 38,
+    "answered_per_second": 72.8,
+    "p50_ms": 17.4,
+    "p95_ms": 68.8,
+    "p99_ms": 114.6
+   }
+  }
+ },
+ "stop": {
+  "stop_exit_code": 0,
+  "stop_seconds": 20.730658586,
+  "container_exit_code": 0,
+  "out_of_memory": false,
+  "last_answer_after_signal_s": 20.0,
+  "first_failure_after_signal_s": 20.1,
+  "health_failed_after_signal_s": 0.1
+ }
+}

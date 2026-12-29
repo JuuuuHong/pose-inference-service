@@ -1,8 +1,10 @@
 """실제 분 경계가 아닌 시각에 시작해도 확장 신호·복구·계량이 일관적인지 확인한다."""
 import unittest
 from copy import deepcopy
+from dataclasses import replace
 from unittest.mock import patch
 
+import elastic
 import scaling_review as sr
 from score_frontier import ALB_HOURLY, GPU_HOURLY, Policy, REQUESTS, simulate
 
@@ -188,8 +190,34 @@ class ReplayTests(unittest.TestCase):
             resources = sr.kit.load_template(text)["Resources"]
             self.assertEqual(int(resources["HostGroup"]["Properties"]["DesiredCapacity"]), sr.RULES[key].initial)
             self.assertEqual("DemandDropAlarm" in resources, sr.RULES[key].drop)
+            # 호스트 신호로 먼저 늘리고 줄이는 경보 둘은 급감 경보와 한 묶음이다.
+            self.assertEqual({name in resources for name in ("QuietAlarm", "SurgeAlarm")}, {sr.RULES[key].drop})
             self.assertEqual(resources["ScaleOutAlarm"]["Properties"]["Threshold"], sr.RULES[key].expand)
             self.assertEqual(resources["ScaleInAlarm"]["Properties"]["EvaluationPeriods"], sr.RULES[key].low_periods)
+
+    def test_candidates_that_start_with_five_to_seven_hosts_watch_requests_only(self):
+        """확대 경보는 다섯 대분의 신호가 오면 이미 늘린 뒤로 보고 쉰다. 그 수로 시작하는 후보는 그 경보로 늘지 못한다."""
+        self.assertEqual(sr.GROWN, elastic.GROWN_HOSTS)
+        for n in range(2, 9):
+            rule = replace(sr.GUARD_RULE, initial=n)
+            resources = sr.kit.load_template(sr.verify_template(rule)[0])["Resources"]
+            out = resources["ScaleOutAlarm"]["Properties"]
+            # 처음 대수가 1분에 보내는 신호(대당 12개)로 본 확대 경보의 값. 0이면 요청이 늘어도 울리지 않는다.
+            rested = elastic.surge(1000, 12 * n) == 0
+            with self.subTest(initial=n):
+                self.assertEqual(rested, n >= 5)
+                if rested and n < 8:
+                    self.assertFalse({"QuietAlarm", "SurgeAlarm"} & set(resources))
+                    self.assertEqual(out, dict(
+                        AlarmName=out["AlarmName"], **sr.ALB_METRIC, Statistic="Sum", Period=60, EvaluationPeriods=1,
+                        ComparisonOperator="GreaterThanOrEqualToThreshold", Threshold=rule.expand,
+                        TreatMissingData="notBreaching", AlarmActions=[{"Ref": "ScaleOut"}]))
+                else:
+                    # 8대로 시작하면 늘릴 일이 없고, 2대로 줄인 뒤에는 신호가 두 대분이라 다시 울린다.
+                    sr._check_out(out)
+                    sr._check_quiet(resources["QuietAlarm"]["Properties"])
+                    sr._check_surge(resources["SurgeAlarm"]["Properties"], elastic.SCALE_OUT)
+                self.assertEqual(int(resources["HostGroup"]["Properties"]["DesiredCapacity"]), n)
 
     def test_historical_and_guard_settings_are_explicit(self):
         self.assertEqual(sr.OLD_RULE, sr.Rule(initial=8, expand=500, low_periods=10))
@@ -218,6 +246,77 @@ class ReplayTests(unittest.TestCase):
         alarm["Metrics"][-1]["Expression"] = "IF(requests < 200, 1, 0)"
         with self.assertRaises(ValueError):
             sr._check_drop(alarm)
+
+    def test_changed_signal_alarms_would_invalidate_experiment(self):
+        text = (sr.ROOT / "exam/template.yaml").read_text(encoding="utf-8")
+        resources = sr.kit.load_template(text)["Resources"]
+        out, quiet, surge = (resources[name]["Properties"] for name in ("ScaleOutAlarm", "QuietAlarm", "SurgeAlarm"))
+        sr._check_out(out)
+        sr._check_quiet(quiet)
+        sr._check_surge(surge, out["Threshold"])
+        # 여러 분을 보면 혼잡이 끝난 뒤에도 앞의 분 때문에 울려 있어, 신호가 없을 때 줄인 대수를 되돌린다.
+        for key, value in (("AlarmActions", [{"Ref": "ScaleIn"}]), ("EvaluationPeriods", 5), ("EvaluationPeriods", 2),
+                           ("DatapointsToAlarm", 2),
+                           ("TreatMissingData", "breaching"), ("ActionsEnabled", False), ("Period", 60),
+                           ("ComparisonOperator", "GreaterThanThreshold")):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                sr._check_out(dict(out, **{key: value}))
+        # 조건에 신호가 섞이면, 신호만 먼저 도착한 분에 값 0이 생겨 요청 수가 나온 분을 가린다.
+        # Quiet이 하나라도 있는 분까지 쉬게 하면, 2대로 줄인 뒤 매분 잠깐씩 몰리는 부하에 다시 늘리지 못한다.
+        for identifier, change in (("rested", "IF(beats >= 48, 1, 0)"), ("rested", "IF(beats >= 60, 1, 0)"),
+                                   ("rested", "IF(((requests * 0) + beats) >= 48, 1, 0)"),
+                                   ("rested", "IF((((requests * 0) + beats) >= 60) OR (((requests * 0) + calm) > 0), 1, 0)"),
+                                   ("surge", "requests - (requests * rested)"), ("surge", "requests"),
+                                   ("surge", "IF((requests > 0) AND (rested == 0), requests, 0)"),
+                                   ("surge", "IF(rested, 0, requests)")):
+            changed = deepcopy(out)
+            next(m for m in changed["Metrics"] if m["Id"] == identifier)["Expression"] = change
+            with self.subTest(identifier=identifier, change=change), self.assertRaises(ValueError):
+                sr._check_out(changed)
+        for identifier, path, change in (
+                ("beats", ["Stat"], "Sum"), ("beats", ["Stat"], "Maximum"), ("beats", ["Metric", "MetricName"], "Arrivals"),
+                ("beats", ["Metric", "Namespace"], "exam-inference"), ("beats", ["Period"], 10),
+                ("beats", ["Metric", "Dimensions"], []), ("requests", ["Period"], 300),
+                ("requests", ["Metric", "MetricName"], "ActiveConnectionCount")):
+            changed = deepcopy(out)
+            metric = next(m["MetricStat"] for m in changed["Metrics"] if m["Id"] == identifier)
+            for k in path[:-1]:
+                metric = metric[k]
+            metric[path[-1]] = change
+            with self.subTest(identifier=identifier, path=path), self.assertRaises(ValueError):
+                sr._check_out(changed)
+        # 쓰지 않는 지표가 끼어 있어도 안 된다.
+        spare = dict(next(m for m in out["Metrics"] if m["Id"] == "beats"), Id="calm")
+        with self.assertRaises(ValueError):
+            sr._check_out(dict(out, Metrics=out["Metrics"] + [spare]))
+        for identifier in ("beats", "rested"):
+            with self.subTest(dropped=identifier), self.assertRaises(ValueError):
+                sr._check_out(dict(out, Metrics=[m for m in out["Metrics"] if m["Id"] != identifier]))
+        with self.assertRaises(ValueError):
+            sr._check_out(dict(out, Metrics=[dict(m, ReturnData=True) for m in out["Metrics"]]))
+        # 두 대의 합(4)으로도 울리면 줄인 뒤에도 풀리지 않고, 요청 수 지표처럼 1분 단위로 보면 빨리 줄일 수 없다.
+        # 세 대(6)나 다섯 대(10)로 울리면 확대 경보가 쉬는 기준(다섯 대분의 신호)과 여유가 없다.
+        for key, value in (("Threshold", 4), ("Threshold", 6), ("Threshold", 10), ("Period", 60), ("EvaluationPeriods", 1),
+                           ("DatapointsToAlarm", 6),
+                           ("Statistic", "Average"), ("AlarmActions", [{"Ref": "ScaleOut"}]),
+                           ("Namespace", "exam-inference"), ("MetricName", "Arrivals"), ("Dimensions", []),
+                           ("TreatMissingData", "breaching"), ("ActionsEnabled", False)):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                sr._check_quiet(dict(quiet, **{key: value}))
+        # 기준은 확대 경보와 같은 속도여야 한다. 네 구간 넘게 보면 줄인 뒤에도 울려 있어 대수를 되돌린다.
+        for key, value in (("Threshold", 250), ("Threshold", 6000), ("Period", 60), ("EvaluationPeriods", 1),
+                           ("EvaluationPeriods", 6), ("DatapointsToAlarm", 3), ("Statistic", "Average"),
+                           ("Statistic", "SampleCount"), ("AlarmActions", [{"Ref": "ScaleIn"}]), ("MetricName", "Quiet"),
+                           ("Namespace", "exam-inference"), ("Dimensions", []), ("TreatMissingData", "breaching"),
+                           ("ActionsEnabled", False)):
+            with self.subTest(surge=key), self.assertRaises(ValueError):
+                sr._check_surge(dict(surge, **{key: value}), out["Threshold"])
+        with self.assertRaises(ValueError):
+            sr._check_surge(surge, 250)
+        # 세 경보는 같은 호스트가 보낸 신호를 본다.
+        self.assertEqual([surge[key] for key in ("Namespace", "Dimensions")], [quiet[key] for key in ("Namespace", "Dimensions")])
+        signal = {key: quiet[key] for key in ("Namespace", "MetricName", "Dimensions")}
+        self.assertEqual([m["MetricStat"]["Metric"] for m in out["Metrics"] if m["Id"] == "beats"], [signal])
 
     def test_summary_rejects_mixed_baselines_and_wrong_request_counts(self):
         def sample(plan, profile, fault, *options):

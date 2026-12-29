@@ -46,10 +46,28 @@ class ConnectTests(unittest.TestCase):
         text, _, _ = connect.connect(self.text, ADDRESS)
         with self.assertRaises(ValueError):
             connect.connect(text, ADDRESS)
-        for before, after in (('Cpu: "3072"', 'Cpu: "2048"'), ('DesiredCapacity: "4"', 'DesiredCapacity: "8"')):
+        for before, after in (('Cpu: "3072"', 'Cpu: "2048"'), ('DesiredCapacity: "3"', 'DesiredCapacity: "8"')):
             self.assertEqual(self.text.count(before), 1)
             with self.subTest(after=after), self.assertRaises(ValueError):
                 connect.connect(self.text.replace(before, after), ADDRESS)
+
+    def test_candidates_from_a_disconnected_template_carry_no_leftover_variable(self):
+        # 연결만 되돌린 템플릿에는 신호 변수가 남아 있다. 그 형태에서 만드는 후보는 요청한 변수만 가져야 한다.
+        candidate, signal = connect.candidate, connect.contract.SIGNAL
+        self.assertIn(signal["Name"], self.text)
+        # 그 형태 그대로 기준 이미지로 배포하는 것도 배포 계약 검사를 통과한다.
+        left = connect.contract.check(self.text, {}, expected_env={})
+        self.assertEqual((left["custom_image"], left["host_signal"], left["environment_count"]), (False, True, 0))
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "exam").mkdir()
+            (root / "exam/template.yaml").write_text(self.text, encoding="utf-8")
+            with patch.object(candidate, "ROOT", root):
+                for image, asked, expected in ((None, False, None), (ADDRESS, False, None), (ADDRESS, True, [signal])):
+                    with self.subTest(image=image, asked=asked):
+                        text = candidate._render(image, 2, True, {}, signal=asked)[0]
+                        task = candidate.kit.load_template(text)["Resources"]["Task"]["Properties"]
+                        self.assertEqual(task["ContainerDefinitions"][0].get("Environment"), expected)
 
     def test_files_change_only_with_write(self):
         with tempfile.TemporaryDirectory() as folder:

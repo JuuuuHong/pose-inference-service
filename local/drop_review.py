@@ -42,7 +42,7 @@ def template(name):
                                   or installed["Properties"]["AlarmActions"] != [{"Ref": "ScaleIn"}])):
         raise ValueError("동일한 이름의 다른 자원이 있습니다.")
     if (int(resources["HostGroup"]["Properties"]["DesiredCapacity"]) != elastic.START
-            or resources["ScaleOutAlarm"]["Properties"]["Threshold"] != 250
+            or resources["ScaleOutAlarm"]["Properties"]["Threshold"] != elastic.SCALE_OUT
             or resources["ScaleInAlarm"]["Properties"]["Threshold"] != LOW
             or resources["ScaleInAlarm"]["Properties"]["EvaluationPeriods"] != 20
             or resources["ScaleIn"]["Properties"]["ScalingAdjustment"] != 2):

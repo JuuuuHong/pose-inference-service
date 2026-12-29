@@ -1,0 +1,114 @@
+{
+ "note": "보통 방식에서 다시 계산할 사진을 고르는 두 기준(검출 1·2위 점수 차 margin, 관절 오답 확률 chance)을 바꿔 가며 센 것이다. L4에서 FP16과 FP32로 계산해 둔 5,500장의 답과 관절 신호를 다시 읽어 맥에서 셌다(l4-fused-20261225.json과 같은 사진). population은 COCO 2017 사람 사진의 표본 831장이고 all은 연습 사진 1,000장과 그 밖의 사진을 합친 전체다. 관절의 뒤집힘 확률은 다섯 조각 가운데 넷으로 구하고 남은 조각에 적용하기를 조각 배정을 바꿔 여러 번 했다. recomputed와 wrong_left는 그 반복들의 최솟값과 최댓값(사진 수)이다. wrong은 FP32 답과의 평균 거리가 2D 3.5px·3D 25mm를 넘은 사진이다.",
+ "photos": {
+  "population": 831,
+  "all": 5500
+ },
+ "wrong_without_recomputing": {
+  "population": 9,
+  "all": 152
+ },
+ "repeats": 3,
+ "chosen": {
+  "margin": 0.0005,
+  "chance": 0.1
+ },
+ "thresholds": [
+  {
+   "margin": 0.002,
+   "chance": 0.03,
+   "population": {
+    "recomputed": [
+     71,
+     72
+    ],
+    "wrong_left": [
+     2,
+     2
+    ]
+   },
+   "all": {
+    "recomputed": [
+     599,
+     601
+    ],
+    "wrong_left": [
+     37,
+     38
+    ]
+   }
+  },
+  {
+   "margin": 0.0005,
+   "chance": 0.03,
+   "population": {
+    "recomputed": [
+     54,
+     55
+    ],
+    "wrong_left": [
+     2,
+     2
+    ]
+   },
+   "all": {
+    "recomputed": [
+     504,
+     506
+    ],
+    "wrong_left": [
+     39,
+     40
+    ]
+   }
+  },
+  {
+   "margin": 0.0005,
+   "chance": 0.1,
+   "population": {
+    "recomputed": [
+     32,
+     32
+    ],
+    "wrong_left": [
+     3,
+     3
+    ]
+   },
+   "all": {
+    "recomputed": [
+     402,
+     403
+    ],
+    "wrong_left": [
+     46,
+     46
+    ]
+   }
+  },
+  {
+   "margin": 0.0005,
+   "chance": 0.2,
+   "population": {
+    "recomputed": [
+     22,
+     22
+    ],
+    "wrong_left": [
+     4,
+     4
+    ]
+   },
+   "all": {
+    "recomputed": [
+     335,
+     338
+    ],
+    "wrong_left": [
+     56,
+     57
+    ]
+   }
+  }
+ ]
+}

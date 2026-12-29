@@ -93,7 +93,7 @@ def trigger(policy, rows):
             raise ValueError("결측도 포함해 분 단위의 연속 시계열이 필요합니다.")
         previous = stop
         valid = policy.signal(count, healthy)
-        if count is not None and count >= elastic.SCALE_OUT:
+        if count is not None and count >= elastic.PAST_SCALE_OUT:
             return stop, "expand"
         recent = recent[-policy.confirm:] + [valid] if policy.confirm else []
         if policy.confirm and sum(recent) >= policy.confirm:
@@ -179,7 +179,7 @@ def timing(policy, *, lag=60, skew=0, missing=None, damaged=False, probes=600):
             if mark is not None:
                 absent.append(mark)
         if missing in ("expand", "both"):
-            absent.append(next(t for t, n in rows if n >= elastic.SCALE_OUT))
+            absent.append(next(t for t, n in rows if n >= elastic.PAST_SCALE_OUT))
         schedule = plan(policy, clock, tuple(absent), damaged)
         at, cause = (0, "initial") if policy.initial == MAXIMUM else (
             schedule.actions[0][0], schedule.actions[0][2])
@@ -327,7 +327,7 @@ def overview():
     checked = idle.validate()
     if (THIRD != 960 or sr.IDLE != 1860 or sr.END != 2220 or sr.METER != 15
             or sr.WINDOW != 10 or sr.LOAD["1"] != (100, 300) or sr.LOAD["2"] != (1000, 540)
-            or checked["expand"] != 250 or checked["healthy_minimum"] != 2):
+            or checked["expand"] != elastic.SCALE_OUT or checked["healthy_minimum"] != 2):
         raise ValueError("일정과 정책이 비교 기준에서 변경됐습니다.")
     conditions = {
         "nominal": {}, "late": dict(lag=120), "damaged": dict(damaged=True),
